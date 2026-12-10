@@ -1,0 +1,11 @@
+{
+  "source": "fiktif",
+  "duration_seconds": 7.0,
+  "partial_count": 9,
+  "first_partial_seconds": 3.297,
+  "final_seconds_after_end": 1.493,
+  "final_words": 8,
+  "stable_words": 6,
+  "meets_target": false,
+  "stt_model": "large-v3-turbo"
+}

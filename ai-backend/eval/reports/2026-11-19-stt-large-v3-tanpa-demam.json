@@ -1,0 +1,83 @@
+{
+ "label": "suara sintesis TTS (eSpeak), audio campuran",
+ "stt_model": "large-v3",
+ "cases": 6,
+ "wer_norm": 0.1001,
+ "realtime_factor": 0.237,
+ "recall_angka": 1.0,
+ "recall_obat": 0.0,
+ "recall_negasi": 1.0,
+ "recall_satuan": 1.0,
+ "count_angka": 34,
+ "count_obat": 0,
+ "count_negasi": 129,
+ "count_satuan": 2,
+ "per_case": [
+  {
+   "id": "FIKTIF-AN-07",
+   "seconds": 61.6,
+   "wer_norm": 0.0683,
+   "recall": {
+    "angka": "3/3",
+    "obat": "0/0",
+    "negasi": "26/26",
+    "satuan": "0/0"
+   }
+  },
+  {
+   "id": "FIKTIF-AN-08",
+   "seconds": 74.6,
+   "wer_norm": 0.0545,
+   "recall": {
+    "angka": "4/4",
+    "obat": "0/0",
+    "negasi": "22/22",
+    "satuan": "0/0"
+   }
+  },
+  {
+   "id": "FIKTIF-PD-07",
+   "seconds": 68.0,
+   "wer_norm": 0.1062,
+   "recall": {
+    "angka": "10/10",
+    "obat": "0/0",
+    "negasi": "19/19",
+    "satuan": "0/0"
+   }
+  },
+  {
+   "id": "FIKTIF-PD-08",
+   "seconds": 52.5,
+   "wer_norm": 0.0716,
+   "recall": {
+    "angka": "3/3",
+    "obat": "0/0",
+    "negasi": "20/20",
+    "satuan": "2/2"
+   }
+  },
+  {
+   "id": "FIKTIF-SR-07",
+   "seconds": 72.3,
+   "wer_norm": 0.1962,
+   "recall": {
+    "angka": "9/9",
+    "obat": "0/0",
+    "negasi": "19/19",
+    "satuan": "0/0"
+   }
+  },
+  {
+   "id": "FIKTIF-SR-08",
+   "seconds": 80.5,
+   "wer_norm": 0.1012,
+   "recall": {
+    "angka": "5/5",
+    "obat": "0/0",
+    "negasi": "23/23",
+    "satuan": "0/0"
+   }
+  }
+ ]
+}

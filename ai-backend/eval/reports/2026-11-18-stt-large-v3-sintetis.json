@@ -1,0 +1,14 @@
+{
+  "label": "fiktif",
+  "model": "large-v3@69f74147e333",
+  "device": "cuda",
+  "compute_type": "int8_float16",
+  "audio_seconds": 300.0,
+  "cold_runtime_seconds": 90.43,
+  "cold_rtf": 0.3014,
+  "wer": 0.0428,
+  "cer": 0.0191,
+  "segment_count": 48,
+  "device_vram_baseline_mib": 1847,
+  "device_vram_peak_mib": 4831
+}

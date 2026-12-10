@@ -1,0 +1,9 @@
+# Akhir baris selalu LF di repo dan folder kerja, juga di Windows: skrip yang dijalankan di container Linux rusak bila
+# ber-CRLF, dan perbedaan akhir baris membuat diff penuh perubahan palsu.
+* text=auto eol=lf
+*.envsh text eol=lf
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

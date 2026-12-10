@@ -1,0 +1,14 @@
+{
+  "source": "fiktif",
+  "audio_seconds": 1800.0,
+  "source_clip_seconds": 64.085,
+  "bytes": 57600078,
+  "stt_model": "large-v3-turbo@e76620f83d5f",
+  "segments": 17,
+  "last_segment_end_ms": 63700,
+  "stt_seconds": 104.61,
+  "analysis_model": "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48",
+  "analysis_seconds": 54.468,
+  "manual": false,
+  "soap_evidenced": 14
+}

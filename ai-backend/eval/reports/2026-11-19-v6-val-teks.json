@@ -1,0 +1,379 @@
+{
+  "label": "draf, belum ditinjau klinisi; suara sintesis TTS",
+  "name": "v6-val-teks",
+  "date": "2026-11-19",
+  "mode": "text",
+  "splits": [
+    "validation"
+  ],
+  "observations": "D:\\MedVoice-Tools\\eval30-runs\\v6-val-teks\\observations.json",
+  "command": "python -m eval.run_eval30 --mode text --splits validation --name v6-val-teks",
+  "models": [
+    "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48"
+  ],
+  "stt_models": [
+    "referensi"
+  ],
+  "prompt_versions": [
+    "250a55c417e44449d97aa71b6d00979e457b348d703a86703e3eacb46ca0daa6"
+  ],
+  "manual_cases": [],
+  "metrics": {
+    "cases": 6,
+    "wer": 0.0,
+    "cer": 0.0,
+    "item_precision": 0.18018018018018017,
+    "item_recall": 0.4166666666666667,
+    "omission_rate": 0.5833333333333334,
+    "wer_norm": 0.0,
+    "cer_norm": 0.0,
+    "item_precision_norm": 0.3333333333333333,
+    "item_recall_norm": 0.7708333333333334,
+    "omission_rate_norm": 0.22916666666666666,
+    "status_relaxed_norm": 5,
+    "items_predicted": 111,
+    "soap_unsupported_auto": 0.0,
+    "soap_unsupported_reviewed": null,
+    "missed_recall": null,
+    "codes_top_1": null,
+    "codes_top_5": null,
+    "confidence_ece": null,
+    "confidence_count": 0,
+    "vram_peak_mib": null,
+    "items_by_field": {
+      "keluhan_utama": {
+        "precision": 0.2777777777777778,
+        "recall": 0.38461538461538464
+      },
+      "keluhan_lain": {
+        "precision": 0.2619047619047619,
+        "recall": 0.7857142857142857
+      },
+      "riwayat": {
+        "precision": 0.25,
+        "recall": 0.5714285714285714
+      },
+      "tanda_vital": {
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "rencana": {
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "alergi": {
+        "precision": 0.0,
+        "recall": null
+      },
+      "pemeriksaan_fisik": {
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "diagnosis": {
+        "precision": 0.0,
+        "recall": null
+      },
+      "tindakan": {
+        "precision": 0.0,
+        "recall": null
+      },
+      "penunjang": {
+        "precision": 0.0,
+        "recall": 0.0
+      }
+    },
+    "fields_norm": {
+      "keluhan_utama": {
+        "precision": 0.5555555555555556,
+        "recall": 0.7692307692307693
+      },
+      "keluhan_lain": {
+        "precision": 0.2857142857142857,
+        "recall": 0.8571428571428571
+      },
+      "riwayat": {
+        "precision": 0.375,
+        "recall": 0.8571428571428571
+      },
+      "tanda_vital": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "rencana": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333
+      },
+      "alergi": {
+        "precision": 0.0,
+        "recall": null
+      },
+      "pemeriksaan_fisik": {
+        "precision": 0.3,
+        "recall": 0.6
+      },
+      "diagnosis": {
+        "precision": 0.0,
+        "recall": null
+      },
+      "tindakan": {
+        "precision": 0.0,
+        "recall": null
+      },
+      "penunjang": {
+        "precision": 0.16666666666666666,
+        "recall": 0.5
+      }
+    },
+    "codes_by_system": {},
+    "latency_ms": {
+      "analyze": {
+        "p50": 38554.48660001275,
+        "p95": 47582.92610000353
+      }
+    },
+    "failures": [
+      {
+        "id": "FIKTIF-PD-07",
+        "items": [
+          1,
+          4,
+          5,
+          6,
+          7
+        ],
+        "items_norm": [
+          1,
+          4,
+          7
+        ],
+        "soap": [],
+        "codes": [],
+        "missed": []
+      },
+      {
+        "id": "FIKTIF-PD-08",
+        "items": [
+          1,
+          5,
+          6,
+          7
+        ],
+        "items_norm": [
+          5,
+          7
+        ],
+        "soap": [],
+        "codes": [],
+        "missed": []
+      },
+      {
+        "id": "FIKTIF-AN-07",
+        "items": [
+          1,
+          3,
+          5,
+          6,
+          7
+        ],
+        "items_norm": [
+          7
+        ],
+        "soap": [],
+        "codes": [],
+        "missed": []
+      },
+      {
+        "id": "FIKTIF-AN-08",
+        "items": [
+          1,
+          6,
+          7
+        ],
+        "items_norm": [
+          6
+        ],
+        "soap": [],
+        "codes": [],
+        "missed": []
+      },
+      {
+        "id": "FIKTIF-SR-07",
+        "items": [
+          1,
+          6,
+          7,
+          8
+        ],
+        "items_norm": [],
+        "soap": [],
+        "codes": [],
+        "missed": []
+      },
+      {
+        "id": "FIKTIF-SR-08",
+        "items": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "items_norm": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "soap": [],
+        "codes": [],
+        "missed": []
+      }
+    ]
+  },
+  "by_split": {
+    "validation": {
+      "cases": 6,
+      "wer": 0.0,
+      "cer": 0.0,
+      "item_precision": 0.18018018018018017,
+      "item_recall": 0.4166666666666667,
+      "omission_rate": 0.5833333333333334,
+      "wer_norm": 0.0,
+      "cer_norm": 0.0,
+      "item_precision_norm": 0.3333333333333333,
+      "item_recall_norm": 0.7708333333333334,
+      "omission_rate_norm": 0.22916666666666666,
+      "status_relaxed_norm": 5,
+      "items_predicted": 111,
+      "soap_unsupported_auto": 0.0,
+      "soap_unsupported_reviewed": null,
+      "missed_recall": null,
+      "codes_top_1": null,
+      "codes_top_5": null,
+      "confidence_ece": null,
+      "confidence_count": 0,
+      "vram_peak_mib": null
+    }
+  },
+  "by_specialty": {
+    "anak": {
+      "cases": 2,
+      "wer": 0.0,
+      "cer": 0.0,
+      "item_precision": 0.1951219512195122,
+      "item_recall": 0.5,
+      "omission_rate": 0.5,
+      "wer_norm": 0.0,
+      "cer_norm": 0.0,
+      "item_precision_norm": 0.34146341463414637,
+      "item_recall_norm": 0.875,
+      "omission_rate_norm": 0.125,
+      "status_relaxed_norm": 1,
+      "items_predicted": 41,
+      "soap_unsupported_auto": 0.0,
+      "soap_unsupported_reviewed": null,
+      "missed_recall": null,
+      "codes_top_1": null,
+      "codes_top_5": null,
+      "confidence_ece": null,
+      "confidence_count": 0,
+      "vram_peak_mib": null
+    },
+    "penyakit_dalam": {
+      "cases": 2,
+      "wer": 0.0,
+      "cer": 0.0,
+      "item_precision": 0.1794871794871795,
+      "item_recall": 0.4375,
+      "omission_rate": 0.5625,
+      "wer_norm": 0.0,
+      "cer_norm": 0.0,
+      "item_precision_norm": 0.28205128205128205,
+      "item_recall_norm": 0.6875,
+      "omission_rate_norm": 0.3125,
+      "status_relaxed_norm": 2,
+      "items_predicted": 39,
+      "soap_unsupported_auto": 0.0,
+      "soap_unsupported_reviewed": null,
+      "missed_recall": null,
+      "codes_top_1": null,
+      "codes_top_5": null,
+      "confidence_ece": null,
+      "confidence_count": 0,
+      "vram_peak_mib": null
+    },
+    "saraf": {
+      "cases": 2,
+      "wer": 0.0,
+      "cer": 0.0,
+      "item_precision": 0.16129032258064516,
+      "item_recall": 0.3125,
+      "omission_rate": 0.6875,
+      "wer_norm": 0.0,
+      "cer_norm": 0.0,
+      "item_precision_norm": 0.3870967741935484,
+      "item_recall_norm": 0.75,
+      "omission_rate_norm": 0.25,
+      "status_relaxed_norm": 2,
+      "items_predicted": 31,
+      "soap_unsupported_auto": 0.0,
+      "soap_unsupported_reviewed": null,
+      "missed_recall": null,
+      "codes_top_1": null,
+      "codes_top_5": null,
+      "confidence_ece": null,
+      "confidence_count": 0,
+      "vram_peak_mib": null
+    }
+  },
+  "by_channel": {
+    "campuran": {
+      "cases": 3,
+      "wer": 0.0,
+      "cer": 0.0,
+      "item_precision": 0.22807017543859648,
+      "item_recall": 0.52,
+      "omission_rate": 0.48,
+      "wer_norm": 0.0,
+      "cer_norm": 0.0,
+      "item_precision_norm": 0.3684210526315789,
+      "item_recall_norm": 0.84,
+      "omission_rate_norm": 0.16,
+      "status_relaxed_norm": 5,
+      "items_predicted": 57,
+      "soap_unsupported_auto": 0.0,
+      "soap_unsupported_reviewed": null,
+      "missed_recall": null,
+      "codes_top_1": null,
+      "codes_top_5": null,
+      "confidence_ece": null,
+      "confidence_count": 0,
+      "vram_peak_mib": null
+    },
+    "dua_kanal": {
+      "cases": 3,
+      "wer": 0.0,
+      "cer": 0.0,
+      "item_precision": 0.12962962962962962,
+      "item_recall": 0.30434782608695654,
+      "omission_rate": 0.6956521739130435,
+      "wer_norm": 0.0,
+      "cer_norm": 0.0,
+      "item_precision_norm": 0.2962962962962963,
+      "item_recall_norm": 0.6956521739130435,
+      "omission_rate_norm": 0.30434782608695654,
+      "status_relaxed_norm": 0,
+      "items_predicted": 54,
+      "soap_unsupported_auto": 0.0,
+      "soap_unsupported_reviewed": null,
+      "missed_recall": null,
+      "codes_top_1": null,
+      "codes_top_5": null,
+      "confidence_ece": null,
+      "confidence_count": 0,
+      "vram_peak_mib": null
+    }
+  }
+}

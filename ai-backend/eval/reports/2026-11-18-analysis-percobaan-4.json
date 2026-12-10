@@ -1,0 +1,323 @@
+[
+  {
+    "scenario": "A-fiktif",
+    "clinical_reviewed": false,
+    "model": "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48",
+    "prompt_version": "2ec61376caf5ea0d4188a82d0891822768246db9d117d222d218a3fbee1e8339",
+    "seconds": 58.322,
+    "manual": false,
+    "attempts": 1,
+    "items": 22,
+    "verdicts": {
+      "ditandai": 1,
+      "diterima": 21
+    },
+    "review_reasons": {
+      "angka_tidak_didukung": 1,
+      "teks_tidak_didukung": 1
+    },
+    "missed": 1,
+    "omission_probe": {
+      "mention": "amoksisilin",
+      "detected": true
+    },
+    "soap_evidenced": 21,
+    "soap_links_valid": true,
+    "quotes_valid": true,
+    "speaker_valid": true,
+    "anchors": [
+      {
+        "field": "tanda_vital",
+        "anchor": "158",
+        "present": true,
+        "observations": [
+          {
+            "field": "tanda_vital",
+            "status": "dinyatakan_dokter",
+            "segment_idxs": [
+              10
+            ],
+            "reasons": []
+          }
+        ]
+      },
+      {
+        "field": "diagnosis",
+        "anchor": "hipertensi",
+        "present": true,
+        "observations": [
+          {
+            "field": "diagnosis",
+            "status": "dinyatakan_dokter",
+            "segment_idxs": [
+              13
+            ],
+            "reasons": []
+          }
+        ]
+      },
+      {
+        "field": "obat",
+        "anchor": "amlodipin",
+        "present": true,
+        "observations": [
+          {
+            "field": "obat",
+            "status": "dilaporkan_pasien",
+            "segment_idxs": [
+              6,
+              7
+            ],
+            "reasons": []
+          },
+          {
+            "field": "obat",
+            "status": "dinyatakan_dokter",
+            "segment_idxs": [
+              14
+            ],
+            "reasons": []
+          }
+        ]
+      },
+      {
+        "field": "alergi",
+        "anchor": "amoksisilin",
+        "present": true,
+        "observations": [
+          {
+            "field": "alergi",
+            "status": "dilaporkan_pasien",
+            "segment_idxs": [
+              9
+            ],
+            "reasons": []
+          },
+          {
+            "field": "alergi",
+            "status": "dilaporkan_pasien",
+            "segment_idxs": [
+              8,
+              9
+            ],
+            "reasons": []
+          },
+          {
+            "field": "keluhan_utama",
+            "status": "dilaporkan_pasien",
+            "segment_idxs": [
+              9
+            ],
+            "reasons": []
+          }
+        ]
+      }
+    ],
+    "passed": false
+  },
+  {
+    "scenario": "B-fiktif",
+    "clinical_reviewed": false,
+    "model": "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48",
+    "prompt_version": "250a55c417e44449d97aa71b6d00979e457b348d703a86703e3eacb46ca0daa6",
+    "seconds": 41.864,
+    "manual": false,
+    "attempts": 1,
+    "items": 12,
+    "verdicts": {
+      "diterima": 7,
+      "ditandai": 5
+    },
+    "review_reasons": {
+      "status_negasi_dikoreksi": 5,
+      "nama_obat_tidak_didukung": 1
+    },
+    "missed": 0,
+    "omission_probe": {
+      "mention": "parasetamol",
+      "detected": true
+    },
+    "soap_evidenced": 11,
+    "soap_links_valid": true,
+    "quotes_valid": true,
+    "speaker_valid": true,
+    "anchors": [
+      {
+        "field": "keluhan_utama",
+        "anchor": "demam",
+        "present": true,
+        "observations": [
+          {
+            "field": "keluhan_utama",
+            "status": "dilaporkan_pasien",
+            "segment_idxs": [
+              1
+            ],
+            "reasons": []
+          },
+          {
+            "field": "penunjang",
+            "status": "direncanakan",
+            "segment_idxs": [
+              5
+            ],
+            "reasons": [
+              "status_negasi_dikoreksi"
+            ]
+          },
+          {
+            "field": "obat",
+            "status": "dilaporkan_pasien",
+            "segment_idxs": [
+              6
+            ],
+            "reasons": [
+              "status_negasi_dikoreksi"
+            ]
+          }
+        ]
+      },
+      {
+        "field": "tanda_vital",
+        "anchor": "38",
+        "present": true,
+        "observations": [
+          {
+            "field": "tanda_vital",
+            "status": "dilaporkan_pasien",
+            "segment_idxs": [
+              4
+            ],
+            "reasons": []
+          }
+        ]
+      },
+      {
+        "field": "penunjang",
+        "anchor": "darah lengkap",
+        "present": true,
+        "observations": [
+          {
+            "field": "penunjang",
+            "status": "direncanakan",
+            "segment_idxs": [
+              5
+            ],
+            "reasons": [
+              "status_negasi_dikoreksi"
+            ]
+          }
+        ]
+      },
+      {
+        "field": "obat",
+        "anchor": "parasetamol",
+        "present": true,
+        "observations": [
+          {
+            "field": "obat",
+            "status": "dilaporkan_pasien",
+            "segment_idxs": [
+              6
+            ],
+            "reasons": [
+              "status_negasi_dikoreksi"
+            ]
+          }
+        ]
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "C-fiktif-draf",
+    "clinical_reviewed": false,
+    "model": "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48",
+    "prompt_version": "250a55c417e44449d97aa71b6d00979e457b348d703a86703e3eacb46ca0daa6",
+    "seconds": 23.666,
+    "manual": false,
+    "attempts": 1,
+    "items": 6,
+    "verdicts": {
+      "diterima": 5,
+      "ditandai": 1
+    },
+    "review_reasons": {
+      "nama_obat_tidak_didukung": 1
+    },
+    "missed": 4,
+    "omission_probe": {
+      "mention": "clopidogrel",
+      "detected": true
+    },
+    "soap_evidenced": 5,
+    "soap_links_valid": true,
+    "quotes_valid": true,
+    "speaker_valid": true,
+    "anchors": [
+      {
+        "field": "keluhan_utama",
+        "anchor": "kelemahan",
+        "present": true,
+        "observations": [
+          {
+            "field": "keluhan_utama",
+            "status": "dilaporkan_pasien",
+            "segment_idxs": [
+              1
+            ],
+            "reasons": []
+          }
+        ]
+      },
+      {
+        "field": "tanda_vital",
+        "anchor": "142",
+        "present": true,
+        "observations": [
+          {
+            "field": "tanda_vital",
+            "status": "dilaporkan_pasien",
+            "segment_idxs": [
+              2
+            ],
+            "reasons": []
+          }
+        ]
+      },
+      {
+        "field": "obat",
+        "anchor": "clopidogrel",
+        "present": false,
+        "observations": [
+          {
+            "field": "obat",
+            "status": "dilaporkan_pasien",
+            "segment_idxs": [
+              3
+            ],
+            "reasons": [
+              "nama_obat_tidak_didukung"
+            ]
+          }
+        ]
+      },
+      {
+        "field": "tindakan",
+        "anchor": "fisioterapi",
+        "present": true,
+        "observations": [
+          {
+            "field": "tindakan",
+            "status": "direncanakan",
+            "segment_idxs": [
+              4
+            ],
+            "reasons": []
+          }
+        ]
+      }
+    ],
+    "passed": false
+  }
+]

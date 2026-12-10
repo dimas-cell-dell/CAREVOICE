@@ -1,0 +1,144 @@
+{
+ "label": "suara sintesis TTS; skenario fiktif",
+ "stt_model": "large-v3",
+ "llm_model": [
+  "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48"
+ ],
+ "prompt_versions": [
+  "250a55c417e44449d97aa71b6d00979e457b348d703a86703e3eacb46ca0daa6"
+ ],
+ "summary": {
+  "A-fiktif/dasar/campuran": {
+   "passed": 0,
+   "runs": 1,
+   "failed_anchors": [
+    "tanda_vital:158"
+   ],
+   "probe_misses": 0,
+   "unsupported_soap": 0,
+   "suspicion_as_diagnosis": 0,
+   "total_s_p50": 100.391,
+   "total_s_p95": 100.391
+  },
+  "A-fiktif/dasar/dua_kanal": {
+   "passed": 1,
+   "runs": 1,
+   "failed_anchors": [],
+   "probe_misses": 0,
+   "unsupported_soap": 0,
+   "suspicion_as_diagnosis": 0,
+   "total_s_p50": 108.906,
+   "total_s_p95": 108.906
+  },
+  "B-fiktif/dasar/campuran": {
+   "passed": 1,
+   "runs": 1,
+   "failed_anchors": [],
+   "probe_misses": 0,
+   "unsupported_soap": 0,
+   "suspicion_as_diagnosis": 0,
+   "total_s_p50": 43.799,
+   "total_s_p95": 43.799
+  },
+  "B-fiktif/dasar/dua_kanal": {
+   "passed": 1,
+   "runs": 1,
+   "failed_anchors": [],
+   "probe_misses": 0,
+   "unsupported_soap": 0,
+   "suspicion_as_diagnosis": 0,
+   "total_s_p50": 39.851,
+   "total_s_p95": 39.851
+  }
+ },
+ "runs": [
+  {
+   "config": "A-fiktif/dasar/campuran",
+   "attempt": 1,
+   "stt_ms": 40648,
+   "analyze_ms": 59743,
+   "total_ms": 100391,
+   "model": "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48",
+   "prompt_version": "250a55c417e44449d97aa71b6d00979e457b348d703a86703e3eacb46ca0daa6",
+   "passed": false,
+   "anchors": {
+    "tanda_vital:158": false,
+    "diagnosis:hipertensi": true,
+    "obat:amlodipin": true,
+    "alergi:amoksisilin": true
+   },
+   "probe_detected": true,
+   "unsupported_soap": 0,
+   "suspicion_as_diagnosis": 0,
+   "manual": false,
+   "items": 29,
+   "soap": 29
+  },
+  {
+   "config": "A-fiktif/dasar/dua_kanal",
+   "attempt": 1,
+   "stt_ms": 46284,
+   "analyze_ms": 62621,
+   "total_ms": 108906,
+   "model": "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48",
+   "prompt_version": "250a55c417e44449d97aa71b6d00979e457b348d703a86703e3eacb46ca0daa6",
+   "passed": true,
+   "anchors": {
+    "tanda_vital:158": true,
+    "diagnosis:hipertensi": true,
+    "obat:amlodipin": true,
+    "alergi:amoksisilin": true
+   },
+   "probe_detected": true,
+   "unsupported_soap": 0,
+   "suspicion_as_diagnosis": 0,
+   "manual": false,
+   "items": 43,
+   "soap": 32
+  },
+  {
+   "config": "B-fiktif/dasar/campuran",
+   "attempt": 1,
+   "stt_ms": 21588,
+   "analyze_ms": 22211,
+   "total_ms": 43799,
+   "model": "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48",
+   "prompt_version": "250a55c417e44449d97aa71b6d00979e457b348d703a86703e3eacb46ca0daa6",
+   "passed": true,
+   "anchors": {
+    "keluhan_utama:demam": true,
+    "tanda_vital:38": true,
+    "penunjang:darah lengkap": true,
+    "obat:parasetamol": true
+   },
+   "probe_detected": true,
+   "unsupported_soap": 0,
+   "suspicion_as_diagnosis": 0,
+   "manual": false,
+   "items": 12,
+   "soap": 11
+  },
+  {
+   "config": "B-fiktif/dasar/dua_kanal",
+   "attempt": 1,
+   "stt_ms": 22015,
+   "analyze_ms": 17836,
+   "total_ms": 39851,
+   "model": "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48",
+   "prompt_version": "250a55c417e44449d97aa71b6d00979e457b348d703a86703e3eacb46ca0daa6",
+   "passed": true,
+   "anchors": {
+    "keluhan_utama:demam": true,
+    "tanda_vital:38": true,
+    "penunjang:darah lengkap": true,
+    "obat:parasetamol": true
+   },
+   "probe_detected": true,
+   "unsupported_soap": 0,
+   "suspicion_as_diagnosis": 0,
+   "manual": false,
+   "items": 8,
+   "soap": 8
+  }
+ ]
+}

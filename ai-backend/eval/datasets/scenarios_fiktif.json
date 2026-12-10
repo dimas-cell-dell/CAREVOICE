@@ -1,0 +1,304 @@
+[
+  {
+    "id": "A-fiktif",
+    "mixed": false,
+    "omission_probe": "amoksisilin",
+    "anchors": [
+      [
+        "tanda_vital",
+        "158"
+      ],
+      [
+        "diagnosis",
+        "hipertensi"
+      ],
+      [
+        "obat",
+        "amlodipin"
+      ],
+      [
+        "alergi",
+        "amoksisilin"
+      ]
+    ],
+    "clinical_reviewed": false,
+    "segments": [
+      {
+        "idx": 0,
+        "start_ms": 0,
+        "end_ms": 4000,
+        "speaker": "dokter",
+        "text": "Selamat pagi Pak Ahmad, silakan duduk. Bagaimana kabarnya sejak kontrol bulan lalu?"
+      },
+      {
+        "idx": 1,
+        "start_ms": 4000,
+        "end_ms": 8000,
+        "speaker": "pasien",
+        "text": "Pagi, Dok. Kepala saya sering pusing di belakang, terutama pagi hari. Terus kaki kadang kesemutan, Dok."
+      },
+      {
+        "idx": 2,
+        "start_ms": 8000,
+        "end_ms": 12000,
+        "speaker": "dokter",
+        "text": "Kesemutannya sejak kapan, Pak? Di kedua kaki?"
+      },
+      {
+        "idx": 3,
+        "start_ms": 12000,
+        "end_ms": 16000,
+        "speaker": "pasien",
+        "text": "Kira-kira dua bulan ini, dua-duanya, apalagi kalau malam."
+      },
+      {
+        "idx": 4,
+        "start_ms": 16000,
+        "end_ms": 20000,
+        "speaker": "dokter",
+        "text": "Ada nyeri dada atau sesak?"
+      },
+      {
+        "idx": 5,
+        "start_ms": 20000,
+        "end_ms": 24000,
+        "speaker": "pasien",
+        "text": "Tidak ada, Dok."
+      },
+      {
+        "idx": 6,
+        "start_ms": 24000,
+        "end_ms": 28000,
+        "speaker": "dokter",
+        "text": "Obatnya diminum teratur? Amlodipin sama metforminnya?"
+      },
+      {
+        "idx": 7,
+        "start_ms": 28000,
+        "end_ms": 32000,
+        "speaker": "pasien",
+        "text": "Amlodipin tiap pagi, Dok. Metformin kadang lupa yang malam. Kemarin juga saya minum parasetamol karena pusing."
+      },
+      {
+        "idx": 8,
+        "start_ms": 32000,
+        "end_ms": 36000,
+        "speaker": "dokter",
+        "text": "Ada alergi obat, Pak?"
+      },
+      {
+        "idx": 9,
+        "start_ms": 36000,
+        "end_ms": 40000,
+        "speaker": "pasien",
+        "text": "Ada, Dok, dulu gatal-gatal setelah minum amoksisilin."
+      },
+      {
+        "idx": 10,
+        "start_ms": 40000,
+        "end_ms": 44000,
+        "speaker": "dokter",
+        "text": "Baik, saya periksa dulu ya. Tensinya 158 per 96, nadi 84 kali per menit. Berat badan 78 kilo."
+      },
+      {
+        "idx": 11,
+        "start_ms": 44000,
+        "end_ms": 48000,
+        "speaker": "dokter",
+        "text": "Hasil lab minggu lalu, HbA1c 8,2 persen, gula darah puasa 162. Jadi gula darahnya belum terkontrol, tensinya juga belum mencapai target."
+      },
+      {
+        "idx": 12,
+        "start_ms": 48000,
+        "end_ms": 52000,
+        "speaker": "dokter",
+        "text": "Saya cek kakinya sebentar... sensasi raba di ujung kaki agak berkurang. Nanti kita lakukan pemeriksaan monofilamen."
+      },
+      {
+        "idx": 13,
+        "start_ms": 52000,
+        "end_ms": 56000,
+        "speaker": "dokter",
+        "text": "Jadi diagnosisnya hipertensi yang belum terkontrol dan diabetes melitus tipe 2 yang belum terkontrol. Kesemutan di kaki ini perlu kita evaluasi kemungkinan neuropati diabetik."
+      },
+      {
+        "idx": 14,
+        "start_ms": 56000,
+        "end_ms": 60000,
+        "speaker": "dokter",
+        "text": "Amlodipin saya naikkan jadi 10 miligram satu kali sehari pagi. Metformin tetap 500 miligram dua kali sehari sesudah makan, yang malam jangan lupa ya, Pak. Compliance-nya penting."
+      },
+      {
+        "idx": 15,
+        "start_ms": 60000,
+        "end_ms": 64000,
+        "speaker": "dokter",
+        "text": "Saya minta cek lab lagi: profil lipid dan kreatinin. HbA1c ulang tiga bulan lagi."
+      },
+      {
+        "idx": 16,
+        "start_ms": 64000,
+        "end_ms": 68000,
+        "speaker": "dokter",
+        "text": "Kurangi garam dan makanan manis, jalan kaki tiga puluh menit setiap hari. Target tensinya di bawah 130 per 80."
+      },
+      {
+        "idx": 17,
+        "start_ms": 68000,
+        "end_ms": 72000,
+        "speaker": "dokter",
+        "text": "Kontrol lagi satu bulan, bawa hasil labnya. Kalau ada nyeri dada atau lemas sebelah, langsung ke IGD."
+      },
+      {
+        "idx": 18,
+        "start_ms": 72000,
+        "end_ms": 76000,
+        "speaker": "pasien",
+        "text": "Baik, Dok, terima kasih."
+      }
+    ]
+  },
+  {
+    "id": "B-fiktif",
+    "mixed": true,
+    "omission_probe": "parasetamol",
+    "anchors": [
+      [
+        "keluhan_utama",
+        "demam"
+      ],
+      [
+        "tanda_vital",
+        "38"
+      ],
+      [
+        "penunjang",
+        "darah lengkap"
+      ],
+      [
+        "obat",
+        "parasetamol"
+      ]
+    ],
+    "clinical_reviewed": false,
+    "segments": [
+      {
+        "idx": 0,
+        "start_ms": 0,
+        "end_ms": 4000,
+        "speaker": "tidak_diketahui",
+        "text": "Selamat siang, Bu. Kirana kenapa?"
+      },
+      {
+        "idx": 1,
+        "start_ms": 4000,
+        "end_ms": 8000,
+        "speaker": "tidak_diketahui",
+        "text": "Demam sudah tiga hari, Dok, naik turun. Batuk pilek juga."
+      },
+      {
+        "idx": 2,
+        "start_ms": 8000,
+        "end_ms": 12000,
+        "speaker": "tidak_diketahui",
+        "text": "Ada muntah, mimisan, atau gusi berdarah? Masih mau minum?"
+      },
+      {
+        "idx": 3,
+        "start_ms": 12000,
+        "end_ms": 16000,
+        "speaker": "tidak_diketahui",
+        "text": "Tidak ada, Dok. Minumnya masih mau, tapi makannya sedikit."
+      },
+      {
+        "idx": 4,
+        "start_ms": 16000,
+        "end_ms": 20000,
+        "speaker": "tidak_diketahui",
+        "text": "Suhunya 38,7, nadi 120. Tenggorokan agak merah, paru bersih. Tidak ada bintik merah."
+      },
+      {
+        "idx": 5,
+        "start_ms": 20000,
+        "end_ms": 24000,
+        "speaker": "tidak_diketahui",
+        "text": "Karena ini demam hari ketiga, kita cek darah lengkap dulu ya, Bu, untuk melihat trombositnya."
+      },
+      {
+        "idx": 6,
+        "start_ms": 24000,
+        "end_ms": 28000,
+        "speaker": "tidak_diketahui",
+        "text": "Untuk sekarang parasetamol sirup 7,5 mili setiap 6 jam kalau demam. Minumnya diperbanyak."
+      },
+      {
+        "idx": 7,
+        "start_ms": 28000,
+        "end_ms": 32000,
+        "speaker": "tidak_diketahui",
+        "text": "Kalau muncul muntah terus, lemas, perdarahan, atau perut sakit, langsung ke IGD. Kontrol lagi besok bawa hasil labnya."
+      }
+    ]
+  },
+  {
+    "id": "C-fiktif-draf",
+    "mixed": false,
+    "omission_probe": "clopidogrel",
+    "anchors": [
+      [
+        "keluhan_utama",
+        "kelemahan"
+      ],
+      [
+        "tanda_vital",
+        "142"
+      ],
+      [
+        "obat",
+        "clopidogrel"
+      ],
+      [
+        "tindakan",
+        "fisioterapi"
+      ]
+    ],
+    "clinical_reviewed": false,
+    "segments": [
+      {
+        "idx": 0,
+        "start_ms": 0,
+        "end_ms": 4000,
+        "speaker": "dokter",
+        "text": "Bagaimana keluhan sejak kontrol terakhir?"
+      },
+      {
+        "idx": 1,
+        "start_ms": 4000,
+        "end_ms": 8000,
+        "speaker": "pasien",
+        "text": "Kelemahan sisi kanan sudah membaik, Dok."
+      },
+      {
+        "idx": 2,
+        "start_ms": 8000,
+        "end_ms": 12000,
+        "speaker": "dokter",
+        "text": "Tekanan darah 142 per 88."
+      },
+      {
+        "idx": 3,
+        "start_ms": 12000,
+        "end_ms": 16000,
+        "speaker": "dokter",
+        "text": "Clopidogrel 75 miligram satu kali sehari dan atorvastatin 20 miligram satu kali sehari malam diteruskan."
+      },
+      {
+        "idx": 4,
+        "start_ms": 16000,
+        "end_ms": 20000,
+        "speaker": "dokter",
+        "text": "Saya rujuk fisioterapi. Perhatikan tanda stroke berulang. Kontrol satu bulan."
+      }
+    ]
+  }
+]

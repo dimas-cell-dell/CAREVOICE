@@ -1,0 +1,123 @@
+name: medvoice-demo
+
+x-go: &go
+  image: medvoice-demo-go
+  build: ../BE-MEDVOICE
+  environment: &go-env
+    APP_ENV: development
+    TIMEZONE: Asia/Jakarta
+    DATABASE_URL: postgres://medvoice_demo:${DEMO_DB_PASSWORD:?Isi rahasia demo}@postgres:5432/medvoice_demo?sslmode=disable
+    JWT_SECRET: ${DEMO_JWT_SECRET:?Isi rahasia demo}
+    API_KEY_PEPPER: ${DEMO_API_PEPPER:?Isi rahasia demo}
+    AI_SERVICE_KEY: ${DEMO_AI_KEY:?Isi rahasia demo}
+    AI_BACKEND_URL: http://ai-backend:8000
+    KEEP_AUDIO: 'false'
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: medvoice_demo
+      POSTGRES_USER: medvoice_demo
+      POSTGRES_PASSWORD: ${DEMO_DB_PASSWORD}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -U, medvoice_demo, -d, medvoice_demo]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *go
+    entrypoint: [/app/migrate]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  seed:
+    <<: *go
+    entrypoint: [/app/seed]
+    command: [-demo]
+    profiles: [seed]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  app:
+    <<: *go
+    environment:
+      <<: *go-env
+      HTTP_ADDR: ':8080'
+      AUDIO_DIR: /audio
+      CORS_ALLOWED_ORIGINS: http://localhost:${DEMO_WEB_PORT:-5188}
+    volumes:
+      - audio:/audio
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      ai-backend:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, /app/healthcheck]
+      interval: 4s
+      timeout: 4s
+      retries: 20
+
+  web:
+    image: medvoice-demo-web
+    build: ../FE-MEDVOICE
+    environment:
+      API_UPSTREAM: http://app:8080
+    ports:
+      - '127.0.0.1:${DEMO_WEB_PORT:-5188}:80'
+    depends_on:
+      app:
+        condition: service_healthy
+
+  ai-backend:
+    image: medvoice-demo-ai
+    build:
+      context: .
+      target: gpu
+    gpus: all
+    read_only: true
+    tmpfs:
+      - /tmp:size=768m,mode=1777
+    environment:
+      AI_PROVIDER: local
+      ANALYSIS_PROVIDER: ollama
+      AI_SERVICE_KEY: ${DEMO_AI_KEY}
+      STT_MODEL: ${DEMO_STT_MODEL:-large-v3}
+      STT_DEVICE: cuda
+      STT_COMPUTE_TYPE: int8_float16
+      STT_MODEL_PATH: /models/stt
+      TERMINOLOGY_DATABASE: /models/terminology.sqlite
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${DEMO_OLLAMA_MODEL:-qwen2.5:7b-instruct-q4_K_M}
+    volumes:
+      - type: bind
+        source: ${DEMO_STT_PATH:?Isi lokasi snapshot Whisper}
+        target: /models/stt
+        read_only: true
+      - type: bind
+        source: ${DEMO_TERMINOLOGY_PATH:?Isi lokasi indeks fiktif}
+        target: /models/terminology.sqlite
+        read_only: true
+    ports:
+      - '127.0.0.1:${DEMO_AI_PORT:-28008}:8000'
+
+  ollama:
+    image: ollama/ollama:0.40.16
+    gpus: all
+    environment:
+      OLLAMA_NO_CLOUD: 'true'
+      OLLAMA_MODELS: /root/.ollama/models
+    volumes:
+      - type: bind
+        source: ${DEMO_OLLAMA_PATH:?Isi cache model Ollama lokal}
+        target: /root/.ollama/models
+
+volumes:
+  data:
+  audio:

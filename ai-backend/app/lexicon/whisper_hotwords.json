@@ -1,0 +1,9 @@
+{
+ "_keterangan": "Urutan istilah untuk initial_prompt dan hotwords Whisper. Perluasan diukur terpisah (P3.1) karena memengaruhi STT.",
+ "istilah": [
+  "tekanan darah", "nadi", "suhu", "mmHg", "miligram", "mikrogram",
+  "amlodipin", "metformin", "parasetamol", "amoksisilin", "clopidogrel",
+  "HbA1c", "GDS", "kreatinin", "profil lipid", "darah lengkap", "trombosit",
+  "hipertensi", "diabetes melitus"
+ ]
+}

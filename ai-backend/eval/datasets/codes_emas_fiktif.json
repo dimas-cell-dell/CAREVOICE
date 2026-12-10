@@ -1,0 +1,16 @@
+[
+  {"system":"ICD10","query":"darah tinggi","code":"FAKE-ICD10-001"},
+  {"system":"ICD10","query":"diabetes tipe 2","code":"FAKE-ICD10-002"},
+  {"system":"ICD10","query":"upper respiratory tract infection","code":"FAKE-ICD10-003"},
+  {"system":"ICD9CM","query":"monofilment","code":"FAKE-ICD9CM-001"},
+  {"system":"ICD9CM","query":"physical therapy","code":"FAKE-ICD9CM-002"},
+  {"system":"KFA","query":"amlodipine","code":"FAKE-KFA-001"},
+  {"system":"KFA","query":"metfornin","code":"FAKE-KFA-002"},
+  {"system":"KFA","query":"acetaminophen","code":"FAKE-KFA-003"},
+  {"system":"KFA","query":"clopidogrell","code":"FAKE-KFA-004"},
+  {"system":"KFA","query":"atorvastatin","code":"FAKE-KFA-005"},
+  {"system":"LOINC","query":"HbA1c","code":"FAKE-LOINC-001"},
+  {"system":"LOINC","query":"complete blood count","code":"FAKE-LOINC-002"},
+  {"system":"LOINC","query":"lipid panel","code":"FAKE-LOINC-003"},
+  {"system":"LOINC","query":"kretinin","code":"FAKE-LOINC-004"}
+]

@@ -1,0 +1,7 @@
+{
+  "name": "medvoice-e2e-fiktif",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.65.1" }
+}

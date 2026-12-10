@@ -1,0 +1,55 @@
+# CI frontend MedVoice (FE-MEDVOICE): jalan bila folder FE-MEDVOICE atau workflow ini berubah.
+#   pasang dependensi persis sesuai package-lock -> unit test -> build produksi -> image nginx bisa dibangun.
+name: fe
+
+on:
+  push:
+    branches: [main]
+    paths: ["FE-MEDVOICE/**", ".github/workflows/fe.yml"]
+  pull_request:
+    paths: ["FE-MEDVOICE/**", ".github/workflows/fe.yml"]
+
+concurrency:
+  group: fe-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: FE-MEDVOICE
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: FE-MEDVOICE/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker build
+        run: docker build -t medvoice-web:ci .
+      # nginx harus bisa menyala walau backend belum ada (nama host API di-resolve saat ada permintaan).
+      - name: nginx menyala tanpa backend
+        run: |
+          docker run -d --name web -e API_UPSTREAM=http://backend-belum-ada:8080 -p 8080:80 medvoice-web:ci
+          for i in $(seq 1 20); do
+            code="$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/ui/ || true)"
+            [ "$code" = "200" ] && exit 0
+            sleep 1
+          done
+          docker logs web
+          exit 1

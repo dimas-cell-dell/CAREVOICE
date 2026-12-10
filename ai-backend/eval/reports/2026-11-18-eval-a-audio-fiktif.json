@@ -1,0 +1,115 @@
+{
+  "label": "fiktif",
+  "reviewed": false,
+  "models": [
+    "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48"
+  ],
+  "stt_models": [
+    "large-v3@69f74147e333"
+  ],
+  "prompt_versions": [
+    "250a55c417e44449d97aa71b6d00979e457b348d703a86703e3eacb46ca0daa6"
+  ],
+  "metrics": {
+    "cases": 1,
+    "wer": 0.0427807486631016,
+    "cer": 0.01913265306122449,
+    "item_precision": 0.0,
+    "item_recall": 0.0,
+    "omission_rate": 1.0,
+    "soap_unsupported_auto": 0.0,
+    "soap_unsupported_reviewed": null,
+    "missed_recall": null,
+    "codes_top_1": 0.0,
+    "codes_top_5": 0.0,
+    "confidence_ece": null,
+    "confidence_count": 0,
+    "vram_peak_mib": 6583,
+    "items_by_field": {
+      "keluhan_utama": {
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "tanda_vital": {
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "alergi": {
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "obat": {
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "penunjang": {
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "diagnosis": {
+        "precision": 0.0,
+        "recall": null
+      },
+      "edukasi": {
+        "precision": 0.0,
+        "recall": null
+      },
+      "tindakan": {
+        "precision": 0.0,
+        "recall": null
+      },
+      "rencana": {
+        "precision": 0.0,
+        "recall": null
+      },
+      "keluhan_lain": {
+        "precision": 0.0,
+        "recall": null
+      },
+      "pemeriksaan_fisik": {
+        "precision": 0.0,
+        "recall": null
+      }
+    },
+    "codes_by_system": {
+      "KFA": {
+        "top_1": 0.0,
+        "top_5": 0.0,
+        "count": 1
+      },
+      "LOINC": {
+        "top_1": 0.0,
+        "top_5": 0.0,
+        "count": 1
+      }
+    },
+    "latency_ms": {
+      "transcribe": {
+        "p50": 103201.63209999737,
+        "p95": 103201.63209999737
+      },
+      "analyze": {
+        "p50": 76705.9941999978,
+        "p95": 76705.9941999978
+      }
+    },
+    "failures": [
+      {
+        "id": "FIKTIF-A-300S-MIXED",
+        "items": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "soap": [],
+        "codes": [
+          3,
+          4
+        ],
+        "missed": []
+      }
+    ]
+  }
+}

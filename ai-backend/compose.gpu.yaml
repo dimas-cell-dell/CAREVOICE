@@ -1,0 +1,18 @@
+services:
+  ai-backend:
+    build:
+      target: gpu
+    gpus: all
+    environment:
+      AI_PROVIDER: local
+      STT_MODEL_PATH: /models/stt
+      STT_DEVICE: cuda
+      STT_COMPUTE_TYPE: int8_float16
+      STT_SCRATCH: /tmp
+    volumes:
+      - type: bind
+        source: ${STT_MODEL_HOST_PATH:?Isi STT_MODEL_HOST_PATH dengan snapshot model pada host}
+        target: /models/stt
+        read_only: true
+    tmpfs: !override
+      - /tmp:size=768m,mode=1777

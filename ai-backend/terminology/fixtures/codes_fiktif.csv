@@ -1,0 +1,15 @@
+system,version,code,display,aliases
+ICD10,fixture-2026-11-18,FAKE-ICD10-001,Hipertensi tidak terkontrol,darah tinggi tekanan darah tinggi uncontrolled hypertension
+ICD10,fixture-2026-11-18,FAKE-ICD10-002,Diabetes melitus tipe 2,kencing manis gula darah type 2 diabetes mellitus
+ICD10,fixture-2026-11-18,FAKE-ICD10-003,Infeksi saluran napas atas,upper respiratory tract infection ispa
+ICD9CM,fixture-2026-11-18,FAKE-ICD9CM-001,Pemeriksaan monofilamen,monofilament foot sensory test
+ICD9CM,fixture-2026-11-18,FAKE-ICD9CM-002,Fisioterapi,terapi fisik physiotherapy physical therapy
+KFA,fixture-2026-11-18,FAKE-KFA-001,Amlodipin,amlodipine
+KFA,fixture-2026-11-18,FAKE-KFA-002,Metformin,metformin
+KFA,fixture-2026-11-18,FAKE-KFA-003,Parasetamol,paracetamol acetaminophen
+KFA,fixture-2026-11-18,FAKE-KFA-004,Clopidogrel,clopidogrel
+KFA,fixture-2026-11-18,FAKE-KFA-005,Atorvastatin,atorvastatin
+LOINC,fixture-2026-11-18,FAKE-LOINC-001,HbA1c,hemoglobin terglikasi glycated hemoglobin
+LOINC,fixture-2026-11-18,FAKE-LOINC-002,Darah lengkap,hitung darah lengkap complete blood count cbc
+LOINC,fixture-2026-11-18,FAKE-LOINC-003,Profil lipid,panel lemak darah lipid panel
+LOINC,fixture-2026-11-18,FAKE-LOINC-004,Kreatinin,serum creatinine

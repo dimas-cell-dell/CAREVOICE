@@ -1,0 +1,1896 @@
+{
+ "review_status": "draft_gold_unreviewed",
+ "label": "draf, belum ditinjau klinisi",
+ "source": "Dataset-MedVoice-30 scenarios/*.json dan transkrip/*.json (naskah TTS)",
+ "notes": [
+  "Status mengikuti penutur sebenarnya pada naskah, termasuk kasus audio campuran.",
+  "Teks butir memakai digit untuk bilangan; bukti tetap verbatim dari transkrip referensi.",
+  "omitted_mentions dan codes sengaja kosong; lihat GOLD-CHANGELOG.md."
+ ],
+ "cases": [
+  {
+   "id": "FIKTIF-PD-01",
+   "specialty": "penyakit_dalam",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Saya siap menceritakan yang saya ingat. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Saya datang membawa catatan tensi. Minggu ini angka atas sering lebih tinggi ketika baru pulang bekerja. Sesekali kepala terasa berat di belakang, terutama kalau belum duduk beristirahat. Saya masih bisa menyelesaikan pekerjaan dan rasa berat itu biasanya hilang sendiri. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Keluhan kepala pertama kali terasa tiga hari yang lalu, sekitar jam enam sore. Saya mengukur tensi segera setelah naik tangga. Besok paginya saya ukur lagi setelah duduk beberapa menit. Angka pagi itu berbeda, jadi saya menulis kedua waktu di kertas terpisah. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Tidak ada nyeri dada, tidak ada sesak saat duduk, dan tangan tidak terasa lemas sebelah. Saya juga tidak pingsan. Terkadang mata terasa lelah setelah melihat layar, tetapi saya masih bisa membaca dan keluhan itu sudah ada sebelum kepala terasa berat. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Ayah pernah berobat karena tekanan darah tinggi. Catatan saya sendiri dulu disimpan di ponsel lama. Saya belum pernah dirawat karena keluhan ini. Tidak ada alergi obat yang saya ketahui, termasuk ketika pernah diberi antibiotik oleh dokter gigi. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Di bungkus tertulis amlodipin lima miligram. Saya meminumnya malam, tetapi hari Selasa saya lupa karena pulang terlambat. Saya tidak menambah dosis pada hari berikutnya. Saya bawa bungkusnya supaya nama dan kekuatannya bisa dibaca tanpa menebak. Pada pengukuran di ruang periksa hari ini, tekanan darah seratus lima puluh delapan per sembilan puluh enam milimeter air raksa. Nadi delapan puluh empat kali per menit. Catatan rumah kemarin pagi tertulis seratus tiga puluh per delapan puluh. Keduanya merupakan pengukuran terpisah. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Saya mau memastikan catatan obatnya. Saya minum sekali sehari, bukan dua kali. Yang dua kali itu jumlah pengukuran tensi pada hari Rabu, pagi dan sore. Keluhan kepala saya sebutkan mulai tiga hari lalu, bukan sejak minggu pertama bulan ini. Di draf ini saya pisahkan keluhan yang Anda laporkan, obat yang benar-benar diminum, dan dua pengukuran tekanan darah. Saya catat rencana meninjau catatan rumah saat kunjungan berikutnya. Hari ini tidak ada resep baru yang saya tuliskan pada simulasi ini. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 283.398,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "kepala terasa berat di belakang",
+     "evidence": "Sesekali kepala terasa berat di belakang, terutama kalau belum duduk beristirahat"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "keluhan kepala pertama kali terasa 3 hari yang lalu",
+     "evidence": "Keluhan kepala pertama kali terasa tiga hari yang lalu"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada nyeri dada",
+     "evidence": "Tidak ada nyeri dada"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada sesak saat duduk",
+     "evidence": "tidak ada sesak saat duduk"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak pingsan",
+     "evidence": "Saya juga tidak pingsan"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "ayah pernah berobat karena tekanan darah tinggi",
+     "evidence": "Ayah pernah berobat karena tekanan darah tinggi"
+    },
+    {
+     "field": "alergi",
+     "status": "dinegasi",
+     "text": "tidak ada alergi obat",
+     "evidence": "Tidak ada alergi obat yang saya ketahui"
+    },
+    {
+     "field": "obat",
+     "status": "dilaporkan_pasien",
+     "text": "amlodipin 5 mg",
+     "evidence": "Di bungkus tertulis amlodipin lima miligram"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "tekanan darah 158/96 mmHg",
+     "evidence": "tekanan darah seratus lima puluh delapan per sembilan puluh enam milimeter air raksa"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "nadi 84 kali per menit",
+     "evidence": "Nadi delapan puluh empat kali per menit"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "catatan rumah kemarin pagi 130/80",
+     "evidence": "Catatan rumah kemarin pagi tertulis seratus tiga puluh per delapan puluh"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "meninjau catatan rumah saat kunjungan berikutnya",
+     "evidence": "Saya catat rencana meninjau catatan rumah saat kunjungan berikutnya"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-PD-02",
+   "specialty": "penyakit_dalam",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Saya siap menceritakan yang saya ingat. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Saya ingin membahas hasil laboratorium yang dikirim minggu lalu. Saya sering haus setelah makan siang dan belakangan membawa botol lebih besar ke kantor. Kadang saya terbangun malam ingin buang air kecil, tetapi siang hari saya masih bekerja seperti biasa. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Rasa haus lebih terasa sejak sekitar dua minggu. Pada hari pengambilan darah saya tidak sarapan. Hasil gula dari alat di rumah pada Minggu sore saya ambil setelah makan, jadi saya sengaja tidak mencampurnya dengan angka yang tertulis pada lembar laboratorium. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Tidak ada muntah, nyeri perut, atau riwayat pingsan pada minggu ini. Saya pernah merasa tangan gemetar sebelum makan, tetapi tidak mengukur gula ketika itu. Saya tidak tahu apakah gemetar tersebut berhubungan dengan keluhan sekarang. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Di buku kunjungan lama tertulis diabetes tipe dua. Ibu juga punya riwayat yang sama. Saya pernah merasa perut tidak nyaman saat pertama mendapat metformin, tetapi tidak ada bentol atau sesak setelah meminumnya. Saya ingin rasa tidak nyaman itu tetap disebut terpisah dari alergi. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Metformin yang saya bawa bertuliskan lima ratus miligram. Untuk jadwalnya saya mengikuti etiket dari apotek, biasanya sesudah makan malam. Saya tidak selalu membawa kemasannya saat bepergian dan sempat melewatkan satu kali pada pekan lalu. Saya baca hasil yang dibawa. Hemoglobin A satu C delapan koma dua persen. Gula darah puasa seratus enam puluh dua miligram per desiliter. Dua angka itu dicatat sebagai hasil laboratorium minggu lalu. Hasil alat rumah setelah makan tetap dicatat sebagai laporan pasien. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Betul, delapan koma dua itu persen, bukan miligram. Nilai seratus enam puluh dua diambil sebelum makan. Untuk pengukuran hari Minggu saya tidak ingat angkanya, jadi tolong jangan tulis angka perkiraan yang hanya saya ingat samar-samar. Saya catat rencana membandingkan hasil ini dengan lembar laboratorium sebelumnya dan meninjau daftar obat dari apotek pada kunjungan lanjutan. Jadwal pemeriksaan berikutnya belum tercantum. Perubahan obat tidak dibahas pada pertemuan fiktif ini. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 282.365,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "sering haus setelah makan siang",
+     "evidence": "Saya sering haus setelah makan siang"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "terbangun malam ingin buang air kecil",
+     "evidence": "Kadang saya terbangun malam ingin buang air kecil"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada muntah, nyeri perut, atau riwayat pingsan",
+     "evidence": "Tidak ada muntah, nyeri perut, atau riwayat pingsan pada minggu ini"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "diabetes tipe 2",
+     "evidence": "Di buku kunjungan lama tertulis diabetes tipe dua"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "ibu juga punya riwayat yang sama",
+     "evidence": "Ibu juga punya riwayat yang sama"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "perut tidak nyaman saat pertama mendapat metformin",
+     "evidence": "Saya pernah merasa perut tidak nyaman saat pertama mendapat metformin"
+    },
+    {
+     "field": "obat",
+     "status": "dilaporkan_pasien",
+     "text": "metformin 500 mg",
+     "evidence": "Metformin yang saya bawa bertuliskan lima ratus miligram"
+    },
+    {
+     "field": "penunjang",
+     "status": "dinyatakan_dokter",
+     "text": "hemoglobin A1c 8,2%",
+     "evidence": "Hemoglobin A satu C delapan koma dua persen"
+    },
+    {
+     "field": "penunjang",
+     "status": "dinyatakan_dokter",
+     "text": "gula darah puasa 162 mg/dL",
+     "evidence": "Gula darah puasa seratus enam puluh dua miligram per desiliter"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "membandingkan hasil ini dengan lembar laboratorium sebelumnya",
+     "evidence": "Saya catat rencana membandingkan hasil ini dengan lembar laboratorium sebelumnya"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-PD-03",
+   "specialty": "penyakit_dalam",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Saya siap menceritakan yang saya ingat. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Bagian tengah atas perut terasa panas selama beberapa hari. Biasanya muncul setelah makan malam terlalu cepat atau setelah saya menunda makan sampai lewat jam kerja. Kadang saya sendawa, lalu rasa panas pelan-pelan turun. Nyeri ini membuat saya makan lebih lambat. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Pertama terasa Sabtu malam, tidak lama setelah makan. Minggu siangnya tidak terasa. Senin saat pulang lembur keluhan muncul lagi, kali ini sebelum makan. Saya belum membuat catatan lama tiap kejadian karena biasanya saya sedang mengerjakan hal lain. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Saya tidak muntah darah dan tidak melihat tinja berwarna hitam. Tidak ada rasa tertekan di dada ketika jalan dari parkiran. Berat badan saya belum saya timbang ulang di rumah, sehingga saya tidak bisa memastikan apakah berubah selama bulan ini. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Saya pernah punya keluhan serupa saat jadwal makan tidak teratur. Waktu itu tidak dilakukan endoskopi. Saya membawa ringkasan kunjungan lama. Riwayat alergi obat tidak tercatat pada lembar itu, dan saya sendiri tidak ingat pernah bereaksi terhadap obat tertentu. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Saya sempat membeli antasida tablet kunyah, sekali pada hari Sabtu. Saya sudah membuang kotaknya dan tidak tahu kandungan persisnya. Efeknya terasa sebentar. Saya tidak minum obat nyeri yang biasa saya simpan untuk pegal selama keluhan perut ini muncul. Suhu yang tercatat tiga puluh enam koma delapan derajat Celsius. Pemeriksaan ruang periksa mencatat nyeri tekan ringan di ulu hati. Saya belum mempunyai hasil pemeriksaan darah dari kunjungan ini. Endoskopi juga belum dilakukan dan tidak ada hasil endoskopi untuk dirangkum. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Yang saya minum adalah satu kali, bukan selama satu minggu. Dan rasa panas hari Senin sudah ada sebelum makan. Saya belum bisa bilang kalau semua kejadiannya selalu sesudah makan karena dua hari itu polanya memang berbeda. Saya tulis bahwa hubungan keluhan dengan waktu makan masih perlu diperjelas. Untuk simulasi ini rencananya meninjau ringkasan lama dan catatan waktu gejala. Tidak ada hasil laboratorium atau tindakan yang boleh diisi sebagai sudah selesai. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 282.634,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "bagian tengah atas perut terasa panas selama beberapa hari",
+     "evidence": "Bagian tengah atas perut terasa panas selama beberapa hari"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak muntah darah",
+     "evidence": "Saya tidak muntah darah dan tidak melihat tinja berwarna hitam"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak melihat tinja berwarna hitam",
+     "evidence": "Saya tidak muntah darah dan tidak melihat tinja berwarna hitam"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada rasa tertekan di dada",
+     "evidence": "Tidak ada rasa tertekan di dada ketika jalan dari parkiran"
+    },
+    {
+     "field": "obat",
+     "status": "dilaporkan_pasien",
+     "text": "antasida tablet kunyah sekali pada hari Sabtu",
+     "evidence": "Saya sempat membeli antasida tablet kunyah, sekali pada hari Sabtu"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "suhu 36,8 °C",
+     "evidence": "Suhu yang tercatat tiga puluh enam koma delapan derajat Celsius"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "nyeri tekan ringan di ulu hati",
+     "evidence": "Pemeriksaan ruang periksa mencatat nyeri tekan ringan di ulu hati"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "meninjau ringkasan lama dan catatan waktu gejala",
+     "evidence": "Untuk simulasi ini rencananya meninjau ringkasan lama dan catatan waktu gejala"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-PD-04",
+   "specialty": "penyakit_dalam",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Saya siap menceritakan yang saya ingat. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Saya batuk kering terutama menjelang tidur. Kalau berbicara lama di kantor, tenggorokan juga mudah terasa gatal. Sudah lebih dari seminggu dan mulai mengganggu rapat. Saya masih bisa naik tangga pelan tanpa harus berhenti karena napas. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Mulainya sekitar sembilan hari lalu setelah saya membantu merapikan ruangan berdebu. Saya tidak tahu debu itu penyebabnya. Dua malam pertama saya juga pilek, tetapi pilek sekarang sudah berkurang. Batuknya masih muncul ketika ruangan berpendingin cukup dingin. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Tidak ada dahak berdarah dan tidak ada demam yang terukur di rumah. Saya tidak merasakan nyeri dada saat menarik napas. Berat badan tidak saya pantau setiap minggu, tetapi pakaian masih terasa sama. Saya belum tahu riwayat paparan lain. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Saya tidak pernah dirawat karena asma. Saat kecil pernah beberapa kali batuk panjang menurut ibu, tetapi saya tidak punya surat dokter dari saat itu. Kakak sempat pilek dua minggu lalu. Saya tidak punya daftar alergi obat yang tercatat. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Saya mencoba pelega tenggorokan tanpa resep dan membawa kemasannya. Saya tidak menggunakan antibiotik atau inhaler untuk batuk yang sekarang. Kadang saya minum air hangat. Pada catatan tolong jangan tulis bahwa saya pernah mendapat inhaler hanya karena saya bertanya tentang inhaler. Di ruang periksa, saturasi oksigen sembilan puluh delapan persen pada udara ruangan, dengan frekuensi napas delapan belas kali per menit. Pemeriksaan fisik dicatat hari ini. Rontgen dada belum dikerjakan. Tidak ada hasil gambaran paru dari rontgen ini. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Kurang lebih sembilan hari, bukan sembilan minggu. Saya juga tidak bilang punya asma, tadi hanya bertanya apakah batuk seperti ini bisa mirip asma. Keluhan yang saya laporkan jelas kering, belum keluar dahak sampai sekarang. Rencana simulasi ini adalah meninjau perjalanan batuk dan mempertimbangkan rontgen pada tindak lanjut. Saya catat itu sebagai rencana, bukan pemeriksaan yang sudah dilakukan. Saya pisahkan paparan debu yang Anda ingat dari kesimpulan mengenai penyebabnya. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 289.54,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "batuk kering terutama menjelang tidur",
+     "evidence": "Saya batuk kering terutama menjelang tidur"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "mulainya sekitar 9 hari lalu setelah merapikan ruangan berdebu",
+     "evidence": "Mulainya sekitar sembilan hari lalu setelah saya membantu merapikan ruangan berdebu"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada dahak berdarah",
+     "evidence": "Tidak ada dahak berdarah dan tidak ada demam yang terukur di rumah"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak merasakan nyeri dada saat menarik napas",
+     "evidence": "Saya tidak merasakan nyeri dada saat menarik napas"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "tidak pernah dirawat karena asma",
+     "evidence": "Saya tidak pernah dirawat karena asma"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "saturasi oksigen 98% pada udara ruangan",
+     "evidence": "saturasi oksigen sembilan puluh delapan persen pada udara ruangan"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "frekuensi napas 18 kali per menit",
+     "evidence": "frekuensi napas delapan belas kali per menit"
+    },
+    {
+     "field": "penunjang",
+     "status": "direncanakan",
+     "text": "mempertimbangkan rontgen pada tindak lanjut",
+     "evidence": "Rencana simulasi ini adalah meninjau perjalanan batuk dan mempertimbangkan rontgen pada tindak lanjut"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-PD-05",
+   "specialty": "penyakit_dalam",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Saya siap menceritakan yang saya ingat. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Belakangan saya cepat lelah pada sore hari. Biasanya saya bisa berjalan dari kantor sampai halte tanpa jeda, tetapi sekarang saya beberapa kali berhenti untuk duduk. Saya tidak sampai jatuh. Keluhan lebih terasa ketika rapat membuat saya terlambat makan siang. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Saya pertama sadar sekitar tiga minggu yang lalu. Gejalanya tidak muncul setiap hari. Jumat lalu saya baik-baik saja sampai malam, sedangkan Senin saya sudah lelah sebelum jam dua. Saya belum punya catatan tidur yang rapi untuk membandingkan hari-hari tersebut. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Saya tidak pingsan dan tidak mengalami perdarahan yang terlihat. Tidak ada nyeri dada ketika saya berhenti di halte. Saya tidak pernah mengukur tekanan darah ketika merasa lelah. Jadi saya tidak tahu apakah tekanannya berubah pada kejadian itu. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Waktu pemeriksaan rutin enam bulan lalu, petugas menyebut nilai hemoglobin perlu dibicarakan dengan dokter. Saya punya salinan bertanggal lama. Saya belum pernah menerima transfusi dan tidak tahu riwayat anemia yang pasti pada anggota keluarga lain. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Saya tidak sedang minum tablet zat besi. Saya pernah membeli vitamin biasa, tetapi hanya minum dua kali bulan ini dan saya tidak tahu mereknya. Saya tidak membawa kemasan vitamin itu, jadi saya tidak mau menyebut merek yang salah. Pada kertas enam bulan lalu tertulis hemoglobin sebelas koma empat gram per desiliter. Nadi hari ini delapan puluh dua kali per menit. Darah lengkap yang kita bahas belum diambil, sehingga nilai hemoglobin hari ini belum tersedia. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Betul, sebelas koma empat itu angka dari kertas lama. Bukan angka yang dicek hari ini. Untuk keluhan sekarang, lelah itu biasanya datang sore, tetapi ada beberapa hari saat saya tidak merasa lelah sama sekali. Saya catat rencana memeriksa darah lengkap dan meninjau hasil setelah tersedia. Tanggal lama melekat pada nilai yang Anda bawa. Draf juga mencatat bahwa tekanan darah saat timbul keluhan tidak diketahui. Saya belum mencantumkan diagnosis baru. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 281.192,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "cepat lelah pada sore hari",
+     "evidence": "Belakangan saya cepat lelah pada sore hari"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "pertama sadar sekitar 3 minggu yang lalu",
+     "evidence": "Saya pertama sadar sekitar tiga minggu yang lalu"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak pingsan dan tidak mengalami perdarahan yang terlihat",
+     "evidence": "Saya tidak pingsan dan tidak mengalami perdarahan yang terlihat"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada nyeri dada",
+     "evidence": "Tidak ada nyeri dada ketika saya berhenti di halte"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "belum pernah menerima transfusi",
+     "evidence": "Saya belum pernah menerima transfusi"
+    },
+    {
+     "field": "penunjang",
+     "status": "dinyatakan_dokter",
+     "text": "hemoglobin 11,4 g/dL pada kertas 6 bulan lalu",
+     "evidence": "Pada kertas enam bulan lalu tertulis hemoglobin sebelas koma empat gram per desiliter"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "nadi 82 kali per menit",
+     "evidence": "Nadi hari ini delapan puluh dua kali per menit"
+    },
+    {
+     "field": "penunjang",
+     "status": "direncanakan",
+     "text": "memeriksa darah lengkap",
+     "evidence": "Saya catat rencana memeriksa darah lengkap dan meninjau hasil setelah tersedia"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-PD-06",
+   "specialty": "penyakit_dalam",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Saya siap menceritakan yang saya ingat. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Saya membawa dua kertas dari laboratorium karena ingin memastikan angka kreatininnya tidak tertukar. Badan terasa biasa saja. Sesekali pergelangan kaki meninggalkan bekas kaus kaki pada sore hari, terutama setelah berdiri lama. Saat bangun pagi biasanya bekasnya sudah tidak ada. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Kertas pertama dari bulan lalu, kertas kedua dari pekan ini. Saya mulai memperhatikan bekas kaus kaki baru sekitar enam hari. Letaknya pada kedua kaki. Kejadiannya tidak setiap hari dan saya belum pernah mengukur lingkar betis ketika bekas itu muncul. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Tidak ada nyeri saat buang air kecil dan tidak terlihat darah pada urine. Saya tidak merasa sesak ketika tidur telentang. Saya pernah lupa mencatat jumlah air minum, jadi saya tidak bisa menyebut perkiraan volume dengan yakin. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Di daftar riwayat ada tekanan darah tinggi. Saya belum pernah menjalani cuci darah. Adik pernah punya batu ginjal, saya sendiri belum pernah didiagnosis batu. Hasil pemeriksaan urine yang diceritakan melalui telepon belum saya lihat dalam bentuk tertulis. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Saya membawa daftar obat dari kunjungan terakhir. Ada obat tensi dan satu obat nyeri dari dokter gigi yang tidak saya lanjutkan. Saya sudah lupa tanggal dosis terakhir obat nyeri. Di rumah saya tidak memulai suplemen baru. Kreatinin pada hasil bulan lalu satu koma satu miligram per desiliter. Pada kertas pekan ini satu koma tiga miligram per desiliter. Tidak ada nilai urine tertulis yang dapat saya salin. Saya catat kedua hasil darah sesuai waktunya masing-masing. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Urutannya benar. Satu koma satu lebih lama, satu koma tiga lebih baru. Saya ingat diberi tahu tentang urine melalui telepon, tetapi tidak ingat istilahnya dan tidak punya bukti angka. Jangan langsung tulis hasil urine normal. Saya dokumentasikan rencana meninjau hasil pemeriksaan urine tertulis ketika tersedia dan membandingkan waktu pengambilan dua sampel darah. Keluhan bekas kaus kaki tetap ditulis sebagai laporan Anda. Saya tidak menyimpulkan perubahan fungsi ginjal dari percakapan saja. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 284.629,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "pergelangan kaki meninggalkan bekas kaus kaki pada sore hari",
+     "evidence": "Sesekali pergelangan kaki meninggalkan bekas kaus kaki pada sore hari, terutama setelah berdiri lama"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada nyeri saat buang air kecil",
+     "evidence": "Tidak ada nyeri saat buang air kecil dan tidak terlihat darah pada urine"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak merasa sesak ketika tidur telentang",
+     "evidence": "Saya tidak merasa sesak ketika tidur telentang"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "tekanan darah tinggi",
+     "evidence": "Di daftar riwayat ada tekanan darah tinggi"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "belum pernah menjalani cuci darah",
+     "evidence": "Saya belum pernah menjalani cuci darah"
+    },
+    {
+     "field": "penunjang",
+     "status": "dinyatakan_dokter",
+     "text": "kreatinin bulan lalu 1,1 mg/dL",
+     "evidence": "Kreatinin pada hasil bulan lalu satu koma satu miligram per desiliter"
+    },
+    {
+     "field": "penunjang",
+     "status": "dinyatakan_dokter",
+     "text": "pada kertas pekan ini 1,3 mg/dL",
+     "evidence": "Pada kertas pekan ini satu koma tiga miligram per desiliter"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "meninjau hasil pemeriksaan urine tertulis ketika tersedia",
+     "evidence": "Saya dokumentasikan rencana meninjau hasil pemeriksaan urine tertulis ketika tersedia"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-PD-07",
+   "specialty": "penyakit_dalam",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Saya siap menceritakan yang saya ingat. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Jantung sesekali terasa berdebar saat saya duduk selepas shift malam. Terasanya cepat selama beberapa saat kemudian reda sendiri. Saya baru memperhatikan karena kejadian terakhir membuat saya menghentikan obrolan, lalu saya bisa melanjutkan setelah rasa berdebar lewat. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Pertama kira-kira dua pekan lalu. Tiga kali saya ingat dengan jelas. Satu kali ketika minum kopi, dua kali ketika tidak minum apa-apa. Durasi yang saya perkirakan kurang dari lima menit, tetapi saya tidak menyalakan penghitung waktu. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Saya tidak pingsan dan tidak merasakan nyeri dada. Tangan tidak terasa kesemutan selama berdebar. Jam tangan saya tidak merekam denyut pada saat kejadian. Saya hanya memperkirakan jantung cepat dari sensasinya, jadi tidak ada angka denyut dari rumah. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Saya tidak pernah mendapat diagnosis gangguan irama. Ibu pernah diperiksa jantung tetapi saya tidak tahu hasilnya. Jadwal kerja menjadi bergantian siang dan malam bulan ini. Saya membawa catatan tidur seminggu karena dokter sebelumnya pernah bertanya tentang jam tidur. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Tidak ada obat jantung baru. Saya minum kopi dalam cangkir kecil pada hari kerja. Tidak selalu lengkap saya catat. Ketika berdebar, saya tidak mengonsumsi obat tambahan dan mencoba duduk sampai reda, lalu melanjutkan yang sedang saya kerjakan. Nadi pada pemeriksaan sekarang tujuh puluh enam kali per menit. Anda tidak sedang mengalami berdebar ketika angka ini dicatat. Tekanan darah seratus dua puluh dua per tujuh puluh delapan. Elektrokardiogram belum direkam untuk kunjungan ini. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Mohon tulis bahwa tiga kejadian itu yang saya ingat dengan jelas. Saya tidak menghitung setiap episode. Yang kurang dari lima menit hanya perkiraan, dan angka nadi tujuh puluh enam memang diukur ketika saya sudah tidak berdebar. Untuk simulasi saya catat rencana meninjau riwayat episode, waktu tidur, dan elektrokardiogram saat pemeriksaan itu dilakukan. Di draf belum ada diagnosis irama jantung dan belum ada hasil elektrokardiogram. Catatan pasien dan pengukuran hari ini tetap dipisahkan. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 290.088,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "jantung sesekali terasa berdebar saat duduk selepas shift malam",
+     "evidence": "Jantung sesekali terasa berdebar saat saya duduk selepas shift malam"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "pertama kira-kira 2 pekan lalu",
+     "evidence": "Pertama kira-kira dua pekan lalu"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak pingsan dan tidak merasakan nyeri dada",
+     "evidence": "Saya tidak pingsan dan tidak merasakan nyeri dada"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tangan tidak terasa kesemutan selama berdebar",
+     "evidence": "Tangan tidak terasa kesemutan selama berdebar"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "tidak pernah mendapat diagnosis gangguan irama",
+     "evidence": "Saya tidak pernah mendapat diagnosis gangguan irama"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "nadi 76 kali per menit",
+     "evidence": "Nadi pada pemeriksaan sekarang tujuh puluh enam kali per menit"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "tekanan darah 122/78",
+     "evidence": "Tekanan darah seratus dua puluh dua per tujuh puluh delapan"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "meninjau riwayat episode, waktu tidur, dan elektrokardiogram",
+     "evidence": "Untuk simulasi saya catat rencana meninjau riwayat episode, waktu tidur, dan elektrokardiogram saat pemeriksaan itu dilakukan"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-PD-08",
+   "specialty": "penyakit_dalam",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Saya siap menceritakan yang saya ingat. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Pangkal jempol kaki kanan terasa sakit ketika saya memakai sepatu tertutup. Kemarin malam agak merah menurut saya. Sepatu yang lebih longgar membuat saya lebih mudah berjalan dari rumah. Saya datang ingin tahu apa yang sebaiknya ditulis tentang keluhan ini. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Saya merasa sakit pertama kali dua malam lalu. Pagi berikutnya masih bisa berjalan, tetapi lebih lambat. Minggu lalu saya sempat memindahkan kardus berat. Saya tidak ingat ada kardus yang jatuh mengenai kaki dan tidak tahu apakah kegiatan itu berhubungan. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Tidak ada luka terbuka dan tidak ada menggigil. Kaki kiri tidak sakit. Saya belum mengukur suhu di rumah. Jempol tidak terasa kebas. Saya tidak ingat pernah jatuh belakangan ini, tetapi mungkin sempat membentur kaki tanpa terlalu memperhatikan. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Saya belum pernah didiagnosis gout. Kakak punya cerita nyeri sendi serupa, tetapi saya tidak tahu namanya. Pada hasil pemeriksaan kantor bulan lalu ada satu nilai asam urat yang dicetak, dan saya membawa kertas tersebut supaya nilainya bisa dibaca. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Saya tidak memakai obat asam urat. Di rumah saya mengompres dan mengganti sepatu. Saya pernah mendapat obat nyeri untuk kasus lain beberapa bulan lalu, tetapi tidak meminumnya untuk episode ini. Saya tidak hafal nama obat yang pernah diberikan itu. Di catatan pemeriksaan hari ini ada nyeri tekan pada pangkal jempol kaki kanan. Nilai asam urat yang Anda bawa tujuh koma empat miligram per desiliter dari bulan lalu. Nilai itu bukan pemeriksaan hari ini. Penyebab nyeri sendinya masih perlu dinilai. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Betul, kaki kanan saja. Saya tadi menyebut kiri ketika menceritakan posisi duduk, bukan kaki yang sakit. Saya belum pernah dibilang pasti gout oleh dokter. Kalau ditulis sebagai kemungkinan, saya ingin kata kemungkinan tetap terbaca jelas. Saya catat lokasi keluhan, hasil pemeriksaan fisik, dan hasil lama sebagai bagian terpisah. Dalam simulasi, rencananya menilai ulang keluhan sendi dan mencocokkan riwayat pemeriksaan. Dugaan yang dibicarakan tetap diberi label dugaan. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 285.148,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "pangkal jempol kaki kanan terasa sakit ketika memakai sepatu tertutup",
+     "evidence": "Pangkal jempol kaki kanan terasa sakit ketika saya memakai sepatu tertutup"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "sakit pertama kali 2 malam lalu",
+     "evidence": "Saya merasa sakit pertama kali dua malam lalu"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada luka terbuka dan tidak ada menggigil",
+     "evidence": "Tidak ada luka terbuka dan tidak ada menggigil"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "kaki kiri tidak sakit",
+     "evidence": "Kaki kiri tidak sakit"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "belum pernah didiagnosis gout",
+     "evidence": "Saya belum pernah didiagnosis gout"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "nyeri tekan pada pangkal jempol kaki kanan",
+     "evidence": "Di catatan pemeriksaan hari ini ada nyeri tekan pada pangkal jempol kaki kanan"
+    },
+    {
+     "field": "penunjang",
+     "status": "dinyatakan_dokter",
+     "text": "asam urat 7,4 mg/dL dari bulan lalu",
+     "evidence": "Nilai asam urat yang Anda bawa tujuh koma empat miligram per desiliter dari bulan lalu"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "menilai ulang keluhan sendi",
+     "evidence": "Dalam simulasi, rencananya menilai ulang keluhan sendi dan mencocokkan riwayat pemeriksaan"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-PD-09",
+   "specialty": "penyakit_dalam",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Saya siap menceritakan yang saya ingat. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Saya datang untuk merapikan daftar obat. Di dua lembar yang saya bawa ada tulisan alergi yang tidak sama persis. Saya ingat pernah muncul bentol setelah obat dari klinik, tetapi tidak lagi memegang obatnya. Saya ingin catatan menyebut ketidakpastian itu. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Kejadiannya sekitar dua tahun lalu setelah minum obat sepulang dari klinik. Bentol muncul malam itu di lengan dan punggung. Saya tidak ingat berapa lama setelah dosis pertama. Keluhannya membaik setelah saya kembali berobat ke tempat yang sama. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Waktu itu saya tidak sesak dan tidak merasa bibir bengkak. Saya tidak ingat ada pemeriksaan alergi khusus. Sekarang tidak ada bentol. Saya juga tidak pernah mencoba kembali obat yang sama dengan sengaja karena tidak yakin obat mana yang dimaksud. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Pada lembar pertama tertulis amoksisilin dengan tanda tanya. Lembar kedua hanya tertulis alergi obat, nama tidak jelas. Saya menduga dua catatan itu membahas kejadian yang sama, tetapi tidak punya bukti kecuali bulan kunjungannya tampak mirip. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Obat rutin yang saya bawa hari ini hanya amlodipin, sesuai etiket lima miligram. Saya tidak sedang minum antibiotik. Ada suplemen sesekali, tetapi namanya berbeda dengan obat yang dulu diduga menimbulkan bentol. Ini dua pembahasan terpisah. Saat pemeriksaan hari ini tidak terlihat bentol. Suhu tercatat tiga puluh enam koma enam derajat Celsius. Saya melihat kedua lembar yang Anda bawa dan tidak menemukan hasil tes alergi. Status nama pemicu tetap belum terkonfirmasi. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Tanda tanya di belakang amoksisilin penting. Saya bukan mengatakan alerginya sudah pasti ke amoksisilin. Yang saya ingat pasti adalah muncul bentol setelah obat, tetapi saya tidak dapat memastikan nama obat yang diminum saat itu. Saya tulis reaksi kulit sebagai riwayat yang dilaporkan dan memberi tanda untuk klarifikasi pemicu. Rencana simulasi adalah mengecek catatan klinik lama. Tidak ada pemeriksaan alergi yang selesai dalam kunjungan ini. Nama obat rutin ditulis terpisah. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 283.759,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "alergi",
+     "status": "dilaporkan_pasien",
+     "text": "pernah muncul bentol setelah obat dari klinik",
+     "evidence": "Saya ingat pernah muncul bentol setelah obat dari klinik"
+    },
+    {
+     "field": "alergi",
+     "status": "dilaporkan_pasien",
+     "text": "lembar pertama tertulis amoksisilin dengan tanda tanya",
+     "evidence": "Pada lembar pertama tertulis amoksisilin dengan tanda tanya"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak sesak dan tidak merasa bibir bengkak",
+     "evidence": "Waktu itu saya tidak sesak dan tidak merasa bibir bengkak"
+    },
+    {
+     "field": "obat",
+     "status": "dilaporkan_pasien",
+     "text": "amlodipin 5 mg",
+     "evidence": "Obat rutin yang saya bawa hari ini hanya amlodipin, sesuai etiket lima miligram"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinegasi",
+     "text": "tidak terlihat bentol",
+     "evidence": "Saat pemeriksaan hari ini tidak terlihat bentol"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "suhu 36,6 °C",
+     "evidence": "Suhu tercatat tiga puluh enam koma enam derajat Celsius"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "mengecek catatan klinik lama",
+     "evidence": "Rencana simulasi adalah mengecek catatan klinik lama"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-PD-10",
+   "specialty": "penyakit_dalam",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Saya siap menceritakan yang saya ingat. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Kepala terasa ringan ketika saya bangun dari kursi setelah perjalanan jauh. Saya sempat berpegangan pada sandaran, tetapi tidak sampai terjatuh. Setelah duduk kembali rasa itu berkurang. Saya datang karena kejadian serupa terulang saat bangun pagi tadi. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Kejadian pertama dua hari lalu setelah turun kendaraan. Yang kedua pagi ini setelah bangun dari tempat tidur. Keduanya singkat. Saya belum sempat mencatat durasinya dengan jam, tetapi saat menunggu di kursi selama beberapa menit saya sudah merasa lebih baik. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Tidak terasa seperti ruangan berputar. Saya tidak muntah, tidak kehilangan kesadaran, dan tidak melihat kilatan cahaya. Tidak ada nyeri dada dalam dua kejadian itu. Saya juga tidak mengalami telinga berdenging atau rasa penuh pada telinga. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Di buku kontrol sebelumnya pernah tertulis tekanan darah rendah saat demam, tetapi kejadian itu sudah lama. Saya tidak punya riwayat pingsan. Selama bepergian jadwal makan dan minum berbeda dibanding saat di rumah. Saya tidak menghitung banyak cairan yang saya minum. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Tidak ada obat baru minggu ini. Saya hanya membawa obat rutin sesuai daftar kunjungan sebelumnya. Saya tidak tahu apakah jadwal minum obat ikut bergeser selama perjalanan. Saya ingin mencocokkan jadwalnya dengan etiket yang masih ada di tas. Tekanan darah duduk seratus dua puluh per tujuh puluh enam. Pengukuran berdiri yang dicatat terpisah seratus enam per tujuh puluh. Saat pengukuran berdiri Anda melaporkan kepala ringan sebentar. Saya tidak mengambil angka dari satu posisi untuk melengkapi posisi lainnya. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Angka yang seratus enam per tujuh puluh itu posisi berdiri. Saya tidak mengatakan ruangan berputar. Yang saya rasakan seperti kepala ringan dan ingin duduk lagi. Di perjalanan saya tidak sempat mengukur tekanan darah sendiri. Saya catat keluhan, posisi tubuh, dan waktu serta hasil setiap pengukuran. Rencana simulasi ini adalah meninjau daftar obat dan catatan gejala pada tindak lanjut. Tidak ada hasil pemeriksaan lain atau diagnosis definitif yang ditulis di sini. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 283.983,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "kepala terasa ringan ketika bangun dari kursi setelah perjalanan jauh",
+     "evidence": "Kepala terasa ringan ketika saya bangun dari kursi setelah perjalanan jauh"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak terasa seperti ruangan berputar",
+     "evidence": "Tidak terasa seperti ruangan berputar"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak muntah, tidak kehilangan kesadaran",
+     "evidence": "Saya tidak muntah, tidak kehilangan kesadaran, dan tidak melihat kilatan cahaya"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "tidak punya riwayat pingsan",
+     "evidence": "Saya tidak punya riwayat pingsan"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "tekanan darah duduk 120/76",
+     "evidence": "Tekanan darah duduk seratus dua puluh per tujuh puluh enam"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "pengukuran berdiri 106/70",
+     "evidence": "Pengukuran berdiri yang dicatat terpisah seratus enam per tujuh puluh"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "meninjau daftar obat dan catatan gejala pada tindak lanjut",
+     "evidence": "Rencana simulasi ini adalah meninjau daftar obat dan catatan gejala pada tindak lanjut"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-AN-01",
+   "specialty": "anak",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Aku bisa mulai cerita sekarang. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Aku merasa badan panas sejak pulang sekolah. Sore itu aku masih mau makan, tapi besoknya lebih banyak duduk di rumah. Kalau suhu naik, kepala agak berat. Kalau sudah turun, aku bisa menonton dan ngobrol dengan adik seperti biasa. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Hari ini hari ketiga. Ibu mengukur suhu pertama kali pada Senin sore, lalu mengulang pada Selasa malam. Aku paling tidak nyaman tadi malam. Pagi ini badanku masih terasa hangat dan aku tidak ikut kegiatan olahraga sekolah. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Aku tidak muntah dan tidak mengalami diare. Aku masih bisa minum. Tidak ada bintik merah yang kulihat di tangan atau badan. Hidung sedikit berair, tapi aku tidak merasa sesak. Aku masih buang air kecil seperti biasa hari ini. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Sekitar dua bulan lalu aku pernah tidak masuk sekolah karena pilek. Waktu itu cepat membaik. Aku belum pernah dirawat karena demam. Buku kesehatan anak yang dibawa Ibu tidak mencatat alergi obat, dan aku tidak ingat pernah mengalami bentol setelah obat. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Ibu memberi parasetamol dari botol yang dibawa hari ini. Yang aku ingat, minumnya tadi malam setelah suhu diukur. Aku tidak tahu jumlah mililiter karena Ibu yang menyiapkan. Pagi ini aku belum minum lagi sebelum berangkat ke sini. Pada buku catatan rumah, suhu tertinggi tiga puluh sembilan koma satu derajat Celsius pada Selasa malam. Suhu yang terukur di klinik tiga puluh delapan koma dua derajat Celsius. Berat badan tiga puluh dua kilogram. Darah lengkap belum diambil. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Iya, yang paling tinggi itu tadi malam di rumah, bukan saat periksa sekarang. Panasnya mulai hari Senin, bukan hari Selasa. Aku hanya minum obat sekali yang kuingat, tetapi kalau untuk takarannya sebaiknya lihat catatan Ibu. Dalam simulasi saya catat hari demam dan dua hasil suhu sesuai lokasi pengukuran. Pemeriksaan darah lengkap tercatat sebagai rencana penunjang. Saya belum memasukkan hasil darah atau menyimpulkan penyebab demam dari sedikit informasi ini. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 277.586,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "badan panas sejak pulang sekolah",
+     "evidence": "Aku merasa badan panas sejak pulang sekolah"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "hari ini hari ketiga",
+     "evidence": "Hari ini hari ketiga"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak muntah dan tidak mengalami diare",
+     "evidence": "Aku tidak muntah dan tidak mengalami diare"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada bintik merah",
+     "evidence": "Tidak ada bintik merah yang kulihat di tangan atau badan"
+    },
+    {
+     "field": "alergi",
+     "status": "dinegasi",
+     "text": "buku kesehatan anak tidak mencatat alergi obat",
+     "evidence": "Buku kesehatan anak yang dibawa Ibu tidak mencatat alergi obat"
+    },
+    {
+     "field": "obat",
+     "status": "dilaporkan_pasien",
+     "text": "parasetamol",
+     "evidence": "Ibu memberi parasetamol dari botol yang dibawa hari ini"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "suhu tertinggi 39,1 °C pada Selasa malam",
+     "evidence": "Pada buku catatan rumah, suhu tertinggi tiga puluh sembilan koma satu derajat Celsius pada Selasa malam"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "suhu di klinik 38,2 °C",
+     "evidence": "Suhu yang terukur di klinik tiga puluh delapan koma dua derajat Celsius"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "berat badan 32 kg",
+     "evidence": "Berat badan tiga puluh dua kilogram"
+    },
+    {
+     "field": "penunjang",
+     "status": "direncanakan",
+     "text": "pemeriksaan darah lengkap",
+     "evidence": "Pemeriksaan darah lengkap tercatat sebagai rencana penunjang"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-AN-02",
+   "specialty": "anak",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Aku bisa mulai cerita sekarang. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Aku sering batuk setelah berlari di lapangan. Batuknya kering dan biasanya muncul setelah latihan selesai, waktu semua duduk minum. Kalau sedang belajar di kelas aku jarang batuk. Kemarin pelatih meminta aku duduk sebentar karena batuknya terdengar lebih sering. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Aku sadar sejak dua minggu lalu, waktu latihan kembali dimulai. Latihan dua kali seminggu. Minggu lalu saat hujan, kami berlatih di aula dan aku masih batuk setelahnya. Pada malam tanpa latihan biasanya aku bisa tidur sampai pagi. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Aku tidak demam dan tidak pernah batuk darah. Aku tidak terbangun karena sesak. Pernah napasku terdengar agak keras setelah lari cepat, tetapi aku tidak tahu apakah itu disebut mengi. Aku tidak sampai meninggalkan lapangan sebelum latihan berakhir. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Waktu kecil aku pernah batuk cukup lama dan memakai alat uap sekali di klinik, kata Ibu. Aku tidak ingat diagnosanya. Ayah punya alergi debu. Aku belum pernah mendapatkan kartu atau catatan tertulis yang mengatakan aku punya asma. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Aku belum memakai inhaler untuk latihan ini. Teman pernah menawarkan inhalernya, tapi aku tidak mengambil. Yang kupakai sekarang hanya minum dari botol sendiri dan istirahat setelah latihan. Aku datang supaya catatan gejalanya jelas sebelum kami mengubah jadwal latihan. Saturasi oksigen hari ini sembilan puluh sembilan persen saat istirahat. Laju napas dua puluh kali per menit. Pemeriksaan ini tidak dilakukan sesudah lari. Spirometri hanya dibicarakan dan belum ada hasil yang dapat dicantumkan. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Dua kali seminggu itu jadwal latihan, bukan jumlah pasti batuknya. Batuknya tidak muncul setiap kali aku lari. Aku juga tidak menggunakan inhaler milik teman, walaupun tadi aku menceritakan bahwa dia sempat menawarkannya. Saya menulis hubungan waktu gejala dengan latihan sesuai yang kamu ceritakan. Saya catat spirometri sebagai pemeriksaan yang dipertimbangkan dalam skenario ini. Pembicaraan tentang kemungkinan penyebab tetap dicatat sebagai dugaan, tanpa diagnosis pasti. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 292.321,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "batuk setelah berlari di lapangan",
+     "evidence": "Aku sering batuk setelah berlari di lapangan"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "batuknya kering",
+     "evidence": "Batuknya kering dan biasanya muncul setelah latihan selesai"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak demam dan tidak pernah batuk darah",
+     "evidence": "Aku tidak demam dan tidak pernah batuk darah"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak terbangun karena sesak",
+     "evidence": "Aku tidak terbangun karena sesak"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "ayah punya alergi debu",
+     "evidence": "Ayah punya alergi debu"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "belum pernah mendapatkan catatan tertulis punya asma",
+     "evidence": "Aku belum pernah mendapatkan kartu atau catatan tertulis yang mengatakan aku punya asma"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "saturasi oksigen 99% saat istirahat",
+     "evidence": "Saturasi oksigen hari ini sembilan puluh sembilan persen saat istirahat"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "laju napas 20 kali per menit",
+     "evidence": "Laju napas dua puluh kali per menit"
+    },
+    {
+     "field": "penunjang",
+     "status": "direncanakan",
+     "text": "spirometri sebagai pemeriksaan yang dipertimbangkan",
+     "evidence": "Saya catat spirometri sebagai pemeriksaan yang dipertimbangkan dalam skenario ini"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-AN-03",
+   "specialty": "anak",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Aku bisa mulai cerita sekarang. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Perutku kadang terasa sakit dekat pusar ketika jam pelajaran hampir selesai. Biasanya aku meminta izin untuk duduk sebentar di ruang kesehatan. Setelah istirahat aku bisa kembali. Aku tidak tahu apakah yang sakit itu selalu berada pada titik yang sama. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Kejadian pertama Rabu minggu lalu, sebelum makan siang. Sejak itu aku ingat tiga kali sakit di sekolah dan sekali di rumah. Pada akhir pekan tidak setiap hari sakit. Kadang rasa sakit reda sebelum tiba di rumah tanpa aku minum obat. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Aku tidak muntah, tidak demam, dan tidak melihat darah saat buang air besar. Aku tidak merasa perih ketika buang air kecil. Aku masih mau makan, walaupun pada hari Rabu aku berhenti sebentar karena perut terasa tidak enak. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Aku pernah susah buang air besar saat libur panjang. Tidak pernah menjalani operasi perut. Sekarang aku kadang menunda ke toilet sekolah kalau sedang ada pelajaran. Aku membawa catatan buang air besar dari rumah, tetapi beberapa hari belum terisi. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Aku belum minum obat untuk nyeri yang sekarang. Minggu lalu aku pernah diberi minuman hangat dari kantin, bukan obat. Aku tidak ingat alergi obat, dan aku belum membawa kemasan suplemen yang pernah diberikan ketika libur sekolah. Saat pemeriksaan, suhu tercatat tiga puluh enam koma tujuh derajat Celsius. Berat badan tiga puluh empat kilogram. Pada pemeriksaan perut saat ini nyeri yang disebutkan berada di sekitar pusar. Pemeriksaan lain belum menghasilkan data yang dapat dicatat. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Sakit pertama terjadi sebelum makan siang. Yang sesudah makan itu hari lain di rumah. Aku tidak bisa memastikan sudah tiga hari tidak buang air besar karena catatan hari Jumat lupa diisi. Tolong tulis hari yang memang diketahui saja. Dalam simulasi saya catat kronologi yang diingat dan bagian yang belum diketahui. Rencananya catatan gejala dan buang air besar ditinjau bersama saat tindak lanjut. Saya tidak menambahkan hasil pemeriksaan atau dugaan yang tidak dibahas. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 277.623,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "perutku kadang terasa sakit dekat pusar",
+     "evidence": "Perutku kadang terasa sakit dekat pusar ketika jam pelajaran hampir selesai"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "kejadian pertama Rabu minggu lalu, sebelum makan siang",
+     "evidence": "Kejadian pertama Rabu minggu lalu, sebelum makan siang"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak muntah, tidak demam",
+     "evidence": "Aku tidak muntah, tidak demam, dan tidak melihat darah saat buang air besar"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak merasa perih ketika buang air kecil",
+     "evidence": "Aku tidak merasa perih ketika buang air kecil"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "pernah susah buang air besar saat libur panjang",
+     "evidence": "Aku pernah susah buang air besar saat libur panjang"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "tidak pernah menjalani operasi perut",
+     "evidence": "Tidak pernah menjalani operasi perut"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "suhu 36,7 °C",
+     "evidence": "suhu tercatat tiga puluh enam koma tujuh derajat Celsius"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "berat badan 34 kg",
+     "evidence": "Berat badan tiga puluh empat kilogram"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "nyeri di sekitar pusar",
+     "evidence": "Pada pemeriksaan perut saat ini nyeri yang disebutkan berada di sekitar pusar"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "catatan gejala dan buang air besar ditinjau saat tindak lanjut",
+     "evidence": "Rencananya catatan gejala dan buang air besar ditinjau bersama saat tindak lanjut"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-AN-04",
+   "specialty": "anak",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Aku bisa mulai cerita sekarang. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Aku beberapa kali buang air besar cair sejak pulang kegiatan sekolah. Perut kadang berbunyi, tetapi setelah ke toilet rasanya lebih nyaman. Aku masih mau makan sedikit. Ibu membawa catatan karena susah mengingat jumlahnya kalau dua hari digabung. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Mulai Jumat malam. Pada Sabtu aku ingat empat kali, lalu Minggu dua kali. Hari ini baru sekali sebelum menuju klinik. Ada teman yang tidak masuk sekolah, tetapi aku tidak tahu apakah dia sakit perut atau punya alasan lain. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Aku tidak melihat darah di tinja dan tidak muntah. Aku tidak pingsan. Aku masih buang air kecil pagi ini, walaupun tidak menghitung berapa kali kemarin. Suhu di rumah belum diukur karena termometer tidak ada di tempat penyimpanannya. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Aku pernah sakit perut setelah perjalanan jauh, tetapi belum pernah dirawat karena diare. Saat kegiatan sekolah banyak makanan yang berbeda. Aku tidak tahu apakah satu makanan tertentu memicu keluhan. Catatan alergi di buku kesehatan dibawa untuk diperiksa. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Aku minum larutan dari satu bungkus yang disiapkan Ibu, tetapi tidak tahu berapa banyak yang habis. Aku tidak minum obat penghenti diare. Tidak ada resep antibiotik dari kunjungan lain. Aku membawa bungkus yang masih tersisa supaya bisa dicek. Suhu di sini tiga puluh tujuh koma satu derajat Celsius. Nadi sembilan puluh kali per menit. Berat badan tiga puluh kilogram hari ini. Tidak ada hasil pemeriksaan tinja pada catatan yang dibawa dan sampel belum diambil dalam simulasi ini. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Yang empat kali itu hari Sabtu saja, bukan total sejak Jumat. Hari ini baru sekali. Aku tidak tahu banyak cairan yang diminum, jadi tidak bisa mengatakan jumlah gelas. Untuk obat, yang diminum hanya larutan yang tadi kuceritakan. Saya pisahkan jumlah kejadian per hari dan tulis bahwa jumlah cairan belum diketahui. Rencana dalam simulasi ini adalah meninjau perubahan gejala pada tindak lanjut. Data hasil pemeriksaan tinja tidak diisi karena pemeriksaannya belum dikerjakan. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 279.383,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "buang air besar cair sejak pulang kegiatan sekolah",
+     "evidence": "Aku beberapa kali buang air besar cair sejak pulang kegiatan sekolah"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "Sabtu 4 kali, Minggu 2 kali",
+     "evidence": "Pada Sabtu aku ingat empat kali, lalu Minggu dua kali"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak melihat darah di tinja dan tidak muntah",
+     "evidence": "Aku tidak melihat darah di tinja dan tidak muntah"
+    },
+    {
+     "field": "obat",
+     "status": "dilaporkan_pasien",
+     "text": "minum larutan dari 1 bungkus",
+     "evidence": "Aku minum larutan dari satu bungkus yang disiapkan Ibu"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "suhu 37,1 °C",
+     "evidence": "Suhu di sini tiga puluh tujuh koma satu derajat Celsius"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "nadi 90 kali per menit",
+     "evidence": "Nadi sembilan puluh kali per menit"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "berat badan 30 kg hari ini",
+     "evidence": "Berat badan tiga puluh kilogram hari ini"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "meninjau perubahan gejala pada tindak lanjut",
+     "evidence": "Rencana dalam simulasi ini adalah meninjau perubahan gejala pada tindak lanjut"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-AN-05",
+   "specialty": "anak",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Aku bisa mulai cerita sekarang. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Kulit lenganku terasa gatal dan ada bercak kecil. Aku baru sadar setelah mandi sore. Rasa gatal membuat aku terus ingin menggaruk waktu mengerjakan tugas. Pagi berikutnya sebagian bercak masih terlihat, tetapi tidak terasa sebesar malam sebelumnya. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Mulai dua hari lalu. Hari itu aku memakai sabun yang baru dibuka. Aku juga bermain di lapangan sebelum pulang, jadi ada lebih dari satu hal yang berbeda pada hari tersebut. Aku tidak mencatat jam pertama kali bercaknya muncul. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Aku tidak merasa sesak. Bibir dan kelopak mata tidak bengkak. Tidak ada demam yang tercatat. Bercaknya tidak terasa nyeri. Aku belum melihat bercak di kaki, tetapi aku belum sempat memeriksa bagian punggung sendiri dengan cermin. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Waktu masih kecil aku sering mengalami kulit kering pada lipatan siku. Kata Ibu pernah diberi pelembap. Aku belum pernah menjalani tes alergi. Di rumah kami sering mengganti merek sabun, tetapi sebelumnya aku tidak ingat pernah muncul bercak seperti ini. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Aku sempat memakai pelembap yang biasa ada di rumah. Aku belum minum obat untuk gatalnya. Kemasan sabun baru tidak dibawa. Aku ingat warnanya, tetapi tidak tahu nama bahan di dalamnya. Tolong jangan tebak dari warna kemasannya. Pada pemeriksaan hari ini terlihat bercak kemerahan pada kedua lengan bawah. Suhu tiga puluh enam koma lima derajat Celsius. Di hasil pemeriksaan yang tersedia tidak ada nama zat penyebab. Catatan lama tentang kulit kering berasal dari cerita keluarga. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Bercaknya ada di kedua lengan, tetapi lebih terasa gatal di kanan. Aku memakai sabun sebelum tahu ada ruam. Aku tidak bilang sabun pasti penyebabnya. Aku juga tidak meminum obat baru pada hari itu. Untuk simulasi, saya tulis apa yang terlihat pada pemeriksaan dan urutan kejadian yang diceritakan. Pemicu tetap belum jelas. Rencananya meninjau foto dan kemasan produk bila tersedia pada kunjungan lanjutan. Tidak ada hasil tes alergi. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 282.532,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "kulit lenganku terasa gatal dan ada bercak kecil",
+     "evidence": "Kulit lenganku terasa gatal dan ada bercak kecil"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "mulai 2 hari lalu",
+     "evidence": "Mulai dua hari lalu"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak merasa sesak",
+     "evidence": "Aku tidak merasa sesak"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "bibir dan kelopak mata tidak bengkak",
+     "evidence": "Bibir dan kelopak mata tidak bengkak"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "belum pernah menjalani tes alergi",
+     "evidence": "Aku belum pernah menjalani tes alergi"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "bercak kemerahan pada kedua lengan bawah",
+     "evidence": "Pada pemeriksaan hari ini terlihat bercak kemerahan pada kedua lengan bawah"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "suhu 36,5 °C",
+     "evidence": "Suhu tiga puluh enam koma lima derajat Celsius"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "meninjau foto dan kemasan produk",
+     "evidence": "Rencananya meninjau foto dan kemasan produk bila tersedia pada kunjungan lanjutan"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-AN-06",
+   "specialty": "anak",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Aku bisa mulai cerita sekarang. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Tenggorokan sakit ketika aku menelan dan suaraku terdengar serak. Aku baru sadar ketika membaca keras di kelas. Saat minum air rasanya sedikit perih, tetapi masih bisa minum. Pada sore hari aku memilih menjawab pelan supaya tenggorokan tidak makin tidak nyaman. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Mulai kemarin pagi. Sehari sebelumnya ada latihan paduan suara dan aku bernyanyi lebih lama dari biasa. Aku juga sempat pilek pada akhir pekan. Aku tidak tahu kapan suara mulai berubah karena baru teman yang memberi tahu waktu istirahat. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Aku tidak kesulitan bernapas. Aku masih bisa menelan air dan makanan lembut. Tidak muntah. Aku belum melihat bercak pada langit-langit mulut. Suhu di rumah belum diukur. Ketika berbaring tadi malam suara masih serak, tetapi napasku terasa biasa. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Tahun lalu aku pernah tidak masuk sekolah karena sakit tenggorokan. Aku tidak tahu hasil tes waktu itu. Aku belum pernah operasi amandel. Tidak ada alergi yang aku ketahui, tetapi aku tidak ingat semua obat yang pernah kuterima ketika kecil. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Aku minum air hangat dan mencoba permen biasa. Aku tidak minum antibiotik. Kakak sempat menyebut obat miliknya, tapi obat itu tidak aku gunakan. Aku tidak membawa kemasan permen karena bukan bagian dari obat yang dulu diresepkan. Suhu yang tercatat tiga puluh tujuh koma enam derajat Celsius. Rasa sakit saat menelan berasal dari laporannya. Pemeriksaan tenggorokan hari ini dicatat terpisah. Tes usap belum dilakukan, sehingga belum ada hasil usap yang bisa ditinjau. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Aku tidak menolak minum. Rasanya perih ketika menelan tetapi air tetap bisa masuk. Yang serak itu suaraku, bukan suara napas. Antibiotik tadi disebut karena kakak punya, bukan karena aku minum obatnya sejak kemarin. Saya merangkum nyeri menelan, kemampuan minum, dan waktu mulai serak sesuai cerita. Tes usap hanya tercatat sebagai pemeriksaan yang dibahas dalam skenario ini. Tidak ada hasil yang ditambahkan sebelum pemeriksaannya benar-benar dilakukan. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 288.113,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "tenggorokan sakit ketika menelan dan suaraku terdengar serak",
+     "evidence": "Tenggorokan sakit ketika aku menelan dan suaraku terdengar serak"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "mulai kemarin pagi",
+     "evidence": "Mulai kemarin pagi"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak kesulitan bernapas",
+     "evidence": "Aku tidak kesulitan bernapas"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak muntah",
+     "evidence": "Tidak muntah"
+    },
+    {
+     "field": "alergi",
+     "status": "dinegasi",
+     "text": "tidak ada alergi",
+     "evidence": "Tidak ada alergi yang aku ketahui"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "belum pernah operasi amandel",
+     "evidence": "Aku belum pernah operasi amandel"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "suhu 37,6 °C",
+     "evidence": "Suhu yang tercatat tiga puluh tujuh koma enam derajat Celsius"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-AN-07",
+   "specialty": "anak",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Aku bisa mulai cerita sekarang. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Kepalaku terasa berat ketika membaca tulisan kecil cukup lama. Kadang aku mengangkat buku lebih dekat ke mata. Kalau menutup buku dan melihat ke luar jendela, rasa berat biasanya berkurang. Ketika menggambar atau berjalan di halaman, aku tidak selalu merasakannya. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Aku baru memperhatikan sejak ada banyak tugas minggu lalu. Kejadian terakhir tadi malam setelah sekitar empat puluh menit membaca. Aku tidak menghitung berapa kali selama seminggu. Rasa beratnya lebih terasa di bagian depan kepala setelah melihat layar yang terang. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Aku tidak jatuh dan tidak muntah. Aku tidak melihat kilatan cahaya dan tidak merasa seperti ruangan berputar. Aku tidak sakit mata terus-menerus. Tulisan yang jauh kadang tampak kurang jelas, tetapi aku belum bisa bilang mata kiri atau kanan yang lebih sulit. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Aku belum pernah memakai kacamata. Kakak mulai memakai kacamata ketika masuk sekolah menengah. Di sekolah pernah ada pemeriksaan penglihatan singkat, tapi hasilnya tidak dibawa pulang. Aku belum pernah menjalani operasi atau cedera pada mata. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Aku tidak minum obat untuk sakit kepala ini. Aku biasanya berhenti membaca sebentar ketika mulai tidak nyaman. Aku tidak memakai tetes mata. Yang aku bawa hanya surat pemberitahuan dari sekolah tentang pemeriksaan mata yang akan datang. Nadi tercatat delapan puluh kali per menit. Pemeriksaan hari ini belum menghasilkan angka ketajaman penglihatan per mata. Surat sekolah berisi rencana pemeriksaan, tanpa hasil. Saya tidak menuliskan nilai penglihatan yang belum diukur. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Empat puluh menit itu lama aku membaca sebelum terasa berat, bukan durasi sakit kepala. Aku tidak melihat bayangan ganda. Kalau huruf jauh kurang jelas, aku belum mencoba menutup mata bergantian sehingga tidak tahu mata mana yang berbeda. Dalam simulasi saya catat hubungan waktu keluhan dengan membaca serta pemeriksaan mata yang direncanakan. Hasil ketajaman penglihatan baru dapat ditambahkan setelah ada pemeriksaan. Dugaan dari cerita keluarga tidak dicatat sebagai diagnosis. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 291.46,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "kepalaku terasa berat ketika membaca tulisan kecil cukup lama",
+     "evidence": "Kepalaku terasa berat ketika membaca tulisan kecil cukup lama"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "terakhir tadi malam setelah sekitar 40 menit membaca",
+     "evidence": "Kejadian terakhir tadi malam setelah sekitar empat puluh menit membaca"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak jatuh dan tidak muntah",
+     "evidence": "Aku tidak jatuh dan tidak muntah"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak melihat kilatan cahaya",
+     "evidence": "Aku tidak melihat kilatan cahaya dan tidak merasa seperti ruangan berputar"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "belum pernah memakai kacamata",
+     "evidence": "Aku belum pernah memakai kacamata"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "kakak mulai memakai kacamata",
+     "evidence": "Kakak mulai memakai kacamata ketika masuk sekolah menengah"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "nadi 80 kali per menit",
+     "evidence": "Nadi tercatat delapan puluh kali per menit"
+    },
+    {
+     "field": "penunjang",
+     "status": "direncanakan",
+     "text": "pemeriksaan mata yang direncanakan",
+     "evidence": "Dalam simulasi saya catat hubungan waktu keluhan dengan membaca serta pemeriksaan mata yang direncanakan"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-AN-08",
+   "specialty": "anak",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Aku bisa mulai cerita sekarang. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Pergelangan tangan kananku sakit setelah aku terpeleset saat bermain. Aku mencoba menahan badan dengan tangan itu. Sejak itu mengambil buku dengan tangan kanan terasa nyeri. Aku masih bisa menggerakkan jari dan memakai tangan kiri untuk membawa tas. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Kejadiannya kemarin sesudah sekolah, saat lapangan masih basah. Pada awalnya aku tetap berjalan pulang. Rasa nyeri lebih terasa malam ketika aku mencoba membuka botol. Pagi ini sedikit bengkak menurutku, tetapi aku tidak mengukur seberapa besar. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Tidak ada luka terbuka dan tidak ada perdarahan. Jari tidak terasa kebas. Aku tidak terbentur kepala dan tidak pingsan. Siku tidak sakit ketika ditekuk. Aku tidak memakai perban ketat, jadi tidak ada rasa tertekan dari benda yang melilit tangan. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Aku belum pernah patah tulang. Tangan kiri pernah keseleo pada tahun lalu, tetapi keluhan sekarang bukan pada tangan kiri. Aku biasanya menulis dengan tangan kanan dan hari ini menulis lebih pelan karena jari bergerak, tetapi pergelangan terasa sakit. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Di rumah aku menaruh kompres dingin sebentar. Aku tidak minum obat nyeri. Teman menyarankan bidai, tetapi aku belum memasangnya. Aku tidak membawa hasil foto rontgen dari tempat lain karena belum pernah diperiksa sejak jatuh kemarin. Pada pemeriksaan tercatat nyeri di pergelangan kanan, tanpa luka terbuka. Skala nyeri yang kamu sebut adalah empat dari sepuluh saat tangan diam. Pemeriksaan rontgen dibahas, tetapi belum dilakukan. Belum ada kesimpulan dari pencitraan. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Empat dari sepuluh itu saat diam. Kalau membuka botol rasanya lebih sakit, tapi aku belum memberi angka. Tolong tulis sisi kanan. Yang kiri hanya cerita keseleo lama dan sudah tidak terasa sekarang. Saya catat sisi cedera, mekanisme jatuh, dan kondisi saat nilai nyeri disebutkan. Bila ada pemeriksaan rontgen, hasilnya diisi menurut laporan ketika tersedia. Dalam simulasi ini tidak ada diagnosis patah tulang yang sudah ditegakkan. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 290.01,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "pergelangan tangan kananku sakit setelah terpeleset saat bermain",
+     "evidence": "Pergelangan tangan kananku sakit setelah aku terpeleset saat bermain"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "kejadiannya kemarin sesudah sekolah",
+     "evidence": "Kejadiannya kemarin sesudah sekolah, saat lapangan masih basah"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada luka terbuka dan tidak ada perdarahan",
+     "evidence": "Tidak ada luka terbuka dan tidak ada perdarahan"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "jari tidak terasa kebas",
+     "evidence": "Jari tidak terasa kebas"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak terbentur kepala dan tidak pingsan",
+     "evidence": "Aku tidak terbentur kepala dan tidak pingsan"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "belum pernah patah tulang",
+     "evidence": "Aku belum pernah patah tulang"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "nyeri di pergelangan kanan, tanpa luka terbuka",
+     "evidence": "Pada pemeriksaan tercatat nyeri di pergelangan kanan, tanpa luka terbuka"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "skala nyeri 4 dari 10 saat tangan diam",
+     "evidence": "Skala nyeri yang kamu sebut adalah empat dari sepuluh saat tangan diam"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-AN-09",
+   "specialty": "anak",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Aku bisa mulai cerita sekarang. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Aku datang untuk ukur tinggi dan berat lagi. Belakangan nafsu makan berbeda-beda. Saat pulang sekolah aku sering lapar, sedangkan kalau sudah makan camilan kadang makan malam lebih sedikit. Aku tetap ikut kegiatan sekolah dan latihan seperti biasa. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Catatan ukuran terakhir dari tiga bulan lalu. Aku mulai memperhatikan pola makan sejak jadwal belajar berubah sekitar satu bulan. Di hari libur aku makan pada jam yang lebih teratur. Aku jarang menimbang sendiri di rumah sehingga belum punya data setiap pekan. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Aku tidak muntah dan tidak sering diare. Aku tidak mengeluh nyeri ketika makan. Aku tidak pernah sengaja mengurangi minum supaya berat badan turun. Energi saat latihan tidak jauh berbeda. Aku juga belum mengalami demam lama pada bulan ini. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Di buku kesehatan ada beberapa catatan tinggi dan berat, tetapi satu halaman lama tidak jelas tanggalnya. Ibu mengingat saat itu sebelum liburan. Aku belum pernah mempunyai diagnosis gangguan pertumbuhan. Kami membawa buku asli supaya urutan halaman bisa diperiksa. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Aku tidak mengonsumsi obat khusus untuk menambah berat badan. Kadang ada vitamin biasa di rumah, tetapi aku tidak minum setiap hari. Aku tidak membawa catatan menu lengkap, hanya foto beberapa waktu makan yang mudah diingat. Berat badan hari ini tiga puluh delapan koma dua kilogram, sedangkan catatan tiga bulan lalu tiga puluh tujuh koma enam kilogram. Tinggi hari ini seratus empat puluh enam sentimeter. Angka tinggi dan berat masing-masing disimpan bersama tanggal pengukurannya. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Tiga puluh tujuh koma enam itu angka lama. Yang diukur hari ini tiga puluh delapan koma dua. Foto makan yang kubawa hanya beberapa hari dan tidak mewakili seluruh bulan. Kalau catatan lamanya tanpa tanggal, aku juga tidak tahu kapan ditulis. Saya masukkan ukuran hari ini dan ukuran lama dengan penanda waktu yang diketahui. Dalam simulasi, rencananya meninjau tren dari data bertanggal dan kebiasaan makan saat kunjungan berikutnya. Saya belum memberi kesimpulan dari satu pengukuran saja. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 280.89,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "datang untuk ukur tinggi dan berat lagi",
+     "evidence": "Aku datang untuk ukur tinggi dan berat lagi"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "nafsu makan berbeda-beda",
+     "evidence": "Belakangan nafsu makan berbeda-beda"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak muntah dan tidak sering diare",
+     "evidence": "Aku tidak muntah dan tidak sering diare"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak mengeluh nyeri ketika makan",
+     "evidence": "Aku tidak mengeluh nyeri ketika makan"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "belum pernah mempunyai diagnosis gangguan pertumbuhan",
+     "evidence": "Aku belum pernah mempunyai diagnosis gangguan pertumbuhan"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "berat badan hari ini 38,2 kg",
+     "evidence": "Berat badan hari ini tiga puluh delapan koma dua kilogram"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "catatan 3 bulan lalu 37,6 kg",
+     "evidence": "catatan tiga bulan lalu tiga puluh tujuh koma enam kilogram"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "tinggi hari ini 146 cm",
+     "evidence": "Tinggi hari ini seratus empat puluh enam sentimeter"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "meninjau tren dari data bertanggal dan kebiasaan makan saat kunjungan berikutnya",
+     "evidence": "Dalam simulasi, rencananya meninjau tren dari data bertanggal dan kebiasaan makan saat kunjungan berikutnya"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-AN-10",
+   "specialty": "anak",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Aku bisa mulai cerita sekarang. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Kedua mataku kadang gatal ketika hendak tidur. Aku ingin menggosoknya, tetapi kalau selesai mencuci muka rasa gatal pelan-pelan berkurang. Pagi hari sedikit berair. Aku masih bisa membaca tulisan di kelas dan mengikuti kegiatan tanpa berhenti. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Aku baru menyadari tiga malam terakhir. Malam pertama terasa di mata kanan, berikutnya kedua mata. Kamar habis dirapikan dan aku memindahkan beberapa bantal lama. Aku tidak selalu merasa gatal saat di sekolah, jadi aku belum tahu apa pemicunya. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Tidak ada nyeri tajam dan aku tidak merasa penglihatan mendadak kabur. Aku tidak melihat kotoran mata yang banyak saat bangun. Aku tidak memakai lensa kontak. Tidak ada benda yang menurutku masuk ke mata ketika bermain di sekolah. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Aku pernah sering bersin saat berada di ruangan berdebu. Aku belum pernah punya catatan alergi mata. Keluarga tidak ingat obat mata yang pernah kupakai saat kecil. Catatan pemeriksaan penglihatan terakhir tidak kubawa dan aku tidak ingat angka yang tertulis. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Aku belum memakai tetes mata karena kami belum tahu nama obat yang ada di rumah. Aku hanya mencuci muka. Aku bertanya apakah dokter perlu melihat botolnya nanti. Botol itu belum dibawa dan aku belum mencoba isinya. Pada kunjungan ini keluhan gatal tercatat pada kedua mata. Suhu tiga puluh enam koma enam derajat Celsius. Ketajaman penglihatan per mata belum diukur pada simulasi ini. Saya membedakan keluhan yang kamu rasakan dari hasil yang diukur di ruangan. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Hari pertama memang kanan, tetapi sekarang dua-duanya gatal. Aku tidak bilang semua yang kulihat jelas sempurna, hanya tidak mendadak kabur. Tetes mata tadi adalah pertanyaan. Aku belum menggunakan obat dari botol itu. Saya tulis perbedaan keluhan dari hari pertama hingga sekarang. Rencana simulasi adalah mencatat waktu dan kondisi saat gejala muncul dan meninjau hasil pemeriksaan bila tersedia. Tidak ada obat tetes yang dicatat telah digunakan. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 282.66,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "kedua mataku kadang gatal ketika hendak tidur",
+     "evidence": "Kedua mataku kadang gatal ketika hendak tidur"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "baru menyadari 3 malam terakhir",
+     "evidence": "Aku baru menyadari tiga malam terakhir"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada nyeri tajam",
+     "evidence": "Tidak ada nyeri tajam dan aku tidak merasa penglihatan mendadak kabur"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "belum pernah punya catatan alergi mata",
+     "evidence": "Aku belum pernah punya catatan alergi mata"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "sering bersin saat berada di ruangan berdebu",
+     "evidence": "Aku pernah sering bersin saat berada di ruangan berdebu"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "keluhan gatal tercatat pada kedua mata",
+     "evidence": "Pada kunjungan ini keluhan gatal tercatat pada kedua mata"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "suhu 36,6 °C",
+     "evidence": "Suhu tiga puluh enam koma enam derajat Celsius"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "mencatat waktu dan kondisi saat gejala muncul",
+     "evidence": "Rencana simulasi adalah mencatat waktu dan kondisi saat gejala muncul dan meninjau hasil pemeriksaan bila tersedia"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-SR-01",
+   "specialty": "saraf",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Saya siap menceritakan yang saya ingat. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Saya ingin membahas tangan kanan yang masih terasa kaku sejak pulang dari rumah sakit. Saya bisa memegang gelas ringan, tetapi sulit membuka tutup botol. Berjalan di dalam rumah sudah lebih lancar. Saya datang membawa ringkasan pulang dan buku latihan dari tempat terapi. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Stroke itu terjadi sekitar dua bulan lalu. Dua minggu pertama saya dibantu untuk memakai baju. Sekarang saya sudah bisa melakukannya pelan-pelan. Kekakuan tangan terutama terasa pagi hari. Tidak ada perubahan mendadak hari ini; keluhannya sisa dari kejadian yang lama. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Sejak pulang saya tidak mengalami bicara pelo yang baru dan tidak merasa wajah tiba-tiba mencong. Tidak ada pingsan. Kaki kiri tidak terasa lemah. Saya terkadang lelah setelah latihan, tetapi tidak bisa menyebut kapan rasa lelah terakhir karena tidak dicatat. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Pada surat rumah sakit tertulis stroke iskemik. Saya tidak membawa citra asli, hanya ringkasan yang menyebut sisi tubuh terdampak. Sebelumnya ada hipertensi. Tidak ada riwayat perdarahan yang saya ketahui. Untuk riwayat alergi, saya ingin mencocokkan informasi pada surat lama dan kartu yang dibawa. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Saya membawa kotak klopidogrel dengan etiket tujuh puluh lima miligram. Saya mengikuti jadwal yang tercatat pada kemasan. Latihan yang sudah dijalani ada di buku terapi. Saya belum mendapat janji fisioterapi baru setelah rujukan yang sekarang dibicarakan. Pada pemeriksaan hari ini kekuatan genggam kanan tercatat empat dari lima dan kiri lima dari lima. Data pencitraan lama bersumber dari ringkasan pulang. Hari ini tidak ada pencitraan baru. Rujukan fisioterapi lanjutan baru menjadi rencana di skenario ini. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Yang terasa kaku tangan kanan. Kaki kiri tidak lemah, dan bicara pelo bukan keluhan baru. Angka tujuh puluh lima miligram adalah kekuatan tablet yang saya bawa. Jadwal latihan yang baru belum berjalan karena saya belum menerima tanggalnya. Saya tulis riwayat stroke yang terdapat pada surat lama, hasil kekuatan hari ini, dan rencana rujukan secara terpisah. Simulasi ini mempertahankan keterangan sisi kanan. Saya tidak memasukkan hasil pencitraan baru atau terapi lanjutan sebagai sudah dikerjakan. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 289.407,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "tangan kanan masih terasa kaku",
+     "evidence": "Saya ingin membahas tangan kanan yang masih terasa kaku sejak pulang dari rumah sakit"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "stroke sekitar 2 bulan lalu",
+     "evidence": "Stroke itu terjadi sekitar dua bulan lalu"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak mengalami bicara pelo yang baru",
+     "evidence": "Sejak pulang saya tidak mengalami bicara pelo yang baru dan tidak merasa wajah tiba-tiba mencong"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "kaki kiri tidak terasa lemah",
+     "evidence": "Kaki kiri tidak terasa lemah"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "stroke iskemik",
+     "evidence": "Pada surat rumah sakit tertulis stroke iskemik"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "hipertensi",
+     "evidence": "Sebelumnya ada hipertensi"
+    },
+    {
+     "field": "obat",
+     "status": "dilaporkan_pasien",
+     "text": "klopidogrel 75 mg",
+     "evidence": "Saya membawa kotak klopidogrel dengan etiket tujuh puluh lima miligram"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "kekuatan genggam kanan 4 dari 5 dan kiri 5 dari 5",
+     "evidence": "Pada pemeriksaan hari ini kekuatan genggam kanan tercatat empat dari lima dan kiri lima dari lima"
+    },
+    {
+     "field": "tindakan",
+     "status": "direncanakan",
+     "text": "rujukan fisioterapi lanjutan",
+     "evidence": "Rujukan fisioterapi lanjutan baru menjadi rencana di skenario ini"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-SR-02",
+   "specialty": "saraf",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Saya siap menceritakan yang saya ingat. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Kepala saya beberapa kali berdenyut di sisi kiri. Kalau mulai berdenyut, lampu terang membuat saya merasa tidak nyaman. Biasanya saya berhenti bekerja sebentar di ruangan tenang. Pada hari biasa tanpa sakit, cahaya yang sama tidak mengganggu saya. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Dalam sebulan terakhir ada dua kejadian yang saya ingat. Yang pertama setelah tidur larut, yang kedua saat akhir pekan. Saya memperkirakan episode kedua berlangsung tiga jam, tetapi tidak mencatat awal dan akhir dengan jam. Setelah itu kepala kembali terasa ringan. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Saya tidak melihat garis berkilau atau bintik sebelum sakit dimulai. Tidak ada tangan lemas, tidak ada demam, dan tidak merasa pingsan. Saya sempat mual, tetapi tidak muntah. Sakitnya bertambah pelan-pelan, bukan tiba-tiba terasa maksimum dalam satu detik. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Kakak pernah menyebut migrain, tetapi saya sendiri belum punya diagnosis tertulis. Saya pernah sakit kepala saat bekerja lama di depan layar namun rasanya berbeda. Saya tidak pernah menjalani pemeriksaan pencitraan kepala. Daftar alergi di kartu klinik tidak menunjukkan obat tertentu. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Saya sempat minum tablet parasetamol dari kemasan yang dibawa. Di kotak tertulis lima ratus miligram. Saya meminumnya sekali pada episode kedua. Saya tidak minum obat milik kakak karena tidak tahu namanya dan tidak punya resep untuk obat itu. Pada pemeriksaan hari ini, tekanan darah seratus delapan belas per tujuh puluh enam. Anda sedang tidak nyeri kepala ketika diperiksa. Keluhan terhadap cahaya berasal dari cerita saat episode. Tidak ada temuan dari pencitraan karena pemeriksaan itu belum dikerjakan. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Tiga jam itu perkiraan untuk kejadian kedua saja. Saya tidak melihat tanda visual yang muncul lebih dulu. Istilah migrain disebut keluarga, belum dokter yang memastikan. Saya ingin catatan membedakan dugaan dengan gejala yang benar-benar saya rasakan. Dalam simulasi ini saya catat pola dan faktor yang dilaporkan serta rencana membuat catatan waktu setiap episode. Dugaan yang dibahas tetap ditandai sebagai dugaan. Saya belum mencatat diagnosis pasti atau hasil pencitraan pada pertemuan ini. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 288.866,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "kepala berdenyut di sisi kiri",
+     "evidence": "Kepala saya beberapa kali berdenyut di sisi kiri"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "lampu terang membuat tidak nyaman",
+     "evidence": "Kalau mulai berdenyut, lampu terang membuat saya merasa tidak nyaman"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak melihat garis berkilau atau bintik sebelum sakit dimulai",
+     "evidence": "Saya tidak melihat garis berkilau atau bintik sebelum sakit dimulai"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada tangan lemas, tidak ada demam",
+     "evidence": "Tidak ada tangan lemas, tidak ada demam, dan tidak merasa pingsan"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "kakak pernah menyebut migrain, belum punya diagnosis tertulis",
+     "evidence": "Kakak pernah menyebut migrain, tetapi saya sendiri belum punya diagnosis tertulis"
+    },
+    {
+     "field": "obat",
+     "status": "dilaporkan_pasien",
+     "text": "tablet parasetamol",
+     "evidence": "Saya sempat minum tablet parasetamol dari kemasan yang dibawa"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "tekanan darah 118/76",
+     "evidence": "tekanan darah seratus delapan belas per tujuh puluh enam"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "membuat catatan waktu setiap episode",
+     "evidence": "Dalam simulasi ini saya catat pola dan faktor yang dilaporkan serta rencana membuat catatan waktu setiap episode"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-SR-03",
+   "specialty": "saraf",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Saya siap menceritakan yang saya ingat. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Tiga jari di tangan kanan terkadang kesemutan setelah saya mengetik. Rasanya paling jelas pada ibu jari, telunjuk, dan jari tengah. Kalau saya berhenti sebentar dan menggerakkan tangan, biasanya reda. Jari kelingking tidak ikut terasa pada kejadian terakhir. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Sudah sekitar sebulan. Minggu pertama hanya muncul setelah lembur. Minggu ini pernah terasa saat bangun tidur. Saya tidak menghitung berapa menit setiap kejadian karena biasanya masih bekerja. Saya sempat mengganti posisi meja, tetapi belum tahu apakah jumlah kejadiannya berubah. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Tangan kiri tidak kesemutan. Tidak ada kelemahan mendadak pada lengan, dan saya tidak kesulitan bicara. Leher kadang pegal setelah rapat panjang, tetapi tidak ingat nyeri menjalar dari leher ke jari saat kesemutan muncul. Saya belum pernah jatuh mengenai tangan itu. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Saya tidak pernah menjalani operasi pergelangan tangan. Ayah pernah diperiksa saraf tangan, tetapi saya tidak tahu kesimpulannya. Saya membawa catatan pekerjaan seminggu untuk memperlihatkan hari mengetik paling lama. Ada satu hari yang kosong karena saya lupa mengisinya. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Tidak ada obat yang saya gunakan untuk kesemutan ini. Saya mencoba mengganti posisi tangan dan memakai penyangga meja. Saya tidak menggunakan bidai malam. Keluhan itu membuat saya bertanya tentang bidai, tetapi hari ini saya belum membawa atau memakai alat itu. Pada pemeriksaan hari ini, kekuatan genggam dicatat lima dari lima di kedua tangan. Kesemutan yang Anda ceritakan tidak sedang terjadi saat pengukuran ini. Pemeriksaan konduksi saraf belum dilakukan, sehingga kecepatan hantaran belum memiliki hasil. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Jari yang paling jelas ibu jari, telunjuk, dan jari tengah kanan. Bukan kelingking, dan bukan kedua tangan. Saat bangun tidur pernah sekali minggu ini, bukan setiap pagi selama sebulan. Tentang pengaruh meja, saya belum bisa menyimpulkan. Saya catat distribusi keluhan dan kondisi saat pemeriksaan. Rencana dalam simulasi ini adalah meninjau pola gejala dan hasil pemeriksaan saraf apabila nanti tersedia. Pembicaraan mengenai terapi atau alat bantu tetap dicatat sebagai pembahasan, bukan yang sudah digunakan. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 292.783,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "3 jari di tangan kanan terkadang kesemutan setelah mengetik",
+     "evidence": "Tiga jari di tangan kanan terkadang kesemutan setelah saya mengetik"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "paling jelas pada ibu jari, telunjuk, dan jari tengah",
+     "evidence": "Rasanya paling jelas pada ibu jari, telunjuk, dan jari tengah"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "sudah sekitar sebulan",
+     "evidence": "Sudah sekitar sebulan"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tangan kiri tidak kesemutan",
+     "evidence": "Tangan kiri tidak kesemutan"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada kelemahan mendadak pada lengan",
+     "evidence": "Tidak ada kelemahan mendadak pada lengan, dan saya tidak kesulitan bicara"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "tidak pernah menjalani operasi pergelangan tangan",
+     "evidence": "Saya tidak pernah menjalani operasi pergelangan tangan"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "kekuatan genggam 5 dari 5 di kedua tangan",
+     "evidence": "kekuatan genggam dicatat lima dari lima di kedua tangan"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "meninjau pola gejala dan hasil pemeriksaan saraf",
+     "evidence": "Rencana dalam simulasi ini adalah meninjau pola gejala dan hasil pemeriksaan saraf apabila nanti tersedia"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-SR-04",
+   "specialty": "saraf",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Saya siap menceritakan yang saya ingat. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Rasanya seperti kamar berputar ketika saya menoleh sebelum bangun dari tempat tidur. Saya berhenti bergerak dan memegang sisi ranjang. Setelah putarannya mereda saya bisa duduk. Saya datang karena hal serupa terjadi lagi ketika mengambil barang di rak rendah. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Pertama dua hari lalu saat bangun pagi. Saya memperkirakan putaran berlangsung kurang dari satu menit. Kejadian kedua sore berikutnya saat membungkuk. Saya belum membuat catatan apakah menoleh ke kanan atau kiri selalu memicu keluhan karena baru dua kali mengalaminya. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Tidak ada telinga berdenging dan tidak merasa pendengaran berkurang. Saya sempat mual tetapi tidak muntah. Tidak ada wajah mencong atau kelemahan anggota gerak. Saya masih bisa berjalan biasa setelah putaran berhenti dan tidak pernah kehilangan kesadaran. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Saya pernah merasa kepala ringan saat kurang makan, tetapi kejadian dulu tidak terasa berputar. Tidak ada riwayat operasi telinga. Saya belum menjalani pemeriksaan untuk keluhan ini. Keluarga menyebut istilah vertigo, tetapi belum ada diagnosis yang ditulis pada lembar lama. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Saya belum minum obat untuk putaran ini. Saya tidak mencoba manuver yang diceritakan teman karena belum mengerti langkahnya. Tidak ada obat baru yang mulai diminum pekan ini. Saya membawa daftar obat rutin supaya nama obat dapat dilihat dari catatannya. Saat pemeriksaan duduk tekanan darah seratus dua puluh empat per tujuh puluh delapan. Anda tidak merasakan putaran pada saat itu. Tes posisi yang dibicarakan belum dilakukan. Di catatan hari ini belum ada kesimpulan berdasarkan tes posisi. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Putarannya kurang dari satu menit menurut perkiraan, bukan beberapa jam. Itu memang terasa berputar, bukan hanya kepala kosong. Saya tidak yakin sisi pencetusnya, jadi jangan langsung ditulis bahwa selalu ke kanan. Pendengaran terasa sama seperti biasa. Saya rangkum pencetus, durasi perkiraan, dan gejala yang Anda sangkal. Simulasi ini mencatat tes posisi sebagai rencana pemeriksaan. Saya belum mencantumkan sisi atau diagnosis definitif yang belum didukung pemeriksaan dan riwayat yang cukup. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 290.433,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "kamar berputar ketika menoleh sebelum bangun dari tempat tidur",
+     "evidence": "Rasanya seperti kamar berputar ketika saya menoleh sebelum bangun dari tempat tidur"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "putaran berlangsung kurang dari 1 menit",
+     "evidence": "Saya memperkirakan putaran berlangsung kurang dari satu menit"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada telinga berdenging",
+     "evidence": "Tidak ada telinga berdenging dan tidak merasa pendengaran berkurang"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada wajah mencong atau kelemahan anggota gerak",
+     "evidence": "Tidak ada wajah mencong atau kelemahan anggota gerak"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "tidak ada riwayat operasi telinga",
+     "evidence": "Tidak ada riwayat operasi telinga"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "tekanan darah 124/78",
+     "evidence": "Saat pemeriksaan duduk tekanan darah seratus dua puluh empat per tujuh puluh delapan"
+    },
+    {
+     "field": "penunjang",
+     "status": "direncanakan",
+     "text": "tes posisi sebagai rencana pemeriksaan",
+     "evidence": "Simulasi ini mencatat tes posisi sebagai rencana pemeriksaan"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-SR-05",
+   "specialty": "saraf",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Saya siap menceritakan yang saya ingat. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Tangan kiri saya kadang bergetar saat mengangkat cangkir. Waktu mengetik saya jarang menyadarinya. Kalau tangan saya diletakkan di pangkuan, sejauh yang saya ingat gerak itu tidak terlihat. Saya ingin tahu apakah catatan perlu membedakan posisi ketika muncul. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Kurang lebih enam minggu. Awalnya saya melihat saat memegang sendok pada makan siang. Minggu lalu terjadi dua kali ketika terburu-buru. Saya belum merekam video kejadian. Biasanya setelah meletakkan benda saya baru sempat melihat bahwa tangan sudah tidak bergetar. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Tangan kanan tidak terasa bergetar pada kejadian yang saya ingat. Saya tidak sering terjatuh dan tidak merasakan perubahan langkah. Tidak ada kelemahan mendadak atau bicara terganggu. Saya belum mencoba mengamati tangan saat tidur, jadi tidak dapat menjawab bagian itu. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Paman memiliki tangan sering bergetar, tetapi saya tidak tahu diagnosanya. Tidak ada diagnosis gangguan gerak pada kartu saya. Saya pernah diperiksa tiroid beberapa tahun lalu. Hasilnya tidak saya ingat dan salinan lama belum bisa ditemukan. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Saya tidak memakai obat khusus untuk getaran. Saya kadang minum kopi, tetapi gejala juga pernah muncul setelah makan tanpa kopi. Saya tidak mengubah obat rutin apa pun sejak keluhan mulai. Daftar dari apotek saya bawa untuk dicocokkan. Pada pemeriksaan hari ini saya melihat getaran ringan pada tangan kiri ketika tangan direntangkan. Nadi tercatat tujuh puluh delapan kali per menit. Saat tangan diletakkan di pangkuan tidak tampak getaran selama pengamatan singkat. Tidak ada hasil laboratorium baru. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Yang kiri saja sejauh ini. Saya tidak mengatakan getaran sama sekali tidak pernah muncul saat istirahat, hanya belum melihatnya. Enam minggu itu perkiraan sejak pertama sadar, dan tidak berarti getaran muncul setiap hari selama enam minggu. Saya catat kondisi saat keluhan dilaporkan dan kondisi yang diamati pada pemeriksaan. Untuk simulasi ini, rencananya meninjau rekaman kejadian dan daftar obat bila tersedia. Riwayat keluarga tetap ditulis sebagai laporan yang belum dilengkapi diagnosis. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 292.527,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "tangan kiri bergetar saat mengangkat cangkir",
+     "evidence": "Tangan kiri saya kadang bergetar saat mengangkat cangkir"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "kurang lebih 6 minggu",
+     "evidence": "Kurang lebih enam minggu"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tangan kanan tidak terasa bergetar",
+     "evidence": "Tangan kanan tidak terasa bergetar pada kejadian yang saya ingat"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada kelemahan mendadak atau bicara terganggu",
+     "evidence": "Tidak ada kelemahan mendadak atau bicara terganggu"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "paman memiliki tangan sering bergetar",
+     "evidence": "Paman memiliki tangan sering bergetar"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "getaran ringan pada tangan kiri ketika tangan direntangkan",
+     "evidence": "Pada pemeriksaan hari ini saya melihat getaran ringan pada tangan kiri ketika tangan direntangkan"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "nadi 78 kali per menit",
+     "evidence": "Nadi tercatat tujuh puluh delapan kali per menit"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "meninjau rekaman kejadian dan daftar obat",
+     "evidence": "Untuk simulasi ini, rencananya meninjau rekaman kejadian dan daftar obat bila tersedia"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-SR-06",
+   "specialty": "saraf",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Saya siap menceritakan yang saya ingat. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Saya beberapa kali lupa tempat menaruh kunci dan sekali lupa janji telepon. Kalau melihat pengingat, saya biasanya segera ingat lagi. Saya masih mengurus belanja sendiri. Saya ingin menjelaskan contohnya supaya catatan tidak hanya mengatakan ingatan buruk tanpa konteks. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Mulai terasa sekitar dua bulan lalu setelah jadwal harian berubah. Pada pekan kedua ada dua kejadian dengan kunci. Minggu lalu saya lupa menelepon sampai mendapat pesan. Saya tidak mencatat kejadian kecil setiap hari, jadi jumlah totalnya tidak saya ketahui. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Saya belum pernah tersesat ketika pulang dari tempat yang biasa. Saya tidak merasa kesulitan mengenali keluarga. Saya tidak lupa cara memasak menu yang biasa saya buat. Saya tidak merasa nyeri kepala baru atau pernah jatuh mengenai kepala belakangan ini. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Di laporan pemeriksaan setahun lalu ada skrining dengan angka yang dicetak. Waktu itu saya tidak datang karena keluhan ingatan. Saya punya riwayat tidur tidak teratur saat banyak pekerjaan. Saya belum pernah diberi diagnosis demensia dan tidak punya riwayat rawat inap karena masalah ingatan. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Saya memakai pengingat di ponsel untuk janji dan menaruh kunci di tempat yang sama. Saya tidak minum obat atau suplemen khusus ingatan. Saya membawa kalender dan lembar skrining lama supaya waktu kejadian dan angka lama tidak tertukar. Lembar setahun lalu mencantumkan skor dua puluh tujuh dari tiga puluh. Itu nilai skrining lama. Skrining hari ini belum dijalankan, sehingga saya tidak akan menuliskan angka baru. Keterangan mengenai belanja dan memasak berasal dari laporan Anda. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Saya lupa tentang janji telepon, bukan tidak mengenali orang yang menelepon. Skor pada lembar itu bukan hari ini. Saya masih bisa melakukan kegiatan rumah, tetapi ingin melihat apakah contoh kelupaan saya bertambah atau berkurang nanti. Dalam simulasi saya tulis contoh kejadian, kemampuan yang masih dilakukan, dan rencana skrining pada kunjungan lanjutan. Skor lama diberi penanda tanggal relatif. Saya belum memberi label diagnosis dari keluhan yang diceritakan dalam percakapan ini. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 282.697,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "lupa tempat menaruh kunci dan sekali lupa janji telepon",
+     "evidence": "Saya beberapa kali lupa tempat menaruh kunci dan sekali lupa janji telepon"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "mulai terasa sekitar 2 bulan lalu",
+     "evidence": "Mulai terasa sekitar dua bulan lalu setelah jadwal harian berubah"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "belum pernah tersesat",
+     "evidence": "Saya belum pernah tersesat ketika pulang dari tempat yang biasa"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak merasa kesulitan mengenali keluarga",
+     "evidence": "Saya tidak merasa kesulitan mengenali keluarga"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "belum pernah diberi diagnosis demensia",
+     "evidence": "Saya belum pernah diberi diagnosis demensia"
+    },
+    {
+     "field": "penunjang",
+     "status": "dinyatakan_dokter",
+     "text": "skor 27 dari 30 pada lembar setahun lalu",
+     "evidence": "Lembar setahun lalu mencantumkan skor dua puluh tujuh dari tiga puluh"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "rencana skrining pada kunjungan lanjutan",
+     "evidence": "Dalam simulasi saya tulis contoh kejadian, kemampuan yang masih dilakukan, dan rencana skrining pada kunjungan lanjutan"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-SR-07",
+   "specialty": "saraf",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Saya siap menceritakan yang saya ingat. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Pinggang bawah terasa nyeri dan terkadang menjalar ke bagian belakang paha kiri. Paling terasa ketika duduk lama di kendaraan. Kalau berjalan perlahan saya lebih nyaman. Hari ini jalarnya masih sampai paha, saya belum merasakan nyeri sampai ujung kaki. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Mulai sekitar delapan hari setelah saya beberapa kali mengangkat barang di gudang. Hari pertama hanya pinggang. Pada hari ketiga baru terasa menjalar ke paha. Saya tidak yakin ada satu gerakan tertentu yang memulai nyeri karena baru terasa ketika pulang. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Tidak ada tungkai tiba-tiba lemah. Tidak ada perubahan kemampuan menahan buang air kecil atau buang air besar. Saya tidak merasa kebas di sekitar tempat duduk. Tidak ada demam yang saya sadari. Tungkai kanan tidak terkena pada kejadian yang saya laporkan. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Saya pernah pegal pinggang saat pindah rumah, tetapi pegal lama tidak menjalar. Belum pernah operasi punggung. Catatan pemeriksaan lama tidak memuat pencitraan. Saya membawa daftar kegiatan seminggu karena ingin menandai kegiatan yang berbeda sejak keluhan mulai. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Saya dua kali menggunakan kompres hangat. Saya belum minum obat resep baru untuk nyerinya. Saya membawa salinan etiket obat lama yang saya minum untuk keluhan lain, tetapi obat lama itu tidak saya pakai untuk nyeri pinggang yang sedang dibahas. Skala nyeri yang Anda sebut lima dari sepuluh ketika duduk lama. Pada pemeriksaan, kekuatan tungkai tercatat lima dari lima di kedua sisi. Tidak ada hasil pencitraan dari kunjungan ini. Keduanya adalah catatan yang berbeda jenis, laporan nyeri dan pemeriksaan kekuatan. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Paha kiri, bukan kanan. Lima dari sepuluh saat duduk lama, bukan selalu segitu. Rasanya belum sampai kaki. Saya tidak yakin kegiatan mengangkat barang pasti menjadi penyebab. Saya hanya tahu itu kegiatan yang berubah minggu lalu. Saya catat lokasi, penjalaran, gejala yang disangkal, dan hasil pemeriksaan terpisah. Rencana simulasi adalah meninjau perkembangan keluhan pada tindak lanjut. Saya belum menuliskan hasil pencitraan atau menetapkan penyebab nyeri dari cerita saja. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 284.249,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "pinggang bawah terasa nyeri dan menjalar ke bagian belakang paha kiri",
+     "evidence": "Pinggang bawah terasa nyeri dan terkadang menjalar ke bagian belakang paha kiri"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "mulai sekitar 8 hari setelah mengangkat barang di gudang",
+     "evidence": "Mulai sekitar delapan hari setelah saya beberapa kali mengangkat barang di gudang"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada tungkai tiba-tiba lemah",
+     "evidence": "Tidak ada tungkai tiba-tiba lemah"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada perubahan kemampuan menahan buang air kecil atau buang air besar",
+     "evidence": "Tidak ada perubahan kemampuan menahan buang air kecil atau buang air besar"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak merasa kebas di sekitar tempat duduk",
+     "evidence": "Saya tidak merasa kebas di sekitar tempat duduk"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "belum pernah operasi punggung",
+     "evidence": "Belum pernah operasi punggung"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "skala nyeri 5 dari 10 ketika duduk lama",
+     "evidence": "Skala nyeri yang Anda sebut lima dari sepuluh ketika duduk lama"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "kekuatan tungkai 5 dari 5 di kedua sisi",
+     "evidence": "kekuatan tungkai tercatat lima dari lima di kedua sisi"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "meninjau perkembangan keluhan pada tindak lanjut",
+     "evidence": "Rencana simulasi adalah meninjau perkembangan keluhan pada tindak lanjut"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-SR-08",
+   "specialty": "saraf",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Saya siap menceritakan yang saya ingat. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Saya datang karena rekan kerja bilang saya sempat diam dan tidak menjawab ketika sedang duduk. Saya sendiri hanya ingat bagian sebelum dan sesudahnya. Rekan menuliskan yang dia lihat di kertas, jadi saya membawa catatannya supaya tidak hanya mengandalkan ingatan saya. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Kejadiannya lima hari lalu saat istirahat siang. Menurut rekan, tidak menjawabnya sekitar dua puluh detik. Setelah mulai menjawab saya masih bingung beberapa menit. Saya tidak melihat jam ketika itu. Besoknya saya tidak mengalami kejadian lain yang saya ketahui. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Saya tidak menemukan luka di lidah ketika memeriksa mulut. Rekan tidak melihat saya jatuh dari kursi. Dari catatan saksi tidak ada gerakan kejang yang jelas. Saya tidak dapat memastikan sendiri apa yang terjadi selama waktu yang tidak saya ingat. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Belum pernah didiagnosis epilepsi dan saya tidak punya catatan kejadian sebelumnya. Saya pernah hampir pingsan saat berdiri lama beberapa tahun lalu, tetapi waktu itu masih ingat petugas memanggil. Saya membawa daftar obat dan catatan saksi untuk dibaca terpisah. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Tidak ada obat antikejang yang saya minum sebelum atau sesudah kejadian ini. Rekan menyuruh saya duduk sampai saya bisa berbicara. Saya tidak mendapat obat di tempat kerja. Pemeriksaan yang dibicarakan hari ini belum sempat dijadwalkan ketika saya berangkat ke klinik. Saat pemeriksaan sekarang Anda dapat menjawab pertanyaan. Nadi delapan puluh kali per menit. Elektroensefalogram belum dilakukan pada skenario ini. Durasi dua puluh detik berasal dari perkiraan rekan, sedangkan lama bingung yang Anda ingat adalah informasi terpisah. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Dua puluh detik itu kira-kira lama saya tidak menjawab menurut orang lain. Beberapa menit itu waktu saya merasa bingung sesudahnya. Saya sendiri tidak melihat gerakan selama kejadian. Saya tidak bisa memastikan apakah saya sempat menutup mata. Saya tulis kejadian menurut saksi, hal yang Anda ingat, dan rencana pemeriksaan dengan sumber masing-masing. Tidak ada simpulan epilepsi atau hasil elektroensefalogram yang sudah tersedia pada pertemuan simulasi ini. Saya catat ketidakpastian yang masih perlu diklarifikasi. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 286.77,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "sempat diam dan tidak menjawab ketika sedang duduk",
+     "evidence": "Saya datang karena rekan kerja bilang saya sempat diam dan tidak menjawab ketika sedang duduk"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "menurut rekan, tidak menjawabnya sekitar 20 detik",
+     "evidence": "Menurut rekan, tidak menjawabnya sekitar dua puluh detik"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "masih bingung beberapa menit",
+     "evidence": "Setelah mulai menjawab saya masih bingung beberapa menit"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak menemukan luka di lidah",
+     "evidence": "Saya tidak menemukan luka di lidah ketika memeriksa mulut"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada gerakan kejang yang jelas",
+     "evidence": "Dari catatan saksi tidak ada gerakan kejang yang jelas"
+    },
+    {
+     "field": "riwayat",
+     "status": "dinegasi",
+     "text": "belum pernah didiagnosis epilepsi",
+     "evidence": "Belum pernah didiagnosis epilepsi dan saya tidak punya catatan kejadian sebelumnya"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "nadi 80 kali per menit",
+     "evidence": "Nadi delapan puluh kali per menit"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-SR-09",
+   "specialty": "saraf",
+   "transcript": "Selamat pagi. Kita bahas keluhannya satu per satu. Apakah percakapan latihan ini boleh direkam? Boleh, Dok. Saya siap menceritakan yang saya ingat. Ceritakan dengan kata-kata sendiri apa yang ingin dibahas hari ini. Apa yang paling mengganggu kegiatan sehari-hari? Telapak kaki saya kadang terasa kebas ketika memakai sepatu agak lama. Kedua kaki bisa terasa, tetapi kanan lebih sering. Saat berjalan di rumah tanpa sepatu saya tidak selalu merasakannya. Saya datang karena ingin membandingkan keluhan sekarang dengan catatan kunjungan yang lama. Coba urutkan waktunya. Apa yang sedang dilakukan sebelum keluhan terasa, dan bagaimana perubahannya sejak itu? Sekitar tiga bulan. Awalnya hanya sore selepas bekerja. Minggu lalu pernah terasa pagi setelah perjalanan, tetapi membaik setelah duduk. Saya belum punya catatan hari demi hari. Saya bisa menjelaskan sisi yang paling sering, tetapi tidak ingat jumlah setiap minggu. Selain itu, ada keluhan lain? Tolong sebutkan juga kalau pernah mencari tanda tertentu tetapi tidak mengalaminya. Saya tidak melihat luka terbuka. Saya tidak merasa tungkai mendadak lemah dan belum pernah jatuh karena keluhan ini. Tidak ada nyeri punggung yang menjalar pada saat kebas. Saya tidak pernah mengukur suhu kulit dengan termometer, hanya merasa kedua kaki hangat biasa. Sekarang saya ingin menanyakan riwayat. Apakah ada catatan sebelumnya atau cerita keluarga yang ingin disampaikan? Di catatan penyakit lama tertulis diabetes tipe dua. Pemeriksaan kaki pernah dilakukan menurut petugas, tetapi saya tidak membawa nilai tahun lalu. Saya belum punya surat yang memastikan penyebab kebas. Kata neuropati tadi saya dengar saat pembicaraan kemungkinan dalam kunjungan ini. Apa yang sudah dicoba di rumah? Kalau ada obat, sebutkan yang benar-benar digunakan dan apa yang tertulis pada kemasannya. Saya memakai sepatu yang lebih longgar saat di rumah dan belum mendapat obat baru untuk kebas. Untuk obat rutin, saya membawa etiket dari apotek. Tidak ada minyak atau krim baru yang saya gunakan pada telapak selama minggu ini. Pada pemeriksaan monofilamen hari ini, rangsang dirasakan pada tiga dari empat titik di kaki kanan dan empat dari empat titik di kaki kiri. Kulit tidak menunjukkan luka terbuka pada pemeriksaan ini. Kemungkinan neuropati masih perlu dinilai dari data yang tersedia. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Yang tiga dari empat sisi kanan. Saya merasa kebas sesekali pada kedua telapak, tidak hanya satu. Hasil ini baru dari pemeriksaan sekarang, bukan nilai tahun lalu. Saya belum pernah diberi diagnosis pasti neuropati sebelum datang hari ini. Saya catat sisi keluhan, skor pemeriksaan masing-masing kaki, dan temuan kulit. Pada skenario ini pembicaraan tentang neuropati tetap sebagai dugaan. Rencananya meninjau perkembangan gejala dan catatan lama bila tersedia, tanpa mengubah angka pemeriksaan yang sudah disebutkan. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 287.133,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "telapak kaki kadang terasa kebas ketika memakai sepatu agak lama",
+     "evidence": "Telapak kaki saya kadang terasa kebas ketika memakai sepatu agak lama"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "kedua kaki bisa terasa, kanan lebih sering",
+     "evidence": "Kedua kaki bisa terasa, tetapi kanan lebih sering"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "sekitar 3 bulan",
+     "evidence": "Sekitar tiga bulan"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak melihat luka terbuka",
+     "evidence": "Saya tidak melihat luka terbuka"
+    },
+    {
+     "field": "riwayat",
+     "status": "dilaporkan_pasien",
+     "text": "diabetes tipe 2",
+     "evidence": "Di catatan penyakit lama tertulis diabetes tipe dua"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "monofilamen 3 dari 4 titik di kaki kanan",
+     "evidence": "Pada pemeriksaan monofilamen hari ini, rangsang dirasakan pada tiga dari empat titik di kaki kanan"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "rangsang dirasakan 4 dari 4 titik di kaki kiri",
+     "evidence": "rangsang dirasakan pada tiga dari empat titik di kaki kanan dan empat dari empat titik di kaki kiri"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinegasi",
+     "text": "kulit tidak menunjukkan luka terbuka",
+     "evidence": "Kulit tidak menunjukkan luka terbuka pada pemeriksaan ini"
+    },
+    {
+     "field": "diagnosis",
+     "status": "dinyatakan_dokter",
+     "text": "kemungkinan neuropati masih perlu dinilai",
+     "evidence": "Kemungkinan neuropati masih perlu dinilai dari data yang tersedia"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  },
+  {
+   "id": "FIKTIF-SR-10",
+   "specialty": "saraf",
+   "transcript": "Selamat siang. Sebelum mulai, apakah boleh percakapan latihan kita direkam untuk membuat draf catatan? Boleh, Dok. Saya siap menceritakan yang saya ingat. Apa yang membuat datang hari ini? Mulai dari keluhan yang paling ingin dibicarakan, lalu ceritakan bagaimana rasanya. Rahang dan bagian pipi terasa lelah setelah presentasi yang panjang. Saya harus berhenti untuk minum sebentar, lalu bisa melanjutkan bicara. Pengucapan kata tetap bisa saya lakukan. Saya ingin mencatat apakah rasa lelah muncul juga pada hari ketika saya tidak banyak bicara. Kapan pertama kali terasa? Kalau ingat, ceritakan juga kejadiannya dari yang pertama hingga yang paling baru. Saya mulai memperhatikan dua pekan lalu. Presentasi pertama berlangsung sekitar empat puluh lima menit ketika rasa lelah baru muncul. Pada rapat pendek saya tidak merasakannya. Selama akhir pekan saya lebih jarang berbicara dan tidak ingat ada keluhan saat santai. Saat keluhan muncul, apa saja yang ikut terasa? Saya juga ingin mencatat gejala yang memang tidak dialami. Saya tidak melihat kelopak mata turun dan tidak mengalami penglihatan ganda. Tidak ada kesulitan menelan makanan atau air. Saya tidak mengalami wajah mencong mendadak. Pendengar tidak mengatakan suara saya tiba-tiba berubah, tetapi saya sendiri tidak punya rekaman untuk dibandingkan. Baik. Pernah ada keluhan, pemeriksaan, atau riwayat lama yang mungkin berkaitan? Sebutkan sumbernya kalau ingat. Saya sempat mengalami keluhan sendi rahang beberapa tahun lalu saat mengunyah, tetapi sekarang rasanya berbeda. Tidak ada diagnosis kelainan saraf atau otot yang tertulis pada kartu. Saya membawa riwayat waktu mulai pekerjaan presentasi untuk menjelaskan perubahan kegiatan sejak bulan ini. Ada obat, alat, atau tindakan yang sudah dilakukan sejak keluhan mulai? Tidak apa-apa jika nama atau takarannya belum diketahui. Saya belum memakai obat untuk keluhan ini. Saat berbicara lama saya berhenti sebentar dan minum air, lalu kembali meneruskan presentasi. Saya tidak memakai alat rahang atau obat tetes mata. Daftar obat rutin pada lembar yang dibawa belum berubah. Saat pemeriksaan singkat, pergerakan wajah kanan dan kiri tampak simetris. Keluhan tidak sedang muncul pada waktu pemeriksaan. Nadi tujuh puluh dua kali per menit. Tidak ada pemeriksaan laboratorium khusus atau kesimpulan diagnosis yang dapat ditambahkan dari kunjungan simulasi ini. Adakah bagian yang perlu saya koreksi sebelum kita merangkum? Empat puluh lima menit adalah lama bicara sebelum terasa lelah. Setelah beristirahat saya bisa bicara lagi. Saya belum tahu seberapa lama lelah itu kalau dibiarkan. Yang saya sebut terasa lelah, belum ada dokter yang menyatakan ada kelemahan otot. Dalam simulasi saya catat konteks ketika gejala muncul, hasil pemeriksaan singkat, dan rencana meninjau pola keluhan. Saya pertahankan perbedaan antara perasaan lelah dan kelemahan yang terukur. Dugaan dari informasi yang tersedia belum dituliskan sebagai diagnosis. Baik, Dok. Terima kasih sudah memeriksa ulang catatannya.",
+   "duration_seconds": 290.326,
+   "consent_id": "",
+   "doctor_review_id": "",
+   "coder_review_id": "",
+   "items": [
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "rahang dan bagian pipi terasa lelah setelah presentasi yang panjang",
+     "evidence": "Rahang dan bagian pipi terasa lelah setelah presentasi yang panjang"
+    },
+    {
+     "field": "keluhan_utama",
+     "status": "dilaporkan_pasien",
+     "text": "mulai memperhatikan 2 pekan lalu",
+     "evidence": "Saya mulai memperhatikan dua pekan lalu"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak melihat kelopak mata turun dan tidak mengalami penglihatan ganda",
+     "evidence": "Saya tidak melihat kelopak mata turun dan tidak mengalami penglihatan ganda"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak ada kesulitan menelan",
+     "evidence": "Tidak ada kesulitan menelan makanan atau air"
+    },
+    {
+     "field": "keluhan_lain",
+     "status": "dinegasi",
+     "text": "tidak mengalami wajah mencong mendadak",
+     "evidence": "Saya tidak mengalami wajah mencong mendadak"
+    },
+    {
+     "field": "pemeriksaan_fisik",
+     "status": "dinyatakan_dokter",
+     "text": "pergerakan wajah kanan dan kiri tampak simetris",
+     "evidence": "pergerakan wajah kanan dan kiri tampak simetris"
+    },
+    {
+     "field": "tanda_vital",
+     "status": "dinyatakan_dokter",
+     "text": "nadi 72 kali per menit",
+     "evidence": "Nadi tujuh puluh dua kali per menit"
+    },
+    {
+     "field": "rencana",
+     "status": "direncanakan",
+     "text": "meninjau pola keluhan",
+     "evidence": "Dalam simulasi saya catat konteks ketika gejala muncul, hasil pemeriksaan singkat, dan rencana meninjau pola keluhan"
+    }
+   ],
+   "codes": [],
+   "omitted_mentions": []
+  }
+ ]
+}

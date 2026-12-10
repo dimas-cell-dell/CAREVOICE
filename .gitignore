@@ -1,0 +1,25 @@
+# Root monorepo MedVoice. Aturan khusus tiap bagian ada di .gitignore masing-masing folder
+# (FE-MEDVOICE/, BE-MEDVOICE/, ai-backend/) dan tetap berlaku.
+
+# Rahasia dan konfigurasi lokal
+.env
+.env.*
+!.env.example
+
+# Dependensi, build, cache
+node_modules/
+dist/
+.venv/
+__pycache__/
+.local/
+
+# Log
+*.log
+
+# Editor / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+desktop.ini

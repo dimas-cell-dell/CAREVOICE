@@ -1,0 +1,18 @@
+[
+  {
+    "id": "FIKTIF-CPU-001",
+    "specialty": "penyakit_dalam",
+    "transcript": "Pemeriksaan contoh fiktif disebutkan. Istilah simulasi terlewat.",
+    "duration_seconds": 1.8,
+    "items": [
+      {
+        "field": "penunjang",
+        "status": "dilaporkan_pasien",
+        "text": "Pemeriksaan contoh fiktif disebutkan.",
+        "evidence": "Pemeriksaan contoh fiktif disebutkan."
+      }
+    ],
+    "codes": [{"item_index": 0, "system": "LOINC", "code": "FAKE-LOINC-001"}],
+    "omitted_mentions": ["Istilah simulasi terlewat."]
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "fixture": {
+    "cases": {"min": 1},
+    "wer": {"max": 0},
+    "cer": {"max": 0},
+    "item_precision": {"min": 1},
+    "item_recall": {"min": 1},
+    "omission_rate": {"max": 0},
+    "soap_unsupported_auto": {"max": 0},
+    "missed_recall": {"min": 1},
+    "codes_top_1": {"min": 1},
+    "codes_top_5": {"min": 1}
+  },
+  "reviewed": {}
+}

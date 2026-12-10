@@ -1,0 +1,10 @@
+# Akhir baris LF di seluruh repo, juga di Windows: gofmt menganggap CRLF belum terformat, dan skrip/SQL yang dijalankan
+# di container Linux rusak bila ber-CRLF. Aturan lebih rinci ada di .gitattributes tiap folder.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
+*.wav binary
+*.webm binary
+*.sqlite binary

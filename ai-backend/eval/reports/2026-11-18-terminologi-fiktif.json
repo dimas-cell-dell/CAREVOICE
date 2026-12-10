@@ -1,0 +1,173 @@
+{
+  "fixture": true,
+  "embedding": "fixture-trigram-v1",
+  "cases": [
+    {
+      "system": "ICD10",
+      "query": "darah tinggi",
+      "code": "FAKE-ICD10-001",
+      "candidates": [
+        "FAKE-ICD10-001",
+        "FAKE-ICD10-002"
+      ],
+      "top_1": true,
+      "top_5": true
+    },
+    {
+      "system": "ICD10",
+      "query": "diabetes tipe 2",
+      "code": "FAKE-ICD10-002",
+      "candidates": [
+        "FAKE-ICD10-002"
+      ],
+      "top_1": true,
+      "top_5": true
+    },
+    {
+      "system": "ICD10",
+      "query": "upper respiratory tract infection",
+      "code": "FAKE-ICD10-003",
+      "candidates": [
+        "FAKE-ICD10-003"
+      ],
+      "top_1": true,
+      "top_5": true
+    },
+    {
+      "system": "ICD9CM",
+      "query": "monofilment",
+      "code": "FAKE-ICD9CM-001",
+      "candidates": [
+        "FAKE-ICD9CM-001"
+      ],
+      "top_1": true,
+      "top_5": true
+    },
+    {
+      "system": "ICD9CM",
+      "query": "physical therapy",
+      "code": "FAKE-ICD9CM-002",
+      "candidates": [
+        "FAKE-ICD9CM-002"
+      ],
+      "top_1": true,
+      "top_5": true
+    },
+    {
+      "system": "KFA",
+      "query": "amlodipine",
+      "code": "FAKE-KFA-001",
+      "candidates": [
+        "FAKE-KFA-001"
+      ],
+      "top_1": true,
+      "top_5": true
+    },
+    {
+      "system": "KFA",
+      "query": "metfornin",
+      "code": "FAKE-KFA-002",
+      "candidates": [
+        "FAKE-KFA-002"
+      ],
+      "top_1": true,
+      "top_5": true
+    },
+    {
+      "system": "KFA",
+      "query": "acetaminophen",
+      "code": "FAKE-KFA-003",
+      "candidates": [
+        "FAKE-KFA-003"
+      ],
+      "top_1": true,
+      "top_5": true
+    },
+    {
+      "system": "KFA",
+      "query": "clopidogrell",
+      "code": "FAKE-KFA-004",
+      "candidates": [
+        "FAKE-KFA-004"
+      ],
+      "top_1": true,
+      "top_5": true
+    },
+    {
+      "system": "KFA",
+      "query": "atorvastatin",
+      "code": "FAKE-KFA-005",
+      "candidates": [
+        "FAKE-KFA-005"
+      ],
+      "top_1": true,
+      "top_5": true
+    },
+    {
+      "system": "LOINC",
+      "query": "HbA1c",
+      "code": "FAKE-LOINC-001",
+      "candidates": [
+        "FAKE-LOINC-001"
+      ],
+      "top_1": true,
+      "top_5": true
+    },
+    {
+      "system": "LOINC",
+      "query": "complete blood count",
+      "code": "FAKE-LOINC-002",
+      "candidates": [
+        "FAKE-LOINC-002"
+      ],
+      "top_1": true,
+      "top_5": true
+    },
+    {
+      "system": "LOINC",
+      "query": "lipid panel",
+      "code": "FAKE-LOINC-003",
+      "candidates": [
+        "FAKE-LOINC-003"
+      ],
+      "top_1": true,
+      "top_5": true
+    },
+    {
+      "system": "LOINC",
+      "query": "kretinin",
+      "code": "FAKE-LOINC-004",
+      "candidates": [
+        "FAKE-LOINC-004"
+      ],
+      "top_1": true,
+      "top_5": true
+    }
+  ],
+  "by_system": [
+    {
+      "system": "ICD10",
+      "count": 3,
+      "top_1": 1.0,
+      "top_5": 1.0
+    },
+    {
+      "system": "ICD9CM",
+      "count": 2,
+      "top_1": 1.0,
+      "top_5": 1.0
+    },
+    {
+      "system": "KFA",
+      "count": 5,
+      "top_1": 1.0,
+      "top_5": 1.0
+    },
+    {
+      "system": "LOINC",
+      "count": 4,
+      "top_1": 1.0,
+      "top_5": 1.0
+    }
+  ]
+}

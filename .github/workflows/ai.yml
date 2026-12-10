@@ -1,0 +1,40 @@
+# CI ai-backend MedVoice. Dalam satu repo, kontrak dengan BE dan FE dibaca langsung dari checkout yang sama
+# (tests/test_contract.py), jadi tidak perlu lagi checkout repo lain pada commit yang dipatok.
+# Ikut jalan bila berkas kontrak di BE/FE yang dibaca tes kontrak berubah.
+name: ai
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "ai-backend/**"
+      - "BE-MEDVOICE/internal/pkg/aiclient/**"
+      - "BE-MEDVOICE/migrations/**"
+      - "BE-MEDVOICE/cmd/seed/**"
+      - "FE-MEDVOICE/src/fields.js"
+      - "FE-MEDVOICE/src/components/CodesPanel.vue"
+      - ".github/workflows/ai.yml"
+  pull_request:
+    paths: *paths
+
+concurrency:
+  group: ai-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: ai-backend
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.12.0'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: make lint typecheck test eval-gate

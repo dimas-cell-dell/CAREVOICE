@@ -1,0 +1,117 @@
+[
+  {
+    "scenario": "A-fiktif",
+    "clinical_reviewed": false,
+    "model": "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48",
+    "prompt_version": "2bb9d47c44991f0194987dc656272023857d2ff15b7da3657236e97ab4710991",
+    "seconds": 120.107,
+    "manual": true,
+    "attempts": 1,
+    "items": 0,
+    "verdicts": {},
+    "missed": 0,
+    "soap_evidenced": 0,
+    "soap_links_valid": true,
+    "anchors": [
+      {
+        "field": "tanda_vital",
+        "anchor": "158",
+        "present": false
+      },
+      {
+        "field": "diagnosis",
+        "anchor": "hipertensi",
+        "present": false
+      },
+      {
+        "field": "obat",
+        "anchor": "amlodipin",
+        "present": false
+      },
+      {
+        "field": "alergi",
+        "anchor": "amoksisilin",
+        "present": false
+      }
+    ],
+    "passed": false
+  },
+  {
+    "scenario": "B-fiktif",
+    "clinical_reviewed": false,
+    "model": "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48",
+    "prompt_version": "2bb9d47c44991f0194987dc656272023857d2ff15b7da3657236e97ab4710991",
+    "seconds": 57.15,
+    "manual": false,
+    "attempts": 1,
+    "items": 7,
+    "verdicts": {
+      "ditolak": 7
+    },
+    "missed": 2,
+    "soap_evidenced": 0,
+    "soap_links_valid": true,
+    "anchors": [
+      {
+        "field": "keluhan_utama",
+        "anchor": "demam",
+        "present": false
+      },
+      {
+        "field": "tanda_vital",
+        "anchor": "38",
+        "present": false
+      },
+      {
+        "field": "penunjang",
+        "anchor": "darah lengkap",
+        "present": false
+      },
+      {
+        "field": "obat",
+        "anchor": "parasetamol",
+        "present": false
+      }
+    ],
+    "passed": false
+  },
+  {
+    "scenario": "C-fiktif-draf",
+    "clinical_reviewed": false,
+    "model": "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48",
+    "prompt_version": "2bb9d47c44991f0194987dc656272023857d2ff15b7da3657236e97ab4710991",
+    "seconds": 28.303,
+    "manual": false,
+    "attempts": 1,
+    "items": 7,
+    "verdicts": {
+      "ditolak": 7
+    },
+    "missed": 5,
+    "soap_evidenced": 0,
+    "soap_links_valid": true,
+    "anchors": [
+      {
+        "field": "keluhan_utama",
+        "anchor": "kelemahan",
+        "present": false
+      },
+      {
+        "field": "tanda_vital",
+        "anchor": "142",
+        "present": false
+      },
+      {
+        "field": "obat",
+        "anchor": "clopidogrel",
+        "present": false
+      },
+      {
+        "field": "tindakan",
+        "anchor": "fisioterapi",
+        "present": false
+      }
+    ],
+    "passed": false
+  }
+]

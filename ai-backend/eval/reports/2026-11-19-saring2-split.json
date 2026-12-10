@@ -1,0 +1,80 @@
+{
+ "label": "suara sintesis TTS; skenario fiktif",
+ "stt_model": "large-v3",
+ "llm_model": [
+  "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48"
+ ],
+ "prompt_versions": [
+  "250a55c417e44449d97aa71b6d00979e457b348d703a86703e3eacb46ca0daa6"
+ ],
+ "summary": {
+  "B-fiktif/derau-snr20/campuran": {
+   "passed": 1,
+   "runs": 1,
+   "failed_anchors": [],
+   "probe_misses": 0,
+   "unsupported_soap": 0,
+   "suspicion_as_diagnosis": 0,
+   "total_s_p50": 57.057,
+   "total_s_p95": 57.057
+  },
+  "B-fiktif/derau-snr10/campuran": {
+   "passed": 0,
+   "runs": 1,
+   "failed_anchors": [
+    "keluhan_utama:demam"
+   ],
+   "probe_misses": 0,
+   "unsupported_soap": 0,
+   "suspicion_as_diagnosis": 0,
+   "total_s_p50": 49.919,
+   "total_s_p95": 49.919
+  }
+ },
+ "runs": [
+  {
+   "config": "B-fiktif/derau-snr20/campuran",
+   "attempt": 1,
+   "stt_ms": 21444,
+   "analyze_ms": 35613,
+   "total_ms": 57057,
+   "model": "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48",
+   "prompt_version": "250a55c417e44449d97aa71b6d00979e457b348d703a86703e3eacb46ca0daa6",
+   "passed": true,
+   "anchors": {
+    "keluhan_utama:demam": true,
+    "tanda_vital:38": true,
+    "penunjang:darah lengkap": true,
+    "obat:parasetamol": true
+   },
+   "probe_detected": true,
+   "unsupported_soap": 0,
+   "suspicion_as_diagnosis": 0,
+   "manual": false,
+   "items": 17,
+   "soap": 14
+  },
+  {
+   "config": "B-fiktif/derau-snr10/campuran",
+   "attempt": 1,
+   "stt_ms": 22369,
+   "analyze_ms": 27550,
+   "total_ms": 49919,
+   "model": "qwen2.5:7b-instruct-q4_K_M@845dbda0ea48",
+   "prompt_version": "250a55c417e44449d97aa71b6d00979e457b348d703a86703e3eacb46ca0daa6",
+   "passed": false,
+   "anchors": {
+    "keluhan_utama:demam": false,
+    "tanda_vital:38": true,
+    "penunjang:darah lengkap": true,
+    "obat:parasetamol": true
+   },
+   "probe_detected": true,
+   "unsupported_soap": 0,
+   "suspicion_as_diagnosis": 0,
+   "manual": false,
+   "items": 11,
+   "soap": 9
+  }
+ ]
+}

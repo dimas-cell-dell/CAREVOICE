@@ -1,0 +1,47 @@
+{
+  "label": "fiktif",
+  "reviewed": false,
+  "models": [
+    "medvoice-fake"
+  ],
+  "metrics": {
+    "cases": 1,
+    "wer": 0.0,
+    "cer": 0.0,
+    "item_precision": 1.0,
+    "item_recall": 1.0,
+    "omission_rate": 0.0,
+    "soap_unsupported_auto": 0.0,
+    "soap_unsupported_reviewed": null,
+    "missed_recall": 1.0,
+    "codes_top_1": 1.0,
+    "codes_top_5": 1.0,
+    "confidence_ece": null,
+    "confidence_count": 0,
+    "vram_peak_mib": null,
+    "items_by_field": {
+      "penunjang": {
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "codes_by_system": {
+      "LOINC": {
+        "top_1": 1.0,
+        "top_5": 1.0,
+        "count": 1
+      }
+    },
+    "latency_ms": {
+      "transcribe": {
+        "p50": 0.08309999975608662,
+        "p95": 0.08309999975608662
+      },
+      "analyze": {
+        "p50": 0.17420000222045928,
+        "p95": 0.17420000222045928
+      }
+    },
+    "failures": []
+  }
+}

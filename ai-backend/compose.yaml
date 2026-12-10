@@ -1,0 +1,25 @@
+name: medvoice-ai
+
+services:
+  ai-backend:
+    build:
+      context: .
+      target: cpu
+    env_file: .env
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-8000}:8000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+  ollama:
+    image: ollama/ollama:0.40.16
+    profiles: [models]
+    environment:
+      OLLAMA_NO_CLOUD: 'true'
+    volumes:
+      - models:/root/.ollama
+    ports:
+      - '127.0.0.1:11434:11434'
+
+volumes:
+  models:
