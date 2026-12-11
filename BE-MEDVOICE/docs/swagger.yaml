@@ -507,6 +507,17 @@ definitions:
         description: ID kalimat lama bila mempertahankan/menyunting kalimat; kosong
           = kalimat baru.
         type: string
+      period_label:
+        description: 'PeriodLabel/PeriodOrder: hanya untuk S agar suntingan dokter
+          tidak menghilangkan pengelompokan periode; diabaikan untuk O, A, P.'
+        example: Hari Masuk Rumah Sakit
+        maxLength: 80
+        type: string
+      period_order:
+        example: 1
+        maximum: 50
+        minimum: 0
+        type: integer
       section:
         enum:
         - S
@@ -544,6 +555,14 @@ definitions:
         - dokter_edit
         - dokter_baru
         type: string
+      period_label:
+        description: 'PeriodLabel/PeriodOrder: hanya seksi S. Judul periode dan urutannya
+          (0 = terlama); kosong/0 untuk O, A, P dan data lama.'
+        example: 3 Hari Sebelum Masuk Rumah Sakit
+        type: string
+      period_order:
+        example: 0
+        type: integer
       section:
         type: string
       text:
@@ -555,6 +574,11 @@ definitions:
         items:
           $ref: '#/definitions/consult.SessionSummaryResponse'
         type: array
+      today:
+        description: 'Today: tanggal hari ini di zona waktu RS (YYYY-MM-DD); dipakai
+          UI untuk pintasan filter tanggal.'
+        example: "2026-12-11"
+        type: string
       total:
         type: integer
     type: object
@@ -657,6 +681,20 @@ definitions:
         items:
           $ref: '#/definitions/consult.SegmentResponse'
         type: array
+      summary:
+        description: 'Summary: ringkasan AI bantu-baca yang belum diverifikasi; bukan
+          bagian SOAP. Kosong bila status bukan ok.'
+        example: Pasien datang karena pusing sejak 3 hari.
+        type: string
+      summary_status:
+        description: 'SummaryStatus: ok | kosong | gagal | nonaktif.'
+        enum:
+        - ok
+        - kosong
+        - gagal
+        - nonaktif
+        example: ok
+        type: string
     type: object
   consult.UploadResponse:
     properties:
@@ -759,6 +797,27 @@ definitions:
         type: string
     required:
     - display_name
+    type: object
+  tenant.ClinicalRequest:
+    properties:
+      period_anchor:
+        example: Datang ke Poliklinik
+        maxLength: 60
+        minLength: 3
+        type: string
+      reset_period_anchor:
+        type: boolean
+    type: object
+  tenant.ClinicalSettings:
+    properties:
+      period_anchor:
+        example: Masuk Rumah Sakit
+        type: string
+      period_anchor_custom:
+        type: string
+      period_anchor_default:
+        example: Masuk Rumah Sakit
+        type: string
     type: object
   tenant.CreatedUser:
     properties:
@@ -1011,6 +1070,8 @@ definitions:
     type: object
   tenant.SettingsResponse:
     properties:
+      clinical:
+        $ref: '#/definitions/tenant.ClinicalSettings'
       limits:
         $ref: '#/definitions/tenant.LimitSettings'
       privacy:
@@ -2333,6 +2394,43 @@ paths:
       security:
       - BearerAuth: []
       summary: Pengaturan RS
+      tags:
+      - admin
+  /api/v1/admin/settings/clinical:
+    put:
+      consumes:
+      - application/json
+      description: period_anchor membentuk judul periode Subjektif ("Hari {anchor}",
+        "3 Hari Sebelum {anchor}"); hanya huruf dan spasi, 3-60 karakter. reset_period_anchor=true
+        kembali ke bawaan. Berlaku untuk analisis berikutnya.
+      parameters:
+      - description: Pengaturan
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/tenant.ClinicalRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Envelope'
+            - properties:
+                data:
+                  additionalProperties:
+                    type: boolean
+                  type: object
+              type: object
+        "400":
+          description: TENANT_INVALID_PERIOD_ANCHOR
+          schema:
+            $ref: '#/definitions/response.Envelope'
+      security:
+      - BearerAuth: []
+      summary: Atur format dokumentasi klinis
       tags:
       - admin
   /api/v1/admin/settings/privacy:
@@ -4257,6 +4355,9 @@ paths:
       - sessions
   /api/v1/sessions:
     get:
+      description: |-
+        Filter tanggal memakai waktu pembuatan sesi (created_at) di zona waktu rumah sakit (TIMEZONE).
+        from inklusif sejak 00:00, to inklusif sampai akhir hari; rentang maksimal 366 hari.
       parameters:
       - description: no. rawat atau nama pasien
         in: query
@@ -4267,7 +4368,15 @@ paths:
         in: query
         name: status
         type: string
-      - description: bawaan 8, maks 50
+      - description: tanggal awal YYYY-MM-DD (inklusif)
+        in: query
+        name: from
+        type: string
+      - description: tanggal akhir YYYY-MM-DD (inklusif)
+        in: query
+        name: to
+        type: string
+      - description: bawaan 8, maks 1000 (ekspor CSV seluruh hasil terfilter)
         in: query
         name: limit
         type: integer
@@ -4287,6 +4396,11 @@ paths:
                 data:
                   $ref: '#/definitions/consult.SessionListResponse'
               type: object
+        "400":
+          description: CONSULT_INVALID_DATE | CONSULT_INVALID_DATE_RANGE | CONSULT_DATE_RANGE_TOO_LONG
+            | SESSION_STATUS_INVALID
+          schema:
+            $ref: '#/definitions/response.Envelope'
       security:
       - BearerAuth: []
       summary: Riwayat sesi dokter ini

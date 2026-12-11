@@ -41,8 +41,9 @@ Lalu dari folder ini:
   (Whisper large-v3 + Ollama, butuh GPU) lihat [`ai-backend/README.md`](ai-backend/README.md) dan
   `ai-backend/scripts/demo-up-native.ps1` / `ai-backend/compose.demo.yaml`.
 - Bila port 5173 terpakai, FE otomatis pindah ke port bebas berikutnya; alamatnya dicetak di akhir.
-- Login memakai username. Akun contoh (fiktif) dibuat seed pada run pertama, misalnya `budi` / `Dokter-2026` (dokter).
-  Akun lain dan kata sandinya ada di `BE-MEDVOICE/cmd/seed/main.go`.
+- Login memakai username. Akun contoh (fiktif) dibuat seed pada run pertama, misalnya `budi` (dokter), `rina` (perawat),
+  dan `superadmin`; kata sandi semua akun contoh `12345`. Daftar lengkap ada di `BE-MEDVOICE/cmd/seed/main.go`.
+- Kata sandi pengguna minimal 5 karakter (`MinLen` di `BE-MEDVOICE/internal/pkg/password/password.go`).
 
 Menjalankan satu bagian saja tetap bisa dengan cara lama di README masing-masing folder.
 

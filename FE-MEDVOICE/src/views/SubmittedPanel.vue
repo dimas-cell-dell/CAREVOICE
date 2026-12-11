@@ -15,8 +15,10 @@ const accepted = computed(() => codes.value.filter((c) => c.final_code).length);
 const edited = computed(() => new Set((soap.value?.sentences || []).filter((s) => s.origin === "dokter_edit" || s.origin === "dokter_baru").map((s) => s.section)).size);
 const docSeconds = computed(() => (soap.value?.approved_at && props.session.finished_at ? Math.round((new Date(soap.value.approved_at) - new Date(props.session.finished_at)) / 1000) : null));
 const drugs = computed(() => props.review.items.filter((i) => i.field === "obat" && i.verdict !== "ditolak").length);
+// Subjektif dikirim per periode: judul periode satu baris, paragraf di bawahnya (lihat periods.js dan SubjectiveBlocks di BE).
+const periods = computed(() => new Set((soap.value?.sentences || []).filter((x) => x.section === "S" && x.period_label).map((x) => x.period_order)).size);
 const parts = computed(() => [
-  { ic: FileText, t: "Catatan SOAP", s: `Composition · ${new Set((soap.value?.sentences || []).map((x) => x.section)).size} bagian`, st: ["pill-success", "Terkirim"] },
+  { ic: FileText, t: "Catatan SOAP", s: `Composition · ${new Set((soap.value?.sentences || []).map((x) => x.section)).size} bagian${periods.value ? ` · Subjektif ${periods.value} periode` : ""}`, st: ["pill-success", "Terkirim"] },
   { ic: Stethoscope, t: "Diagnosis ICD-10", s: final("ICD10").join(", ") || "Tidak ada kode", st: final("ICD10").length ? ["pill-success", "Terkirim"] : ["", "Tidak ada"] },
   { ic: Activity, t: "Tindakan ICD-9-CM", s: final("ICD9CM").join(", ") || "Tidak ada kode", st: final("ICD9CM").length ? ["pill-success", "Terkirim"] : ["", "Tidak ada"] },
   { ic: Pill, t: "Resep / Terapi", s: `${drugs.value} item obat · tercantum dalam catatan SOAP`, st: ["pill-info", "Dalam SOAP"] },

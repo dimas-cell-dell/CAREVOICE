@@ -111,7 +111,12 @@ func (p *Pipeline) Run(ctx context.Context, sessionID, clientID uuid.UUID) {
 	}
 
 	p.setJob(ctx, sessionID, "extract", JobRunning, "")
-	res, err := p.ai.Analyze(ctx, aiclient.AnalyzeRequest{Segments: toAISegments(segments)})
+	anchor, err := p.repo.ClientPeriodAnchor(ctx, clientID)
+	if err != nil {
+		p.log.Warn("pipeline: jangkar periode RS tidak terbaca, pakai bawaan", "session_id", sessionID, "error", err)
+		anchor = DefaultPeriodAnchor
+	}
+	res, err := p.ai.Analyze(ctx, aiclient.AnalyzeRequest{Segments: toAISegments(segments), AdmissionLabel: anchor})
 	if err != nil {
 		code := errCode(err)
 		p.logFailure("pipeline: analisis gagal", sessionID, code, err)
@@ -212,15 +217,7 @@ func (p *Pipeline) stageSTT(ctx context.Context, sessionID, clientID uuid.UUID) 
 		}
 		return uuid.Nil, nil, sttErr
 	}
-	sort.SliceStable(merged, func(i, j int) bool {
-		if merged[i].StartMs != merged[j].StartMs {
-			return merged[i].StartMs < merged[j].StartMs
-		}
-		return merged[i].EndMs < merged[j].EndMs
-	})
-	for i := range merged {
-		merged[i].Idx = i
-	}
+	orderSegments(merged)
 	days := p.cfg.RetentionDays
 	if d, err := p.repo.ClientRetentionDays(ctx, clientID); err != nil {
 		return uuid.Nil, nil, err
@@ -241,6 +238,22 @@ func (p *Pipeline) stageSTT(ctx context.Context, sessionID, clientID uuid.UUID) 
 	return tid, merged, nil
 }
 
+// orderSegments mengurutkan segmen gabungan dua kanal menurut waktu mulai, lalu waktu selesai, dan
+// memberi nomor ulang. Urutannya stabil: bila waktu sama persis, urutan berkas kanal (dokter sebelum
+// pasien) dipertahankan. Segmen yang tumpang tindih (pasien menyela) tetap diurutkan menurut kapan
+// mulai bicara. Tidak ada logika AI di sini; pemecahan segmen panjang ada di ai-backend (ADR 013).
+func orderSegments(merged []Segment) {
+	sort.SliceStable(merged, func(i, j int) bool {
+		if merged[i].StartMs != merged[j].StartMs {
+			return merged[i].StartMs < merged[j].StartMs
+		}
+		return merged[i].EndMs < merged[j].EndMs
+	})
+	for i := range merged {
+		merged[i].Idx = i
+	}
+}
+
 func toAISegments(segs []Segment) []aiclient.Segment {
 	out := make([]aiclient.Segment, len(segs))
 	for i, s := range segs {
@@ -258,6 +271,7 @@ func toAnalysis(r aiclient.AnalyzeResult, clientID, sessionID, transcriptID uuid
 	if a.PromptVersion == "" {
 		a.PromptVersion = "unknown"
 	}
+	a.Summary, a.SummaryStatus = summaryFrom(r.Summary, r.SummaryStatus)
 	for i, it := range r.Items {
 		a.Items = append(a.Items, Item{Seq: i, Field: it.Field, Status: it.Status, Teks: it.Teks, Nama: it.Nama, Dosis: it.Dosis, Evidence: it.Evidence,
 			SegmentIdxs: it.SegmentIdxs, StartMs: it.StartMs, EndMs: it.EndMs, Verdict: it.Verdict, Reasons: it.Reasons})
@@ -270,7 +284,11 @@ func toAnalysis(r aiclient.AnalyzeResult, clientID, sessionID, transcriptID uuid
 			SuggestedCode: c.SuggestedCode, SuggestedDisplay: c.SuggestedDisplay, Confidence: c.Confidence, State: c.State, Reason: c.Reason, FinalCode: c.FinalCode})
 	}
 	for _, s := range r.SOAP {
-		a.SOAP = append(a.SOAP, NewSentence{Section: s.Section, Idx: s.Idx, Text: s.Text, EvidenceItemIndexes: s.EvidenceItemIndexes, IsAISuspicion: s.IsAISuspicion, Flagged: s.Flagged})
+		ns := NewSentence{Section: s.Section, Idx: s.Idx, Text: s.Text, EvidenceItemIndexes: s.EvidenceItemIndexes, IsAISuspicion: s.IsAISuspicion, Flagged: s.Flagged}
+		if s.Section == "S" {
+			ns.PeriodLabel, ns.PeriodOrder = strings.TrimSpace(s.PeriodLabel), min(max(s.PeriodOrder, 0), MaxPeriodOrder)
+		}
+		a.SOAP = append(a.SOAP, ns)
 	}
 	return a
 }

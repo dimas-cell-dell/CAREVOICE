@@ -134,3 +134,43 @@
 | Kesalahan satu angka berpindah varian | Setiap perubahan prompt Whisper menggeser varian TTS mana yang salah dengar "158" (v1: A campuran; v3: A tempo 0,9) | Tidak dikejar per varian. Validator menandai nilai di luar batas; uji suara manusia wajib sebelum mengklaim akurasi angka. |
 
 **Konsekuensi.** Validation teks setelah perubahan validator: recall ternormalisasi 0,813, presisi 0,260 (sama dengan sebelum enklitik). Hasil stabilitas v3 dan STT ditambahkan di bawah.
+
+## ADR 014 — STT final `large-v3`, turbo hanya untuk pratinjau
+
+**Konteks.** ADR 012 memilih `large-v3` untuk demo, tetapi bawaan kode tetap turbo sehingga instalasi baru memakai model yang lebih buruk pada angka (recall 0,62 vs 0,97). Pratinjau langsung butuh latensi rendah, sedangkan isi catatan hanya berasal dari transkrip final.
+
+**Pilihan.** `STT_MODEL` bawaan `large-v3`. Model pratinjau opsional (`STT_LIVE_MODEL`), dimuat di slot terpisah; label `large-v3` dengan jalur berisi "turbo" ditolak saat konfigurasi. Prompt Whisper v2 dan parameter decoding/VAD tersedia di balik pengaturan, bawaan tetap perilaku lama. Koreksi salah-dengar hanya untuk transkrip final dan hanya kata utuh; jarak-edit umum sengaja tidak dipakai karena berisiko mengubah istilah benar.
+
+**Konsekuensi.** Transkripsi final ±0,22× durasi audio di GPU. Evaluasi GPU untuk prompt v2 dan parameter baru belum dijalankan; perubahan bawaan hanya boleh setelah validation tidak turun (gerbang anti-hafalan).
+
+## ADR 015 — Ringkasan transkrip hanya-baca
+
+**Konteks.** Dokter ingin gambaran cepat percakapan panjang tanpa membaca seluruh transkrip, tetapi ringkasan bebas berisiko memuat fakta yang tidak diucapkan.
+
+**Pilihan.** Ringkasan disusun LLM lokal setelah ekstraksi, per potongan 5000 karakter lalu digabung. Setiap kalimat diperiksa: angka, satuan, nama obat, dan istilah klinis harus ada di transkrip; bila tidak, diminta ulang lalu jatuh ke status `gagal`. Ringkasan disimpan di transkrip (ikut retensi), tidak diaudit isinya, tidak dikirim ke SIMRS, ditampilkan hanya-baca dengan label "belum diverifikasi".
+
+**Konsekuensi.** Menambah satu tahap LLM di dalam anggaran analisis yang sama. Mutu dengan model nyata belum diukur.
+
+## ADR 016 — Subjektif per periode disusun deterministik
+
+**Konteks.** Format rekam medis RS menuliskan S per periode ("3 Hari Sebelum Masuk Rumah Sakit", "Hari Masuk Rumah Sakit") dengan penanda (+)/(−). Opsi: LLM menulis ulang S dengan batasan, atau aturan deterministik di atas butir yang sudah divalidasi.
+
+**Pilihan.** Deterministik. Periode diambil dari frasa waktu dalam teks butir, polaritas dari `status`, dan setiap kalimat membawa indeks butir buktinya. Tidak ada teks baru selain judul periode dan penanda, sehingga tidak ada jalur halusinasi baru. Mode LLM terkendali tidak dibuat.
+
+**Konsekuensi.** Validation fiktif: periode 0,929, polaritas 0,893, halusinasi 0. Batas yang diketahui (temuan normal diberi (+), "Sekarang …" setelah riwayat) dicatat dan tidak disetel pada validation. Dokter dapat mengubah judul, urutan, dan isi blok sebelum menyetujui.
+
+## ADR 017 — Jangkar periode per RS
+
+**Konteks.** Poliklinik dan IGD tidak selalu memakai "Masuk Rumah Sakit" sebagai titik acuan.
+
+**Pilihan.** `tenant.client.soap_period_anchor` (huruf dan spasi, 3–60 karakter, CHECK di DB, validasi di Go dan pydantic). Kosong = "Masuk Rumah Sakit". Go mengirimnya sebagai `admission_label`; bila gagal dibaca, Go memakai bawaan dan mencatat peringatan berisi metadata saja. Perubahan diaudit sebagai `admin.clinical_set` dengan nilai jangkar lama/baru (bukan data pasien).
+
+**Konsekuensi.** Berlaku untuk analisis berikutnya; SOAP yang sudah ada tidak diubah.
+
+## ADR 018 — S ke SIMRS sebagai teks per periode
+
+**Konteks.** Adapter SIMRS menerima S sebagai daftar baris teks; skema terstruktur per periode belum disepakati dengan SIMRS mana pun.
+
+**Pilihan.** Satu baris per periode: judul, baris baru, lalu paragraf kalimat-kalimatnya. Kalimat tanpa judul tetap satu per baris. Bentuk yang sama dipakai tombol Salin di layar review.
+
+**Konsekuensi.** SIMRS lama tetap menerima teks biasa. Bila kelak dibutuhkan struktur, `period_label`/`period_order` sudah tersimpan per kalimat.

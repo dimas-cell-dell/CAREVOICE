@@ -5,6 +5,7 @@ package tenant
 
 import (
 	"context"
+	"regexp"
 	"time"
 
 	"github.com/google/uuid"
@@ -73,6 +74,8 @@ type Repository interface {
 	SaveTest(ctx context.Context, clientID uuid.UUID, ok bool, ms *int, detail string) error
 	SetPrivacy(ctx context.Context, clientID uuid.UUID, retentionDays *int, consentText string) error
 	SetSecurity(ctx context.Context, clientID uuid.UUID, sessionMinutes *int) error
+	PeriodAnchor(ctx context.Context, clientID uuid.UUID) (*string, error)
+	SetPeriodAnchor(ctx context.Context, clientID uuid.UUID, anchor *string) error
 	IntegrationStats(ctx context.Context, clientID uuid.UUID) (IntegrationStats, error)
 	TranscriptStats(ctx context.Context, clientID uuid.UUID) (TranscriptStats, error)
 	RoleCatalog(ctx context.Context) ([]Role, error)
@@ -111,6 +114,7 @@ type Service interface {
 	TestIntegration(ctx context.Context, by auditlog.Actor, doctorSimrsID string) (TestResponse, error)
 	Settings(ctx context.Context, clientID uuid.UUID) (SettingsResponse, error)
 	SetPrivacy(ctx context.Context, by auditlog.Actor, req PrivacyRequest) (PrivacyResponse, error)
+	SetClinical(ctx context.Context, by auditlog.Actor, req ClinicalRequest) error
 	SetSecurity(ctx context.Context, by auditlog.Actor, req SecurityRequest) error
 	Purge(ctx context.Context, by auditlog.Actor) (PurgeResponse, error)
 
@@ -127,12 +131,19 @@ type Service interface {
 	KnownOrigins(ctx context.Context) ([]string, error)
 }
 
+// DefaultPeriodAnchor: jangkar judul periode Subjektif bila RS belum mengaturnya (cermin bawaan ai-backend).
+const DefaultPeriodAnchor = "Masuk Rumah Sakit"
+
+// periodAnchorRe: sama dengan CHECK tenant.client.soap_period_anchor (migrasi 000012) dan pola ai-backend.
+var periodAnchorRe = regexp.MustCompile(`^[A-Za-z][A-Za-z ]{2,59}$`)
+
 var (
-	ErrKeyNotFound        = apperror.NotFound("API_KEY_NOT_FOUND", "kunci API tidak ditemukan atau sudah dicabut")
-	ErrWebhookURLInvalid  = apperror.Invalid("WEBHOOK_URL_INVALID", "URL webhook harus http(s)://host tanpa kredensial, maksimal 500 karakter")
-	ErrAdapterUnknown     = apperror.Invalid("ADAPTER_UNKNOWN", "adapter SIMRS tidak dikenal")
-	ErrOriginInvalid      = apperror.Invalid("ORIGIN_INVALID", "origin harus berbentuk skema://host[:port] tanpa path")
-	ErrHospitalNotFound   = apperror.NotFound("HOSPITAL_NOT_FOUND", "rumah sakit tidak ditemukan")
-	ErrHospitalNameTaken  = apperror.Conflict("HOSPITAL_NAME_TAKEN", "nama rumah sakit sudah dipakai")
-	ErrHospitalNameFormat = apperror.Invalid("HOSPITAL_NAME_INVALID", "nama RS: huruf kecil/angka/strip, 3-60 karakter, diawali huruf/angka")
+	ErrKeyNotFound         = apperror.NotFound("API_KEY_NOT_FOUND", "kunci API tidak ditemukan atau sudah dicabut")
+	ErrWebhookURLInvalid   = apperror.Invalid("WEBHOOK_URL_INVALID", "URL webhook harus http(s)://host tanpa kredensial, maksimal 500 karakter")
+	ErrInvalidPeriodAnchor = apperror.Invalid("TENANT_INVALID_PERIOD_ANCHOR", "label periode hanya huruf dan spasi, 3-60 karakter, diawali huruf")
+	ErrAdapterUnknown      = apperror.Invalid("ADAPTER_UNKNOWN", "adapter SIMRS tidak dikenal")
+	ErrOriginInvalid       = apperror.Invalid("ORIGIN_INVALID", "origin harus berbentuk skema://host[:port] tanpa path")
+	ErrHospitalNotFound    = apperror.NotFound("HOSPITAL_NOT_FOUND", "rumah sakit tidak ditemukan")
+	ErrHospitalNameTaken   = apperror.Conflict("HOSPITAL_NAME_TAKEN", "nama rumah sakit sudah dipakai")
+	ErrHospitalNameFormat  = apperror.Invalid("HOSPITAL_NAME_INVALID", "nama RS: huruf kecil/angka/strip, 3-60 karakter, diawali huruf/angka")
 )

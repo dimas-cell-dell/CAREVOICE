@@ -10,7 +10,8 @@ from pydantic import SecretStr
 
 from app.api.schemas import Mode
 from app.config import Settings
-from app.core.stt import STTEngine, STTError, decode_pcm
+from app.core import lexicon
+from app.core.stt import HOTWORDS_V2, MEDICAL_TERMS, STTEngine, STTError, decode_pcm
 from app.main import create_app
 from eval.run_stt import edit_distance, words
 
@@ -244,3 +245,123 @@ def test_consecutive_repeated_segments_are_dropped(tmp_path: Path) -> None:
         "Tensinya 158/96.",
         "Nadi 84.",
     ]
+
+
+class OptionWhisper:
+    """Model fixture yang mencatat opsi dekoding tanpa membatasi argumen."""
+
+    def __init__(self, name: str, text: str = " Gatal fiktif 7 person.") -> None:
+        self.name = name
+        self.text = text
+        self.calls: list[tuple[str, dict[str, object]]] = []
+
+    def transcribe(
+        self, audio: str | BinaryIO, **options: object
+    ) -> tuple[list[ModelSegment], None]:
+        self.calls.append((self.name, options))
+        return [ModelSegment(0.0, 1.0, self.text)], None
+
+
+def split_settings(tmp_path: Path, **update: object) -> Settings:
+    final = tmp_path / "final"
+    live = tmp_path / "live"
+    for folder in (final, live):
+        folder.mkdir(exist_ok=True)
+        (folder / "model.bin").write_bytes(f"fixture {folder.name} fiktif".encode())
+    settings = local_settings(final).model_copy(
+        update={
+            "stt_scratch": tmp_path,
+            "stt_live_model": "large-v3-turbo",
+            "stt_live_model_path": live,
+            **update,
+        }
+    )
+    return settings
+
+
+def test_final_and_live_models_are_separate(tmp_path: Path) -> None:
+    audio = make_wave(tmp_path / "fixture.wav", 1.0)
+    models = {"final": OptionWhisper("final"), "live": OptionWhisper("live")}
+    engine = STTEngine(split_settings(tmp_path), lambda path, _settings: models[path.name])
+    engine.warmup()
+    assert engine.health().model == "large-v3" and engine.health().status == "loaded"
+    final = engine.transcribe(audio, "")
+    assert final.model.startswith("large-v3@")
+    for mode in ("p", "1", "r"):
+        assert engine.transcribe_pcm(b"\0\0" * 1600, mode).model.startswith("large-v3-turbo@")
+    assert [name for name, _ in models["final"].calls] == ["final"]
+    assert [name for name, _ in models["live"].calls] == ["live", "live", "live"]
+    # Koreksi salah dengar hanya untuk transkrip final; pratinjau tetap mentah.
+    assert final.segments[0].text == "Gatal fiktif 7%."
+    assert engine.transcribe_pcm(b"\0\0" * 1600, "p").segments[0].text == "Gatal fiktif 7 person."
+    engine.unload()
+    assert engine.final.state == engine.live.state == "unloaded"  # type: ignore[union-attr]
+
+
+def test_live_model_failure_keeps_final_healthy(tmp_path: Path) -> None:
+    settings = split_settings(tmp_path)
+    (tmp_path / "live" / "model.bin").unlink()
+    engine = STTEngine(settings, lambda path, _settings: OptionWhisper(path.name))
+    engine.warmup()
+    assert engine.health().status == "loaded"
+    with pytest.raises(STTError, match=r"^stt_model_unavailable$"):
+        engine.transcribe_pcm(b"\0\0" * 1600, "p")
+    assert engine.transcribe_pcm(b"\0\0" * 1600, "").segments
+
+
+def test_default_options_unchanged(tmp_path: Path) -> None:
+    engine = STTEngine(local_settings(tmp_path))
+    final = engine.options("")
+    assert set(final) == {
+        "language",
+        "beam_size",
+        "vad_filter",
+        "initial_prompt",
+        "hotwords",
+        "condition_on_previous_text",
+    }
+    assert final["initial_prompt"] == final["hotwords"] == MEDICAL_TERMS
+    assert [engine.options(mode)["beam_size"] for mode in ("", "1", "p", "r")] == [5, 1, 1, 3]
+
+
+def test_decoding_vad_and_prompt_v2_options(tmp_path: Path) -> None:
+    settings = local_settings(tmp_path).model_copy(
+        update={
+            "stt_prompt": "v2",
+            "stt_live_final_beam": 3,
+            "stt_temperature": (0.0, 0.2, 0.4),
+            "stt_compression_ratio_threshold": 2.4,
+            "stt_log_prob_threshold": -1.0,
+            "stt_no_speech_threshold": 0.6,
+            "stt_repetition_penalty": 1.1,
+            "stt_no_repeat_ngram_size": 3,
+            "stt_vad_threshold": 0.4,
+            "stt_vad_min_silence_ms": 800,
+            "stt_vad_speech_pad_ms": 300,
+        }
+    )
+    engine = STTEngine(settings)
+    final = engine.options("")
+    assert final["initial_prompt"] == lexicon.WHISPER_PROMPT_V2
+    assert final["hotwords"] == HOTWORDS_V2 and final["hotwords"].startswith("gatal-gatal")
+    assert final["temperature"] == [0.0, 0.2, 0.4]
+    assert (final["repetition_penalty"], final["no_repeat_ngram_size"]) == (1.1, 3)
+    vad = {"threshold": 0.4, "min_silence_duration_ms": 800, "speech_pad_ms": 300}
+    assert final["vad_parameters"] == vad
+    live = engine.options("1")
+    # Parameter dekoding hanya untuk final agar latensi pratinjau tidak berubah; VAD untuk semua.
+    assert live["beam_size"] == 3 and live["vad_parameters"] == vad
+    assert "temperature" not in live and "repetition_penalty" not in live
+    assert engine.options("p")["beam_size"] == 1
+
+
+def test_settings_guard_model_labels(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="STT_LIVE_MODEL"):
+        Settings(ai_service_key=SecretStr(KEY), ai_provider="fake", stt_live_model="large-v3-turbo")
+    with pytest.raises(ValueError, match="turbo"):
+        Settings(
+            ai_service_key=SecretStr(KEY),
+            ai_provider="fake",
+            stt_model_path=tmp_path / "faster-whisper-large-v3-turbo",
+        )
+    assert Settings(ai_service_key=SecretStr(KEY), ai_provider="fake").stt_model == "large-v3"

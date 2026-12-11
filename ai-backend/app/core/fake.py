@@ -112,6 +112,9 @@ class FakeProvider:
             ],
             codes=[suggestion] if source.text == OBSERVATION else [],
             codes_error="",
+            # Ringkasan fiktif hanya menyalin segmen sumber agar tetap setia pada transkrip.
+            summary=f"Ringkasan simulasi fiktif. {source.text}",
+            summary_status="ok",
             soap=[
                 SOAPSentence(
                     section=section,

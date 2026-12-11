@@ -1,0 +1,149 @@
+{
+ "tanggal": "2026-12-11",
+ "dataset": "subjektif_referensi_fiktif.json",
+ "status": "draft_gold_unreviewed",
+ "ringkasan": {
+  "train": {
+   "kasus": 1,
+   "butir": 20,
+   "akurasi_periode": 0.95,
+   "akurasi_urutan_pasangan": 1.0,
+   "urutan_persis": 1.0,
+   "akurasi_polaritas": 0.95,
+   "halusinasi": 0,
+   "kelengkapan_negatif": 0.909,
+   "kepatuhan_format": 1.0
+  },
+  "validation": {
+   "kasus": 2,
+   "butir": 28,
+   "akurasi_periode": 0.929,
+   "akurasi_urutan_pasangan": 1.0,
+   "urutan_persis": 1.0,
+   "akurasi_polaritas": 0.893,
+   "halusinasi": 0,
+   "kelengkapan_negatif": 0.857,
+   "kepatuhan_format": 1.0
+  }
+ },
+ "kasus": [
+  {
+   "id": "FIKTIF-S-01",
+   "split": "train",
+   "items": 20,
+   "periode_benar": 19,
+   "polaritas_benar": 19,
+   "negatif_emas": 11,
+   "negatif_ditemukan": 10,
+   "urutan_pasangan": 3,
+   "urutan_benar": 3,
+   "urutan_persis": true,
+   "halusinasi": [],
+   "plus_pada_negasi": 0,
+   "kalimat": 9,
+   "format_patuh": 9,
+   "keluaran": [
+    "[5 Tahun Sebelum Masuk Rumah Sakit] Riwayat darah tinggi (+).",
+    "[5 Tahun Sebelum Masuk Rumah Sakit] Pasien mengonsumsi amlodipin 5 mg diminum malam.",
+    "[5 Tahun Sebelum Masuk Rumah Sakit] Pasien minum obat tidak rutin, cuma kalau tengkuk kaku atau kepala pusing.",
+    "[5 Tahun Sebelum Masuk Rumah Sakit] Kencing manis (-), kolesterol (-), sakit jantung (-), merokok (-).",
+    "[3 Hari Sebelum Masuk Rumah Sakit] Dada tengah pegal kalau jalan cepat atau naik tangga, 5 sampai 10 menit, hilang kalau istirahat (+).",
+    "[3 Hari Sebelum Masuk Rumah Sakit] Sesak (-), berdebar (-), demam (-), batuk (-).",
+    "[Hari Masuk Rumah Sakit] Pasien datang dengan keluhan nyeri dada kiri seperti tertindih beban berat (+).",
+    "[Hari Masuk Rumah Sakit] Nyeri menjalar ke bahu kiri dan rahang bawah (+), nyeri menetap (+), keringat dingin (+), mual (+).",
+    "[Hari Masuk Rumah Sakit] Membaik dengan istirahat (-), muntah (-)."
+   ],
+   "selisih": [
+    {
+     "teks": "tidak minum obat",
+     "periode_emas": "3 Hari Sebelum Masuk Rumah Sakit",
+     "periode": "(hilang)",
+     "polaritas_emas": "-",
+     "polaritas": "?"
+    }
+   ]
+  },
+  {
+   "id": "FIKTIF-S-02",
+   "split": "validation",
+   "items": 19,
+   "periode_benar": 19,
+   "polaritas_benar": 17,
+   "negatif_emas": 4,
+   "negatif_ditemukan": 4,
+   "urutan_pasangan": 1,
+   "urutan_benar": 1,
+   "urutan_persis": true,
+   "halusinasi": [],
+   "plus_pada_negasi": 0,
+   "kalimat": 6,
+   "format_patuh": 6,
+   "keluaran": [
+    "[4 Hari Sebelum Masuk Rumah Sakit] Pasien minum parasetamol, demam turun sebentar terus naik lagi.",
+    "[4 Hari Sebelum Masuk Rumah Sakit] Demam tinggi mendadak (+), kepala nyeri (+), belakang mata nyeri (+), sendi dan otot pegal (+).",
+    "[4 Hari Sebelum Masuk Rumah Sakit] Batuk (-), pilek (-).",
+    "[Hari Masuk Rumah Sakit] Pasien datang dengan keluhan badan lemas sekali (+).",
+    "[Hari Masuk Rumah Sakit] Gusi berdarah waktu sikat gigi (+), demam mulai turun (+), mual (+), muntah 2 kali sejak pagi (+), ulu hati nyeri (+), bintik merah di lengan bawah (+), makan minum berkurang (+), BAB biasa (+), kencing lancar warnanya kuning pekat (+).",
+    "[Hari Masuk Rumah Sakit] Mimisan (-), BAB hitam (-)."
+   ],
+   "selisih": [
+    {
+     "teks": "BAB biasa",
+     "periode_emas": "Hari Masuk Rumah Sakit",
+     "periode": "Hari Masuk Rumah Sakit",
+     "polaritas_emas": "",
+     "polaritas": "+"
+    },
+    {
+     "teks": "kencing lancar warnanya kuning pekat",
+     "periode_emas": "Hari Masuk Rumah Sakit",
+     "periode": "Hari Masuk Rumah Sakit",
+     "polaritas_emas": "",
+     "polaritas": "+"
+    }
+   ]
+  },
+  {
+   "id": "FIKTIF-S-03",
+   "split": "validation",
+   "items": 9,
+   "periode_benar": 7,
+   "polaritas_benar": 8,
+   "negatif_emas": 3,
+   "negatif_ditemukan": 2,
+   "urutan_pasangan": 3,
+   "urutan_benar": 3,
+   "urutan_persis": true,
+   "halusinasi": [],
+   "plus_pada_negasi": 0,
+   "kalimat": 8,
+   "format_patuh": 8,
+   "keluaran": [
+    "[10 Tahun Sebelum Masuk Rumah Sakit] Riwayat asma (+).",
+    "[10 Tahun Sebelum Masuk Rumah Sakit] Pasien pakai inhaler salbutamol kalau kambuh.",
+    "[10 Tahun Sebelum Masuk Rumah Sakit] Cepat capek (+).",
+    "[10 Tahun Sebelum Masuk Rumah Sakit] Dada tidak nyeri.",
+    "[10 Tahun Sebelum Masuk Rumah Sakit] Merokok (-).",
+    "[1 Minggu Sebelum Masuk Rumah Sakit] Batuk pilek (+), batuk berdahak warna putih (+).",
+    "[1 Minggu Sebelum Masuk Rumah Sakit] Demam (-).",
+    "[Hari Masuk Rumah Sakit] Pasien datang dengan keluhan sesak napas, napasnya bunyi ngik-ngik (+)."
+   ],
+   "selisih": [
+    {
+     "teks": "cepat capek",
+     "periode_emas": "Hari Masuk Rumah Sakit",
+     "periode": "10 Tahun Sebelum Masuk Rumah Sakit",
+     "polaritas_emas": "+",
+     "polaritas": "+"
+    },
+    {
+     "teks": "dada tidak nyeri",
+     "periode_emas": "Hari Masuk Rumah Sakit",
+     "periode": "10 Tahun Sebelum Masuk Rumah Sakit",
+     "polaritas_emas": "-",
+     "polaritas": ""
+    }
+   ]
+  }
+ ]
+}

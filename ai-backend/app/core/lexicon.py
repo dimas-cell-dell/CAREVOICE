@@ -5,6 +5,7 @@ metadata (sumber, keterangan) dan diabaikan oleh pemuat.
 """
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -36,3 +37,26 @@ WHISPER_TERMS: tuple[str, ...] = tuple(
 ALL_DRUG_NAMES: tuple[str, ...] = tuple(
     sorted({*GENERIC_DRUGS, *DRUG_VARIANTS, *BRAND_TO_GENERIC}, key=len, reverse=True)
 )
+_prompt_v2 = load("whisper_prompt_v2")
+WHISPER_PROMPT_V2: str = str(_prompt_v2["kalimat_awal"])
+WHISPER_EXTRA_TERMS: tuple[str, ...] = tuple(str(term) for term in _prompt_v2["istilah_tambahan"])
+MISHEARD: dict[str, str] = {key: str(value) for key, value in load("koreksi_dengar").items()}
+# Hanya kata utuh: batas kiri/kanan bukan huruf, angka, atau tanda hubung.
+_MISHEARD = re.compile(
+    r"(?<![\w-])(" + "|".join(re.escape(key) for key in MISHEARD) + r")(?![\w-])", re.I
+)
+
+
+def correct_misheard(text: str) -> str:
+    """Ganti salah dengar terdokumentasi dengan padanannya; huruf kapital awal dipertahankan.
+
+    Sengaja tidak memakai jarak edit umum: tanpa daftar kata Indonesia yang lengkap, kata sah
+    seperti "kiri"/"kini" atau "makan"/"makin" bisa ikut terkoreksi dan mengubah sisi tubuh atau
+    makna klinis.
+    """
+
+    def replace(match: re.Match[str]) -> str:
+        word = MISHEARD[match[1].casefold()]
+        return word[:1].upper() + word[1:] if match[1][:1].isupper() else word
+
+    return _MISHEARD.sub(replace, text) if MISHEARD else text

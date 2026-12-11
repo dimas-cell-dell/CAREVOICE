@@ -1,0 +1,5 @@
+{
+ "_keterangan": "Prompt STT v2 (STT_PROMPT=v2). kalimat_awal adalah initial_prompt bergaya konsultasi tanpa angka agar tidak terbawa ke transkrip. istilah_tambahan berada paling depan pada hotwords karena terbukti salah dengar (docs/PROGRESS.md). Setiap penambahan wajib diukur pada split validation; hotword 'demam' pernah ditolak.",
+ "kalimat_awal": "Percakapan dokter dan pasien di poliklinik. Pasien bercerita pakai bahasa sehari-hari, misalnya nggak bisa tidur, tengkuk kaku, BAB dan kencing lancar, sudah periksa ke puskesmas. Dokter menyebut tensi, gula darah, persen, dan dosis obat dalam miligram.",
+ "istilah_tambahan": ["gatal-gatal", "persen", "HbA1c"]
+}

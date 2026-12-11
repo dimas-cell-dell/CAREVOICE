@@ -21,3 +21,11 @@ Status: **draf, belum ditinjau klinisi** (`draft_gold_unreviewed`). Semua angka 
 | Tanggal | Perubahan | sha256 |
 | --- | --- | --- |
 | 2026-11-19 | Versi awal, 30 kasus, 249 butir | `b12c86ed6a4db7cbd7015f9afd71c3533b3d7ce82cfc3bc50fe93e9f5ef64826` |
+
+# Catatan `subjektif_referensi_fiktif.json` (Revisi C)
+
+Status: **draf, belum ditinjau klinisi**. Set uji komposer Subjektif per periode. Kasus 1 (`train`, boleh dipakai menyetel aturan) dan Kasus 2 (`validation`) disusun dari contoh baku di `PROMPT-REVISI-MEDVOICE.md` §3.2 karena tautan referensi berisi 10 kasus memerlukan login. Kasus 3 (`validation`) disusun terpisah. Butir mensimulasikan ekstraksi yang lolos validator; anotasi emas per butir berupa periode dan polaritas. Kasus validation tidak boleh dipakai menyetel aturan komposer.
+
+| Tanggal | Perubahan | sha256 |
+| --- | --- | --- |
+| 2026-12-11 | Versi awal, 3 kasus, 48 butir | `040698a979569e8cbdbec0ae66a82a4d3ad5817aad4cb860b576a709792214ac` |

@@ -2,6 +2,7 @@ package consult
 
 import (
 	"context"
+	"fmt"
 	"testing"
 	"time"
 
@@ -264,4 +265,48 @@ func TestKnownCodeSkipsTerminologyLookup(t *testing.T) {
 	require.Equal(t, "Gastritis, unspecified", d)
 	_, ok = knownCode(sug, "J06.9") // di luar saran: tetap harus diperiksa ke terminologi
 	require.False(t, ok)
+}
+
+func TestSaveSOAPKeepsSubjectivePeriods(t *testing.T) {
+	repo := &fakeRepo{sessions: map[uuid.UUID]Session{}, latest: aiNote()}
+	svc := newSvc(repo)
+	p := doctor()
+	sid := uuid.New()
+	repo.sessions[sid] = Session{ID: sid, ClientID: p.ClientID, UserID: p.UserID, Status: StatusReview}
+	_, err := svc.SaveSOAP(context.Background(), p, sid, SOAPRequest{Sentences: []SentenceRequest{
+		{Section: "S", Text: "Riwayat darah tinggi (+).", PeriodLabel: " 5 Tahun Sebelum Masuk Rumah Sakit ", PeriodOrder: 0},
+		{Section: "S", Text: "Pasien datang dengan keluhan pusing (+).", PeriodLabel: "Hari Masuk Rumah Sakit", PeriodOrder: 1},
+		{Section: "S", Text: "Kalimat baru dokter.", PeriodLabel: "Hari Masuk Rumah Sakit", PeriodOrder: 99},
+		{Section: "O", Text: "Tensi 150/90.", PeriodLabel: "tidak berlaku untuk O", PeriodOrder: 3},
+	}})
+	require.NoError(t, err)
+	var got []string
+	for _, sn := range repo.saved {
+		got = append(got, fmt.Sprintf("%s|%d|%s|%d", sn.Section, sn.Idx, sn.PeriodLabel, sn.PeriodOrder))
+	}
+	assert.Equal(t, []string{
+		"S|0|5 Tahun Sebelum Masuk Rumah Sakit|0",
+		"S|1|Hari Masuk Rumah Sakit|1",
+		"S|2|Hari Masuk Rumah Sakit|50",
+		"O|0||0",
+		"A|0||0",
+		"P|0||0",
+	}, got, "periode S tersimpan (urutan dibatasi), seksi lain tanpa periode")
+}
+
+func TestSubjectiveBlocksForSIMRS(t *testing.T) {
+	notes := []Sentence{
+		{Section: "S", Text: "Riwayat darah tinggi (+).", PeriodLabel: "5 Tahun Sebelum Masuk Rumah Sakit", PeriodOrder: 0},
+		{Section: "S", Text: "Kencing manis (-).", PeriodLabel: "5 Tahun Sebelum Masuk Rumah Sakit", PeriodOrder: 0},
+		{Section: "S", Text: "Pasien datang dengan keluhan pusing (+).", PeriodLabel: "Hari Masuk Rumah Sakit", PeriodOrder: 1},
+		{Section: "O", Text: "Tensi 150/90."},
+	}
+	assert.Equal(t, []string{
+		"5 Tahun Sebelum Masuk Rumah Sakit\nRiwayat darah tinggi (+). Kencing manis (-).",
+		"Hari Masuk Rumah Sakit\nPasien datang dengan keluhan pusing (+).",
+	}, SubjectiveBlocks(notes))
+	// Data lama tanpa judul periode: payload sama seperti sebelumnya (satu baris per kalimat).
+	old := []Sentence{{Section: "S", Text: "Demam 3 hari."}, {Section: "S", Text: "Batuk."}}
+	assert.Equal(t, []string{"Demam 3 hari.", "Batuk."}, SubjectiveBlocks(old))
+	assert.Equal(t, []string{}, SubjectiveBlocks(nil))
 }

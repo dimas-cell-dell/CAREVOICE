@@ -10,10 +10,10 @@ import Logo from "../components/Logo.vue";
 const router = useRouter();
 const cur = ref(""), next = ref(""), again = ref(""), show = ref(false), busy = ref(false), err = ref("");
 
-const tooShort = computed(() => next.value.length > 0 && next.value.length < 10);
+const tooShort = computed(() => next.value.length > 0 && next.value.length < 5);
 const same = computed(() => next.value.length > 0 && next.value === cur.value);
 const mismatch = computed(() => again.value.length > 0 && next.value !== again.value);
-const canSave = computed(() => cur.value && next.value.length >= 10 && !same.value && next.value === again.value && !busy.value);
+const canSave = computed(() => cur.value && next.value.length >= 5 && !same.value && next.value === again.value && !busy.value);
 
 async function save() {
   err.value = ""; busy.value = true;
@@ -37,9 +37,9 @@ async function out() { await signOut(); router.replace("/login"); }
         <input id="f0" v-model="cur" class="input" :type="show ? 'text' : 'password'" autocomplete="current-password" required /></div>
       <div class="field"><label for="f1">Kata sandi baru</label>
         <input id="f1" v-model="next" class="input" :type="show ? 'text' : 'password'" autocomplete="new-password" required />
-        <span v-if="tooShort" class="hint bad">Minimal 10 karakter.</span>
+        <span v-if="tooShort" class="hint bad">Minimal 5 karakter.</span>
         <span v-else-if="same" class="hint bad">Harus berbeda dari kata sandi sementara.</span>
-        <span v-else class="hint">Minimal 10 karakter.</span></div>
+        <span v-else class="hint">Minimal 5 karakter.</span></div>
       <div class="field"><label for="f2">Ulangi kata sandi baru</label>
         <input id="f2" v-model="again" class="input" :type="show ? 'text' : 'password'" autocomplete="new-password" required />
         <span v-if="mismatch" class="hint bad">Tidak sama dengan kata sandi baru.</span></div>

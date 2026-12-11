@@ -1086,6 +1086,66 @@ const docTemplate = `{
                 }
             }
         },
+        "/api/v1/admin/settings/clinical": {
+            "put": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "period_anchor membentuk judul periode Subjektif (\"Hari {anchor}\", \"3 Hari Sebelum {anchor}\"); hanya huruf dan spasi, 3-60 karakter. reset_period_anchor=true kembali ke bawaan. Berlaku untuk analisis berikutnya.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin"
+                ],
+                "summary": "Atur format dokumentasi klinis",
+                "parameters": [
+                    {
+                        "description": "Pengaturan",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/tenant.ClinicalRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Envelope"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "additionalProperties": {
+                                                "type": "boolean"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "400": {
+                        "description": "TENANT_INVALID_PERIOD_ANCHOR",
+                        "schema": {
+                            "$ref": "#/definitions/response.Envelope"
+                        }
+                    }
+                }
+            }
+        },
         "/api/v1/admin/settings/privacy": {
             "put": {
                 "security": [
@@ -4498,6 +4558,7 @@ const docTemplate = `{
                         "BearerAuth": []
                     }
                 ],
+                "description": "Filter tanggal memakai waktu pembuatan sesi (created_at) di zona waktu rumah sakit (TIMEZONE).\nfrom inklusif sejak 00:00, to inklusif sampai akhir hari; rentang maksimal 366 hari.",
                 "produces": [
                     "application/json"
                 ],
@@ -4519,8 +4580,20 @@ const docTemplate = `{
                         "in": "query"
                     },
                     {
+                        "type": "string",
+                        "description": "tanggal awal YYYY-MM-DD (inklusif)",
+                        "name": "from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "tanggal akhir YYYY-MM-DD (inklusif)",
+                        "name": "to",
+                        "in": "query"
+                    },
+                    {
                         "type": "integer",
-                        "description": "bawaan 8, maks 50",
+                        "description": "bawaan 8, maks 1000 (ekspor CSV seluruh hasil terfilter)",
                         "name": "limit",
                         "in": "query"
                     },
@@ -4548,6 +4621,12 @@ const docTemplate = `{
                                     }
                                 }
                             ]
+                        }
+                    },
+                    "400": {
+                        "description": "CONSULT_INVALID_DATE | CONSULT_INVALID_DATE_RANGE | CONSULT_DATE_RANGE_TOO_LONG | SESSION_STATUS_INVALID",
+                        "schema": {
+                            "$ref": "#/definitions/response.Envelope"
                         }
                     }
                 }
@@ -6568,6 +6647,18 @@ const docTemplate = `{
                     "description": "ID kalimat lama bila mempertahankan/menyunting kalimat; kosong = kalimat baru.",
                     "type": "string"
                 },
+                "period_label": {
+                    "description": "PeriodLabel/PeriodOrder: hanya untuk S agar suntingan dokter tidak menghilangkan pengelompokan periode; diabaikan untuk O, A, P.",
+                    "type": "string",
+                    "maxLength": 80,
+                    "example": "Hari Masuk Rumah Sakit"
+                },
+                "period_order": {
+                    "type": "integer",
+                    "maximum": 50,
+                    "minimum": 0,
+                    "example": 1
+                },
                 "section": {
                     "type": "string",
                     "enum": [
@@ -6616,6 +6707,15 @@ const docTemplate = `{
                         "dokter_baru"
                     ]
                 },
+                "period_label": {
+                    "description": "PeriodLabel/PeriodOrder: hanya seksi S. Judul periode dan urutannya (0 = terlama); kosong/0 untuk O, A, P dan data lama.",
+                    "type": "string",
+                    "example": "3 Hari Sebelum Masuk Rumah Sakit"
+                },
+                "period_order": {
+                    "type": "integer",
+                    "example": 0
+                },
                 "section": {
                     "type": "string"
                 },
@@ -6632,6 +6732,11 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/consult.SessionSummaryResponse"
                     }
+                },
+                "today": {
+                    "description": "Today: tanggal hari ini di zona waktu RS (YYYY-MM-DD); dipakai UI untuk pintasan filter tanggal.",
+                    "type": "string",
+                    "example": "2026-12-11"
                 },
                 "total": {
                     "type": "integer"
@@ -6785,6 +6890,22 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/consult.SegmentResponse"
                     }
+                },
+                "summary": {
+                    "description": "Summary: ringkasan AI bantu-baca yang belum diverifikasi; bukan bagian SOAP. Kosong bila status bukan ok.",
+                    "type": "string",
+                    "example": "Pasien datang karena pusing sejak 3 hari."
+                },
+                "summary_status": {
+                    "description": "SummaryStatus: ok | kosong | gagal | nonaktif.",
+                    "type": "string",
+                    "enum": [
+                        "ok",
+                        "kosong",
+                        "gagal",
+                        "nonaktif"
+                    ],
+                    "example": "ok"
                 }
             }
         },
@@ -6934,6 +7055,36 @@ const docTemplate = `{
                 "password": {
                     "type": "string",
                     "maxLength": 200
+                }
+            }
+        },
+        "tenant.ClinicalRequest": {
+            "type": "object",
+            "properties": {
+                "period_anchor": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "minLength": 3,
+                    "example": "Datang ke Poliklinik"
+                },
+                "reset_period_anchor": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "tenant.ClinicalSettings": {
+            "type": "object",
+            "properties": {
+                "period_anchor": {
+                    "type": "string",
+                    "example": "Masuk Rumah Sakit"
+                },
+                "period_anchor_custom": {
+                    "type": "string"
+                },
+                "period_anchor_default": {
+                    "type": "string",
+                    "example": "Masuk Rumah Sakit"
                 }
             }
         },
@@ -7313,6 +7464,9 @@ const docTemplate = `{
         "tenant.SettingsResponse": {
             "type": "object",
             "properties": {
+                "clinical": {
+                    "$ref": "#/definitions/tenant.ClinicalSettings"
+                },
                 "limits": {
                     "$ref": "#/definitions/tenant.LimitSettings"
                 },

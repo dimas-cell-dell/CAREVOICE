@@ -25,13 +25,13 @@ var actionLabel = map[string]string{
 	"admin.user_created":  "Pengguna dibuat", "admin.user_updated": "Pengguna diubah", "admin.password_reset": "Kata sandi pengguna diatur ulang",
 	"admin.key_created": "Kunci API dibuat", "admin.key_revoked": "Kunci API dicabut", "admin.webhook_set": "Webhook diubah",
 	"admin.webhook_secret_viewed": "Rahasia webhook dilihat", "admin.adapter_set": "Adapter SIMRS diganti", "admin.origins_set": "Origin diubah",
-	"admin.privacy_set": "Pengaturan data & privasi diubah", "admin.security_set": "Pengaturan keamanan diubah", "admin.purge_run": "Pembersihan transkrip dijalankan",
+	"admin.privacy_set": "Pengaturan data & privasi diubah", "admin.security_set": "Pengaturan keamanan diubah", "admin.clinical_set": "Format dokumentasi klinis diubah", "admin.purge_run": "Pembersihan transkrip dijalankan",
 	"admin.audit_exported":      "Log audit diekspor",
 	"platform.hospital_created": "Rumah sakit dibuat", "platform.hospital_updated": "Rumah sakit diubah",
 }
 
 var detailKey = map[string]string{
-	"retention_days": "masa simpan (hari)", "consent_custom": "teks persetujuan kustom", "transcripts_recalculated": "transkrip dihitung ulang",
+	"retention_days": "masa simpan (hari)", "period_anchor": "label periode Subjektif", "consent_custom": "teks persetujuan kustom", "transcripts_recalculated": "transkrip dihitung ulang",
 	"session_minutes": "masa sesi (menit)", "ok": "berhasil", "error_code": "kode galat", "error": "galat", "event": "event", "attempt": "percobaan ke",
 	"role": "peran", "active": "aktif", "rows": "jumlah baris", "transcripts_purged": "transkrip dihapus", "name": "nama", "adapter": "adapter",
 	"count": "jumlah", "configured": "terisi", "scheme": "skema", "prefix": "awalan", "version": "versi", "sentences": "kalimat",

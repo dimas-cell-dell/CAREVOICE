@@ -22,6 +22,14 @@ MULTIPLIERS = {"belas", "puluh", "ratus"}
 WORD = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
 SPACE = re.compile(r"\s+")
 NUMBER = r"\d+(?:,\d+)?"
+# Salah dengar satuan yang terdokumentasi di docs/PROGRESS.md. Hanya berlaku bila satuan langsung
+# mengikuti bilangan, jadi kata yang sama di luar konteks angka tidak berubah.
+SPELLING = (
+    (re.compile(rf"({NUMBER})\s*person\b", re.I), r"\1 persen"),
+    (re.compile(rf"({NUMBER})\s*mili\s+(gram|liter|meter)\b", re.I), r"\1 mili\2"),
+    (re.compile(rf"({NUMBER})\s*mikro\s+gram\b", re.I), r"\1 mikrogram"),
+    (re.compile(rf"({NUMBER})\s*em\s?ge\b", re.I), r"\1 miligram"),
+)
 UNITS = (
     (re.compile(rf"({NUMBER})\s*milimeter air raksa\b", re.I), r"\1 mmHg"),
     (re.compile(rf"({NUMBER})\s*derajat celsius\b", re.I), r"\1 °C"),
@@ -158,7 +166,7 @@ def _convert_words(text: str) -> str:
 def normalize_spoken(text: str) -> str:
     text = HBA1C.sub(lambda match: f"{match[1] or ''}A1c", text)
     text = _convert_words(text)
-    for pattern, replacement in UNITS:
+    for pattern, replacement in (*SPELLING, *UNITS):
         text = pattern.sub(replacement, text)
     if TEMPERATURE_CONTEXT.search(text):
         text = DEGREE.sub(r"\1 °C", text)

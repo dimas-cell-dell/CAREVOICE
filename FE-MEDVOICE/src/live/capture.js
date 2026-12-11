@@ -1,5 +1,6 @@
 // Satu sumber mikrofon -> AudioWorklet (PCM) -> detektor ucapan -> potongan PCM16 16 kHz untuk WebSocket.
 import { RATE, FRAME, createDetector } from "./detector.js";
+import { createQualityMeter } from "./quality.js";
 
 const FLUSH_FRAMES = 5;   // kirim tiap 100 ms audio (bukan tiap 20 ms: lebih sedikit pesan)
 
@@ -32,7 +33,7 @@ export function makeResampler(fromRate) {
 }
 
 /**
- * handlers: { onStart({id,startMs}), onAudio(pcm16), onEnd({id,discard}), onLevel(rms) }
+ * handlers: { onStart({id,startMs}), onAudio(pcm16), onEnd({id,discard}), onLevel(rms), onQuality?("ok"|"clipping"|"pelan") }
  * Kembalikan { setPaused(b), activeId(), close() }.
  */
 export async function openSource(stream, handlers) {
@@ -48,6 +49,8 @@ export async function openSource(stream, handlers) {
 
   const resample = makeResampler(ctx.sampleRate);
   let out = [], paused = false, acc = new Float32Array(FRAME), n = 0;
+  const quality = createQualityMeter();
+  let lastQuality = quality.state;
   const flush = () => { if (out.length) { handlers.onAudio(toPcm16(out)); out = []; } };
   const det = createDetector({
     onStart: (e) => handlers.onStart(e),
@@ -60,7 +63,13 @@ export async function openSource(stream, handlers) {
     const d = resample(ev.data);
     for (let i = 0; i < d.length; i++) {
       acc[n++] = d[i];
-      if (n === FRAME) { handlers.onLevel(det.push(acc.slice())); n = 0; }
+      if (n === FRAME) {
+        const fr = acc.slice();
+        handlers.onLevel(det.push(fr));
+        const q = quality.push(fr);
+        if (q !== lastQuality) { lastQuality = q; handlers.onQuality?.(q); }
+        n = 0;
+      }
     }
   };
 

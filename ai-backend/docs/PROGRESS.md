@@ -258,3 +258,58 @@ Hasil deterministik: empat percobaan A campuran menghasilkan 29 butir yang sama.
 Pelajaran yang dicatat: pada suara eSpeak, salah dengar satu angka ("158" → "458") berpindah antarvarian setiap kali prompt Whisper berubah. Perbaikan seperti itu tidak dikejar per varian; validator menandai nilai di luar batas, dan uji suara manusia diperlukan sebelum mengklaim akurasi angka.
 
 Gerbang anti-hafalan menolak tiga perubahan yang menolong skenario demo tetapi menurunkan validation: prompt v2 (recall 0,792 → 0,542), kutipan tanya + jawaban utuh (0,813 → 0,771), jendela 20 segmen (0,813 → 0,771), dan hotword "demam" (STT angka 1,00 → 0,94).
+
+## Revisi Desember 2026 (prompt revisi A–D)
+
+Dikerjakan 11 Desember 2026 WIB di laptop pengembangan tanpa GPU yang memadai (MX110 2 GB), tanpa bobot Whisper, tanpa Ollama, dan tanpa audio uji. Semua perubahan **belum di-commit**. Keputusan produk dari pemilik pekerjaan: label "Hari Masuk Rumah Sakit" dengan pengaturan per RS, ringkasan hanya-baca dengan tombol salin, filter tanggal memakai `created_at` (maks. 366 hari), S ke SIMRS berupa teks per periode dengan judul, STT final `large-v3` dan turbo hanya untuk pratinjau.
+
+### A. STT lebih tajam
+
+- `STT_MODEL` bawaan kode kini `large-v3` (sebelumnya turbo; lihat ADR 012 dan 014). Pratinjau langsung bisa memakai model terpisah lewat `STT_LIVE_MODEL`/`STT_LIVE_MODEL_PATH`; kosong = model final yang sama. Kegagalan model pratinjau tidak mengubah status sehat model final.
+- Parameter decoding (`STT_TEMPERATURE`, ambang kompresi/log-prob/no-speech, penalti pengulangan) dan VAD (`STT_VAD_*`) bisa diatur; semuanya bawaan `None` sehingga perilaku lama tidak berubah sampai dievaluasi di GPU.
+- Prompt Whisper v2 (kalimat alami tanpa angka + hotword berprioritas, tidak memotong istilah di tengah) tersedia di balik `STT_PROMPT=v2`; bawaan tetap v1.
+- Koreksi pasca-STT hanya untuk transkrip final: aturan ejaan umum (angka + "person" → persen, angka + "mili gram" → miligram, dsb.) dan kamus salah-dengar kata utuh (`app/lexicon/koreksi_dengar.json`, satu entri: "datal-datal"). Keduanya berasal dari kegagalan yang sudah tercatat di bagian STT di atas, bukan dari teks uji.
+- FE: indikator mutu input mikrofon (terpotong/terlalu pelan) dan batasan `getUserMedia` eksplisit. BE: pengurutan segmen dua kanal dipisah ke `orderSegments` dan diuji.
+
+### B. Ringkasan transkrip
+
+- `AnalyzeResult.summary` + `summary_status` (`ok`/`kosong`/`gagal`/`nonaktif`). Ringkasan disusun LLM lokal per potongan (map-reduce) setelah ekstraksi; kalimat yang memuat angka, satuan, obat, atau istilah klinis yang tidak ada di transkrip ditolak dan diminta ulang (maks. 3 percobaan), lalu jatuh ke `gagal`. Transkrip < 12 kata → `kosong`. `ANALYSIS_SUMMARY=false` mematikannya.
+- Disimpan di `consult.transcript` (migrasi 000010), ikut dihapus saat retensi, tidak masuk audit/log. Ditampilkan hanya-baca di tab Transkrip dengan label "Ringkasan AI, belum diverifikasi"; tidak dikirim ke SIMRS.
+
+### C. Subjektif per periode
+
+- S disusun deterministik dari butir tervalidasi (`app/core/subjective.py`): frasa waktu ("sejak 3 hari", "2 minggu lalu") membentuk periode, butir tanpa frasa waktu mewarisi periode yang sedang dibicarakan, sisanya ke hari masuk. Blok diurutkan dari yang paling lama. Polaritas (+)/(−) dari `status` butir. Obat yang dilaporkan pasien masuk S.
+- Kontrak: `AnalyzeRequest.admission_label`, `SOAPSentence.period_label/period_order`; migrasi 000011 (kolom periode + CHECK hanya untuk S) dan 000012 (`tenant.client.soap_period_anchor`). Admin RS mengatur jangkar di Pengaturan → "Label periode Subjektif" (`PUT /admin/settings/clinical`, audit `admin.clinical_set`, hanya nilai lama/baru jangkar).
+- Payload SIMRS: S = satu baris per periode, "judul\nparagraf"; kalimat tanpa judul tetap satu per baris.
+- FE: S tampil sebagai blok berjudul dengan paragraf naratif; penanda (+) tebal dan (−) abu-abu, tetap berupa teks. Mode "Edit per kalimat" untuk mengubah judul, menambah periode/kalimat, menghapus, dan mengurutkan blok; autosimpan mengirim periode.
+
+| Split (data fiktif, `eval/datasets/subjektif_referensi_fiktif.json`) | Periode | Urutan | Polaritas | Halusinasi | Negatif lengkap | Format |
+| --- | --- | --- | --- | --- | --- | --- |
+| train (1 kasus) | 0,950 | 1,000 | 0,950 | 0 | 0,909 | 1,000 |
+| validation (2 kasus) | 0,929 | 1,000 | 0,893 | 0 | 0,857 | 1,000 |
+
+Laporan: [subjektif train/validation](../eval/reports/2026-12-11-subjektif-train-validation.md). Tidak ada baseline sebelumnya karena S per periode adalah fitur baru. Batas yang diketahui dan **sengaja tidak disetel pada validation**: temuan normal ("BAB biasa") diberi (+); pertanyaan "Sekarang …" setelah pembahasan riwayat tidak dikenali sebagai kembali ke hari masuk; obat berstatus dinegasi tetap di P karena status tidak membawa pembicara.
+
+### D. Filter tanggal Riwayat Sesi
+
+`GET /sessions?from&to` (tanggal lokal RS, inklusif, maks. 366 hari, galat `CONSULT_INVALID_DATE*`), pintasan "Hari ini", "7 hari terakhir", "Bulan ini", "30 hari terakhir", filter di URL, ekspor CSV seluruh hasil terfilter (maks. 1000 baris). Batas hari dihitung dari komponen tanggal lokal, bukan `toISOString()`.
+
+### Pemeriksaan yang dijalankan
+
+| Pemeriksaan | Hasil |
+| --- | --- |
+| ai-backend `ruff check .`, `ruff format --check`, `mypy` | Lulus; mypy 53 berkas tanpa isu. |
+| ai-backend `pytest` (dengan cakupan) | 221 lulus, 1 dilewati, cakupan 95,84%. Termasuk tes kontrak enum ringkasan dan gerbang set referensi S. |
+| BE `gofmt -l`, `go vet ./...` (juga `-tags integration`) | Bersih. |
+| BE `go test -count=1 -tags=integration ./...` pada PostgreSQL 16 | Lulus, termasuk e2e dengan migrasi 000010–000012. |
+| Migrasi `-down 3` lalu naik lagi pada basis data uji | Lulus. |
+| FE `npm test`, `npm run build` | 21 lulus; build lulus. |
+| Playwright Edge headless (provider AI palsu) | Kartu ringkasan tampil; blok S dapat diberi judul, ditambah, diurutkan; PUT soap membawa periode hanya untuk S; mode baca menampilkan penanda; salin memberi "judul\nparagraf"; bertahan setelah muat ulang. Pengaturan jangkar menolak "12 Poli", menyimpan "Datang ke   Poliklinik" sebagai "Datang ke Poliklinik", lalu dikembalikan ke bawaan. Filter Riwayat Sesi lulus 7 langkah termasuk ekspor CSV. |
+
+### Belum diverifikasi
+
+- WER/CER, recall angka/negasi, dan faktor waktu untuk `large-v3` vs turbo pratinjau, prompt v2, parameter decoding/VAD, serta koreksi salah-dengar pada audio: perlu GPU, bobot model, dan audio uji (`scripts/compare-stt.ps1`, `eval/run_eval30.py`). Sampai itu, semua parameter baru tetap bawaan lama dan `STT_PROMPT=v1`.
+- Mutu ringkasan dengan LLM nyata (Ollama lokal tidak tersedia); yang teruji hanya penjaga fakta, map-reduce, dan jalur gagal dengan provider tiruan.
+- Mode S dengan LLM terkendali tidak dibuat; S sepenuhnya deterministik (ADR 016).
+- `go test -race` tidak bisa dijalankan (CGO dan gcc tidak tersedia di mesin ini).
+- Uji suara manusia untuk indikator mutu mikrofon.

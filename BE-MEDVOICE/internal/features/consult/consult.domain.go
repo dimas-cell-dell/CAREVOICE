@@ -9,6 +9,7 @@ package consult
 import (
 	"context"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
@@ -50,6 +51,63 @@ const (
 	SpeakerPatient = "pasien"
 	SpeakerUnknown = "tidak_diketahui"
 )
+
+// DefaultPeriodAnchor: jangkar judul periode S bila RS tidak mengaturnya (cermin bawaan ai-backend).
+const DefaultPeriodAnchor = "Masuk Rumah Sakit"
+
+// MaxPeriodOrder: batas urutan periode S (cermin batas period_order ai-backend dan CHECK migrasi 000011).
+const MaxPeriodOrder = 50
+
+// Status ringkasan transkrip; cermin SummaryStatus ai-backend dan CHECK migrasi 000010.
+const (
+	SummaryOK     = "ok"
+	SummaryEmpty  = "kosong"
+	SummaryFailed = "gagal"
+	SummaryOff    = "nonaktif"
+)
+
+// SubjectiveBlocks menyusun seksi S untuk SIMRS: satu baris per periode berisi judul, baris baru, lalu paragraf
+// kalimat periode itu. Kalimat tanpa judul periode (data lama atau dokter menghapus judul) tetap satu baris per kalimat
+// sehingga payload lama tidak berubah. Urutan mengikuti urutan kalimat yang disimpan.
+func SubjectiveBlocks(sentences []Sentence) []string {
+	out := []string{}
+	open := -1 // indeks baris periode terakhir di out
+	var lastLabel string
+	lastOrder := -1
+	for _, sn := range sentences {
+		if sn.Section != "S" {
+			continue
+		}
+		label := strings.TrimSpace(sn.PeriodLabel)
+		if label == "" {
+			out = append(out, sn.Text)
+			open = -1
+			continue
+		}
+		if open >= 0 && label == lastLabel && sn.PeriodOrder == lastOrder {
+			out[open] += " " + sn.Text
+			continue
+		}
+		out = append(out, label+"\n"+sn.Text)
+		open, lastLabel, lastOrder = len(out)-1, label, sn.PeriodOrder
+	}
+	return out
+}
+
+// summaryFrom menjaga nilai dari ai-backend tetap dalam enum; teks hanya disimpan bila status ok.
+func summaryFrom(text, status string) (string, string) {
+	switch status {
+	case SummaryOK:
+		if strings.TrimSpace(text) == "" {
+			return "", SummaryEmpty
+		}
+		return strings.TrimSpace(text), SummaryOK
+	case SummaryEmpty, SummaryFailed:
+		return "", status
+	default:
+		return "", SummaryOff
+	}
+}
 
 var ChannelSpeaker = map[string]string{"dokter": SpeakerDoctor, "pasien": SpeakerPatient, "mixed": SpeakerUnknown}
 
@@ -115,9 +173,11 @@ type Segment struct {
 }
 
 type TranscriptInfo struct {
-	ID       uuid.UUID
-	IsEmpty  bool
-	PurgedAt *time.Time
+	ID            uuid.UUID
+	IsEmpty       bool
+	PurgedAt      *time.Time
+	Summary       string // SENSITIF: jangan di-log atau diaudit
+	SummaryStatus string
 }
 
 // Item adalah butir ekstraksi klinis beserta putusan validator.
@@ -162,6 +222,8 @@ type Sentence struct {
 	Flagged         bool
 	Origin          string // ai | dokter_edit | dokter_baru
 	AIText          *string
+	PeriodLabel     string // hanya S: judul periode ("3 Hari Sebelum Masuk Rumah Sakit")
+	PeriodOrder     int    // hanya S: urutan periode, 0 = terlama
 }
 
 type SOAPNote struct {
@@ -211,6 +273,14 @@ type SessionSummary struct {
 	StartedAt  time.Time
 	FinishedAt *time.Time
 	ICD10      string
+}
+
+// SessionFilter: saringan riwayat sesi yang dikerjakan di SQL. From inklusif, To eksklusif (00:00 hari setelah
+// tanggal "sampai" di zona waktu RS), keduanya nil = tanpa batas.
+type SessionFilter struct {
+	Status string
+	From   *time.Time
+	To     *time.Time
 }
 
 type SessionRef struct {
@@ -273,6 +343,8 @@ type AnalysisResult struct {
 	Missed        []Missed
 	Codes         []NewSuggestion // ItemIndex merujuk Items
 	SOAP          []NewSentence   // EvidenceItemIndexes merujuk Items
+	Summary       string          // ringkasan transkrip; SENSITIF
+	SummaryStatus string
 }
 
 type NewSuggestion struct {
@@ -295,6 +367,8 @@ type NewSentence struct {
 	EvidenceItemIndexes []int
 	IsAISuspicion       bool
 	Flagged             bool
+	PeriodLabel         string
+	PeriodOrder         int
 }
 
 type NewSubmission struct {
@@ -341,6 +415,8 @@ type Repository interface {
 	ClaimNext(ctx context.Context) (sessionID, clientID uuid.UUID, ok bool, err error)
 	SetJob(ctx context.Context, sessionID uuid.UUID, kind, status, errorCode string) error
 	ClientRetentionDays(ctx context.Context, clientID uuid.UUID) (*int, error)
+	// ClientPeriodAnchor: jangkar judul periode S milik RS (tenant.client); bawaan bila belum diatur.
+	ClientPeriodAnchor(ctx context.Context, clientID uuid.UUID) (string, error)
 	SaveTranscript(ctx context.Context, t NewTranscript, e auditlog.Entry) (uuid.UUID, error)
 	// MarkAudioDeleted mencatat bahwa audio sesi sudah dihapus padahal transkripnya tidak jadi tersimpan (transkripsi
 	// gagal): penanda di sesi dan entri audit ditulis dalam satu transaksi.
@@ -355,7 +431,7 @@ type Repository interface {
 	WebhookResult(ctx context.Context, id uuid.UUID, state string, errCode string, nextAt time.Time, e *auditlog.Entry) error
 
 	// daftar untuk UI dokter dan admin
-	ListSessions(ctx context.Context, userID uuid.UUID, status string) ([]SessionSummary, error)
+	ListSessions(ctx context.Context, userID uuid.UUID, f SessionFilter) ([]SessionSummary, error)
 	LastSessionsByNoRawat(ctx context.Context, userID uuid.UUID) (map[string]SessionRef, error)
 	DoctorStats(ctx context.Context, userID uuid.UUID, loc *time.Location) (DoctorStats, error)
 	ListSubmissions(ctx context.Context, clientID uuid.UUID, status string, limit, offset int) (int64, []Submission, error)
@@ -415,6 +491,9 @@ var (
 	ErrAIUnavailable         = apperror.Unavailable("AI_UNAVAILABLE", "layanan AI (ai-backend) tidak tersedia")
 	ErrAPIKeyRequired        = apperror.Forbidden("API_KEY_REQUIRED", "endpoint ini hanya untuk kunci API")
 	ErrInvalidStatus         = apperror.Invalid("SESSION_STATUS_INVALID", "status sesi tidak dikenal")
+	ErrInvalidDate           = apperror.Invalid("CONSULT_INVALID_DATE", "format tanggal harus YYYY-MM-DD")
+	ErrInvalidDateRange      = apperror.Invalid("CONSULT_INVALID_DATE_RANGE", "tanggal awal tidak boleh setelah tanggal akhir")
+	ErrDateRangeTooLong      = apperror.Invalid("CONSULT_DATE_RANGE_TOO_LONG", "rentang tanggal maksimal 366 hari")
 	ErrSubmissionStatus      = apperror.Invalid("SUBMISSION_STATUS_INVALID", "status pengiriman tidak dikenal")
 	ErrSimrsSubmitFailed     = apperror.BadGateway("SIMRS_SUBMIT_FAILED", "SIMRS menolak atau tidak dapat dihubungi")
 	ErrAdapterUnknown        = apperror.Unavailable("ADAPTER_UNKNOWN", "adapter SIMRS rumah sakit ini tidak terpasang")

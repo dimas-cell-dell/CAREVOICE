@@ -1,5 +1,5 @@
 <script setup>
-// Pengaturan rumah sakit, dua tab: Data & Privasi | Log audit.
+// Pengaturan rumah sakit, dua tab: Data & Privasi (termasuk format dokumentasi) | Log audit.
 // Status layanan STT/LLM, terminologi, dan daftar peran ada di halaman Sistem (khusus superadmin).
 import { computed, onMounted, ref } from "vue";
 import { Trash2 } from "lucide-vue-next";
@@ -15,9 +15,9 @@ const DEFAULT_CONSENT = "Percakapan akan direkam dan diubah menjadi teks untuk m
 
 const tab = ref("privasi");
 const d = ref(null), err = ref(""), notice = noticeRef(), busy = ref(""), confirmPurge = ref(false);
-const retention = ref(""), consent = ref(""), session = ref("");
+const retention = ref(""), consent = ref(""), session = ref(""), anchor = ref("");
 
-function fill(x) { d.value = x; retention.value = x.privacy.retention_custom ?? ""; consent.value = x.privacy.consent_text || ""; session.value = x.security.session_custom ?? ""; }
+function fill(x) { d.value = x; retention.value = x.privacy.retention_custom ?? ""; consent.value = x.privacy.consent_text || ""; session.value = x.security.session_custom ?? ""; anchor.value = x.clinical?.period_anchor_custom || ""; }
 async function load() { err.value = ""; try { fill(await api("/admin/settings")); } catch (e) { err.value = errText(e); } }
 onMounted(load);
 
@@ -31,6 +31,14 @@ const saveRetention = () => save("ret", "/admin/settings/privacy", { retention_d
 const saveConsent = () => save("con", "/admin/settings/privacy", { consent_text: consent.value.trim() || null }, "Teks persetujuan disimpan. Dokter melihatnya pada sesi berikutnya.");
 const resetConsent = () => { consent.value = ""; return saveConsent(); };
 const saveSession = () => save("ses", "/admin/settings/security", { session_minutes: session.value === "" ? null : Number(session.value) }, "Masa sesi disimpan. Berlaku pada login berikutnya.");
+// Jangkar periode Subjektif: membentuk judul "Hari {jangkar}" dan "3 Hari Sebelum {jangkar}". Server memvalidasi ulang.
+const ANCHOR_RE = /^[A-Za-z][A-Za-z ]*$/;
+const anchorClean = computed(() => anchor.value.trim().replace(/\s+/g, " "));
+const anchorErr = computed(() => (anchorClean.value && (anchorClean.value.length < 3 || anchorClean.value.length > 60 || !ANCHOR_RE.test(anchorClean.value)) ? "Hanya huruf dan spasi, 3-60 karakter, diawali huruf." : ""));
+const anchorPreview = computed(() => anchorClean.value || d.value?.clinical?.period_anchor_default || "");
+const ancDirty = computed(() => (anchorClean.value || null) !== (d.value?.clinical?.period_anchor_custom || null));
+const saveAnchor = () => save("anc", "/admin/settings/clinical", anchorClean.value ? { period_anchor: anchorClean.value } : { reset_period_anchor: true }, "Label periode disimpan. Berlaku untuk analisis berikutnya.");
+const resetAnchor = () => { anchor.value = ""; return saveAnchor(); };
 async function purge() {
   confirmPurge.value = false; busy.value = "purge"; notice.value = ""; err.value = "";
   try { const r = await api("/admin/settings/purge", { method: "POST" }); notice.value = `${r.transcripts_purged} transkrip kedaluwarsa dihapus.`; await load(); }
@@ -85,6 +93,17 @@ const sesDirty = computed(() => (session.value === "" ? null : Number(session.va
           <button class="btn btn-primary" :disabled="!sesDirty || busy === 'ses'" @click="saveSession">{{ busy === "ses" ? "Menyimpan…" : "Simpan" }}</button>
           <span class="adm-hint">Berlaku sekarang: <b>{{ label(d.security.session_minutes) }}</b></span>
         </div>
+      </section>
+
+      <section v-if="d.clinical" class="card adm-card">
+        <div class="adm-head"><div><h2 class="h2">Label periode Subjektif</h2><p>Jangkar judul periode pada bagian Subjektif SOAP. Kosongkan untuk memakai bawaan. Berlaku untuk analisis berikutnya; SOAP yang sudah ada tidak berubah.</p></div></div>
+        <div class="adm-row">
+          <input v-model="anchor" class="input" style="max-width: 320px" maxlength="60" :placeholder="d.clinical.period_anchor_default" aria-label="Label periode Subjektif" :aria-invalid="!!anchorErr" />
+          <button class="btn btn-primary" :disabled="!ancDirty || !!anchorErr || busy === 'anc'" @click="saveAnchor">{{ busy === "anc" ? "Menyimpan…" : "Simpan" }}</button>
+          <button class="btn" :disabled="!d.clinical.period_anchor_custom || busy === 'anc'" @click="resetAnchor">Kembalikan ke bawaan</button>
+        </div>
+        <p v-if="anchorErr" class="adm-hint" style="color: var(--danger)" role="alert">{{ anchorErr }}</p>
+        <p v-else class="adm-hint">Contoh judul: <b>Hari {{ anchorPreview }}</b> · <b>3 Hari Sebelum {{ anchorPreview }}</b> · Berlaku sekarang: <b>{{ d.clinical.period_anchor }}</b></p>
       </section>
 
       <p class="adm-hint">Dikunci sistem dan tidak bisa dimatikan: audio dihapus segera setelah menjadi teks, consent wajib sebelum merekam, dan hasil AI wajib disetujui dokter sebelum dikirim.</p>

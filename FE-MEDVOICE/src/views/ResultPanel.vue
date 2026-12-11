@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { Copy, Link2, Plus, ShieldCheck, Sparkles, X } from "lucide-vue-next";
+import { ChevronDown, ChevronUp, Copy, Link2, Pencil, Plus, ShieldCheck, Sparkles, Trash2, X } from "lucide-vue-next";
 import { api, can, errText } from "../api.js";
 import { net } from "../net.js";
 import { FIELD } from "../fields.js";
@@ -10,6 +10,8 @@ import ClinicalItems from "../components/ClinicalItems.vue";
 import CodesPanel from "../components/CodesPanel.vue";
 import Modal from "../components/Modal.vue";
 import { notifyParent } from "../widget.js";
+import { markerParts, MAX_PERIOD_ORDER, moveBlock, normalizePeriods, periodBlocks, setLabel, subjectiveText } from "../periods.js";
+import TranscriptSummary from "../components/TranscriptSummary.vue";
 import SubmittedPanel from "./SubmittedPanel.vue";
 
 const props = defineProps({ session: Object });
@@ -28,7 +30,7 @@ const SECTIONS = [["S", "Subjektif", "info"], ["O", "Objektif", "teal"], ["A", "
 
 const review = ref(null), loadErr = ref(""), tab = ref("info"), selectedItem = ref(null);
 const draft = ref([]), lastSaved = ref(""), savedAt = ref(null), saveErr = ref("");
-const ack = ref(false), busy = ref(false), actErr = ref(""), confirm = ref(false), copied = ref(false);
+const ack = ref(false), busy = ref(false), actErr = ref(""), confirm = ref(false), copied = ref(false), sEdit = ref(false);
 let uid = 0, timer = null, chain = Promise.resolve();
 
 // Jejak sesi: siapa melakukan apa dan kapan pada sesi ini (tanpa isi transkrip/SOAP). Dimuat saat tabnya dibuka.
@@ -85,14 +87,19 @@ function initDraft() {
   for (const [sec] of SECTIONS) {
     const mine = all.filter((s) => s.section === sec);
     let rows = mine.filter((s) => !(s.text === EMPTY && !s.evidence_item_ids.length && mine.length > 1));
-    if (!rows.length) rows = [{ id: null, section: sec, text: EMPTY, evidence_item_ids: [], flagged: false, is_ai_suspicion: false }];
-    rows.forEach((r) => draft.value.push({ uid: ++uid, ...r }));
+    if (!rows.length) rows = [blank(sec, EMPTY)];
+    rows.forEach((r) => draft.value.push({ uid: ++uid, period_label: "", period_order: 0, ...r }));
   }
+  setS(normalizePeriods(sRows()));
+  sEdit.value = !sRows().some(real);
   lastSaved.value = snapshot();
   savedAt.value = review.value.soap?.source === "dokter" ? new Date() : null;
 }
 const real = (r) => r.text.trim() && r.text.trim() !== EMPTY;
-const snapshot = () => JSON.stringify(draft.value.filter((r) => r.text.trim()).map((r) => [r.section, r.text.trim()]));
+const blank = (section, text = "", period_label = "", period_order = 0) => ({ id: null, section, text, evidence_item_ids: [], flagged: false, is_ai_suspicion: false, period_label, period_order });
+// Periode hanya berlaku untuk Subjektif; bagian lain selalu dikirim tanpa judul/nomor periode (CHECK migrasi 000011).
+const period = (r) => (r.section === "S" ? { period_label: (r.period_label || "").trim(), period_order: r.period_order || 0 } : {});
+const snapshot = () => JSON.stringify(draft.value.filter((r) => r.text.trim()).map((r) => [r.section, r.text.trim(), r.section === "S" ? (r.period_label || "").trim() : "", r.section === "S" ? r.period_order || 0 : 0]));
 const dirty = computed(() => snapshot() !== lastSaved.value);
 watch(draft, () => {
   if (readOnly.value || !dirty.value) return;
@@ -113,7 +120,7 @@ function save(force = false) {
   const run = async () => {
     const snap = snapshot();
     if (!force && snap === lastSaved.value) return review.value.soap;
-    const sentences = draft.value.filter((r) => r.text.trim()).map((r) => ({ id: r.id, section: r.section, text: r.text.trim() }));
+    const sentences = draft.value.filter((r) => r.text.trim()).map((r) => ({ id: r.id, section: r.section, text: r.text.trim(), ...period(r) }));
     try {
       const d = await api(`/sessions/${id()}/soap`, { method: "PUT", json: { sentences } });
       review.value.soap = d; lastSaved.value = snap; savedAt.value = new Date(); saveErr.value = "";
@@ -126,12 +133,32 @@ function save(force = false) {
   return p;
 }
 
-const addRow = (sec) => draft.value.splice(draft.value.map((r) => r.section).lastIndexOf(sec) + 1, 0, { uid: ++uid, id: null, section: sec, text: "", evidence_item_ids: [], flagged: false, is_ai_suspicion: false });
+const addRow = (sec) => draft.value.splice(draft.value.map((r) => r.section).lastIndexOf(sec) + 1, 0, { uid: ++uid, ...blank(sec) });
 function delRow(r) {
   const i = draft.value.indexOf(r);
   draft.value.splice(i, 1);
-  if (!draft.value.some((x) => x.section === r.section)) draft.value.splice(i, 0, { uid: ++uid, id: null, section: r.section, text: EMPTY, evidence_item_ids: [], flagged: false, is_ai_suspicion: false });
+  if (!draft.value.some((x) => x.section === r.section)) draft.value.splice(i, 0, { uid: ++uid, ...blank(r.section, EMPTY) });
+  if (r.section === "S") setS(normalizePeriods(sRows()));
 }
+
+// ---------- Subjektif per periode: blok berjudul, tiap kalimat tetap satu baris berbukti
+const sRows = () => draft.value.filter((r) => r.section === "S");
+const setS = (rows) => { draft.value = [...rows, ...draft.value.filter((r) => r.section !== "S")]; };
+const sBlocks = computed(() => periodBlocks(sRows()));
+function addSentence(b) {
+  const last = b.rows[b.rows.length - 1];
+  draft.value.splice(draft.value.indexOf(last) + 1, 0, { uid: ++uid, ...blank("S", "", b.label, b.order) });
+}
+function addPeriod() {
+  const rows = sRows().filter((r) => !(r.text === EMPTY && !r.evidence_item_ids.length));
+  setS(normalizePeriods([...rows, { uid: ++uid, ...blank("S", "", "", MAX_PERIOD_ORDER + 1) }]));
+}
+function delBlock(b) {
+  const rows = sRows().filter((r) => !b.rows.includes(r));
+  setS(rows.length ? normalizePeriods(rows) : [{ uid: ++uid, ...blank("S", EMPTY) }]);
+}
+const move = (b, delta) => setS(moveBlock(sRows(), b.order, delta));
+const rename = (b, v) => setLabel(sRows(), b.order, v);
 const vFit = { mounted: fit, updated: fit };
 function fit(el) { el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; }
 function goSource(r) {
@@ -139,7 +166,8 @@ function goSource(r) {
   if (first) { selectedItem.value = first; tab.value = "info"; }
 }
 async function copySoap() {
-  const t = SECTIONS.map(([s, n]) => `${n.toUpperCase()}\n` + draft.value.filter((r) => r.section === s && real(r)).map((r) => "- " + r.text.trim()).join("\n")).join("\n\n");
+  const body = (s) => (s === "S" ? subjectiveText(sRows().filter(real)) : draft.value.filter((r) => r.section === s && real(r)).map((r) => "- " + r.text.trim()).join("\n"));
+  const t = SECTIONS.map(([s, n]) => `${n.toUpperCase()}\n` + body(s)).join("\n\n");
   try { await navigator.clipboard.writeText(t); copied.value = true; setTimeout(() => (copied.value = false), 1800); } catch { actErr.value = "Tidak bisa menyalin ke papan klip."; }
 }
 
@@ -210,6 +238,7 @@ const canSend = computed(() => ack.value && !busy.value && !!draft.value.some(re
       <!-- Transkrip -->
       <div v-if="tab === 'transkrip'" class="pane tr">
         <div class="trl">
+          <TranscriptSummary v-if="segs.length" :text="review.transcript.summary || ''" :status="review.transcript.summary_status || 'nonaktif'" />
           <ChatBubble v-for="s in segs" :id="'seg' + s.idx" :key="s.idx" :speaker="s.speaker" :time="mmss(s.start_ms)" :text="s.text" :highlight="hl.has(s.idx)" />
           <div v-if="!segs.length" class="banner bad">{{ review.job_errors?.stt && review.job_errors.stt !== "None" ? `Pengenalan suara gagal (kode: ${review.job_errors.stt}). Periksa layanan STT.` : review.transcript.is_empty ? "Tidak ada ucapan terdeteksi pada rekaman." : "Transkrip tidak tersedia (mungkin sudah dihapus sesuai retensi)." }}</div>
         </div>
@@ -235,8 +264,46 @@ const canSend = computed(() => ack.value && !busy.value && !!draft.value.some(re
       <div v-else-if="tab === 'soap'" class="pane two soap">
         <div class="se">
           <section v-for="[sec, name, tone] in SECTIONS" :key="sec" class="sec">
-            <header class="sh2"><span class="bd" :class="tone">{{ sec }}</span><h3 class="h2">{{ name }}</h3></header>
-            <div class="rows">
+            <header class="sh2">
+              <span class="bd" :class="tone">{{ sec }}</span><h3 class="h2">{{ name }}</h3>
+              <button v-if="sec === 'S' && !readOnly" class="btn btn-sm sw" :aria-pressed="sEdit" data-testid="s-edit" @click="sEdit = !sEdit"><Pencil :size="14" />{{ sEdit ? "Selesai mengedit" : "Edit per kalimat" }}</button>
+            </header>
+            <!-- Subjektif, mode baca: judul periode lalu paragraf naratif -->
+            <div v-if="sec === 'S' && (readOnly || !sEdit)" class="rows per">
+              <div v-for="b in sBlocks" :key="b.order" class="blk">
+                <h4 v-if="b.label" class="pl">{{ b.label }}</h4>
+                <p class="para">
+                  <template v-for="r in b.rows" :key="r.uid">
+                    <span class="snt" :class="{ flg: r.flagged, sus: r.is_ai_suspicion, empty: !real(r) }" :title="r.flagged ? 'Perlu dicek' : r.is_ai_suspicion ? 'Dugaan' : undefined"><template v-for="(p, k) in markerParts(r.text)" :key="k"><b v-if="p.mark === 'plus'" class="mk-plus">{{ p.text }}</b><span v-else-if="p.mark === 'minus'" class="mk-minus">{{ p.text }}</span><template v-else>{{ p.text }}</template></template></span>
+                    <button v-if="r.evidence_item_ids.length" class="src-i" title="Lihat sumber di transkrip" aria-label="Lihat sumber" @click="goSource(r)"><Link2 :size="13" /></button>{{ " " }}
+                  </template>
+                </p>
+                <span v-if="b.rows.some((r) => r.flagged)" class="pill pill-warning nodot">Ada kalimat perlu dicek</span>
+              </div>
+            </div>
+            <!-- Subjektif, mode edit: judul periode bisa diubah, diurutkan, dihapus; kalimat tetap satu per baris -->
+            <div v-else-if="sec === 'S'" class="per">
+              <div v-for="(b, bi) in sBlocks" :key="b.order" class="blk ed">
+                <div class="bh">
+                  <input class="input pli" :value="b.label" maxlength="80" placeholder="Judul periode, mis. 3 Hari Sebelum Masuk Rumah Sakit" aria-label="Judul periode" @input="rename(b, $event.target.value)" />
+                  <button class="bb" :disabled="bi === 0" title="Naikkan periode" aria-label="Naikkan periode" @click="move(b, -1)"><ChevronUp :size="15" /></button>
+                  <button class="bb" :disabled="bi === sBlocks.length - 1" title="Turunkan periode" aria-label="Turunkan periode" @click="move(b, 1)"><ChevronDown :size="15" /></button>
+                  <button class="bb" title="Hapus periode beserta kalimatnya" aria-label="Hapus periode" @click="delBlock(b)"><Trash2 :size="15" /></button>
+                </div>
+                <div class="rows">
+                  <div v-for="r in b.rows" :key="r.uid" class="row" :class="{ flg: r.flagged, sus: r.is_ai_suspicion, empty: r.text === EMPTY }">
+                    <textarea v-model="r.text" v-fit rows="1" :aria-label="`${name}, ${b.label || 'tanpa judul periode'}`" placeholder="Tulis kalimat subjektif…" />
+                    <span v-if="r.flagged" class="pill pill-warning nodot">Perlu dicek</span>
+                    <span v-if="r.is_ai_suspicion" class="pill pill-purple nodot">Dugaan</span>
+                    <button v-if="r.evidence_item_ids.length" class="ib" title="Lihat sumber di transkrip" aria-label="Lihat sumber" @click="goSource(r)"><Link2 :size="15" /></button>
+                    <button class="ib" title="Hapus kalimat" aria-label="Hapus kalimat" @click="delRow(r)"><X :size="15" /></button>
+                  </div>
+                </div>
+                <button class="add" @click="addSentence(b)"><Plus :size="14" />Tambah kalimat</button>
+              </div>
+              <button class="add" :disabled="sBlocks.length > MAX_PERIOD_ORDER" data-testid="add-period" @click="addPeriod"><Plus :size="14" />Tambah periode</button>
+            </div>
+            <div v-else class="rows">
               <template v-for="r in draft.filter((x) => x.section === sec)" :key="r.uid">
                 <div class="row" :class="{ flg: r.flagged, sus: r.is_ai_suspicion, empty: r.text === EMPTY }">
                   <textarea v-model="r.text" v-fit rows="1" :readonly="readOnly" :aria-label="`${name}`" :placeholder="'Tulis ' + name.toLowerCase() + '…'" />
@@ -247,7 +314,7 @@ const canSend = computed(() => ack.value && !busy.value && !!draft.value.some(re
                 </div>
               </template>
             </div>
-            <button v-if="!readOnly" class="add" @click="addRow(sec)"><Plus :size="14" />Tambah kalimat</button>
+            <button v-if="!readOnly && sec !== 'S'" class="add" @click="addRow(sec)"><Plus :size="14" />Tambah kalimat</button>
           </section>
           <footer class="sfoot">
             <span class="saved caption" :class="{ bad: saveErr }">{{ saveErr || (readOnly ? "Disetujui; tidak dapat diedit." : dirty ? "Menyimpan…" : savedAt ? "Disimpan otomatis " + clockHM(savedAt) : "Draft AI belum diedit") }}</span>
@@ -345,8 +412,19 @@ const canSend = computed(() => ack.value && !busy.value && !!draft.value.some(re
 .row textarea { flex: 1; min-width: 0; border: 0; outline: 0; resize: none; background: transparent; line-height: 1.6; padding: 4px 0; overflow: hidden; } .row.empty textarea { color: var(--subtle); font-style: italic; }
 .row .pill { margin-top: 5px; } .ib { flex: none; width: 28px; height: 28px; margin-top: 2px; border: 0; background: none; color: var(--subtle); border-radius: 6px; display: grid; place-items: center; opacity: 0; } .row:hover .ib, .row:focus-within .ib { opacity: 1; } .ib:hover { background: var(--bg); color: var(--ink); }
 .add { margin: 6px 0 0 44px; display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; color: var(--purple-600); font-size: 13px; font-weight: 600; padding: 4px 6px; border-radius: 6px; } .add:hover { background: var(--purple-50); }
+.sw { margin-left: auto; }
+.per { display: grid; gap: 12px; padding-left: 44px; } .rows.per { gap: 12px; }
+.blk { display: grid; gap: 4px; } .blk.ed { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.pl { margin: 0; font-size: 14px; font-weight: 700; color: var(--heading); }
+.para { margin: 0; line-height: 1.7; }
+.snt.flg { background: var(--warning-bg); text-decoration: underline dotted var(--warning); text-underline-offset: 3px; } .snt.sus { background: var(--purple-50); } .snt.empty { color: var(--subtle); font-style: italic; }
+.mk-plus { font-weight: 700; } .mk-minus { color: var(--muted); }
+.src-i { display: inline-grid; place-items: center; width: 22px; height: 22px; vertical-align: middle; border: 0; background: none; color: var(--subtle); border-radius: 6px; } .src-i:hover { background: var(--bg); color: var(--purple-600); }
+.bh { display: flex; align-items: center; gap: 4px; } .pli { flex: 1; min-width: 0; font-weight: 700; }
+.bb { flex: none; width: 30px; height: 30px; border: 0; background: none; color: var(--muted); border-radius: 6px; display: grid; place-items: center; } .bb:hover:not(:disabled) { background: var(--bg); color: var(--ink); } .bb:disabled { opacity: .35; }
+.per .rows { padding-left: 0; } .per .add { margin-left: 0; justify-self: start; } .add:disabled { opacity: .5; }
 .sfoot { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-top: 1px solid var(--border); } .saved.bad { color: var(--danger); }
 .ap { display: grid; gap: 10px; padding: 14px 16px 16px; border-top: 1px solid var(--border); }
 .cf { display: flex; justify-content: flex-end; gap: 10px; }
-@media (max-width: 1100px) { .two, .soap, .tr { grid-template-columns: 1fr; } .src { max-height: 420px; } .rows { padding-left: 0; } .add { margin-left: 0; } }
+@media (max-width: 1100px) { .two, .soap, .tr { grid-template-columns: 1fr; } .src { max-height: 420px; } .rows, .per { padding-left: 0; } .add { margin-left: 0; } }
 </style>

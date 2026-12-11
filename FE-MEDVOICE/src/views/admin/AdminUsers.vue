@@ -214,7 +214,7 @@ async function confirmAction() {
             <select id="u-r" v-model="form.role" class="input"><option v-for="r in roles" :key="r" :value="r">{{ label(r) }}</option></select></div>
           <div v-if="!form.id" class="field"><label for="u-p">Kata sandi awal</label>
             <input id="u-p" v-model="form.password" class="input" type="text" autocomplete="off" placeholder="Kosong = dibuat otomatis" />
-            <span class="adm-hint">Minimal 10 karakter bila diisi. Pengguna wajib menggantinya saat login pertama.</span></div>
+            <span class="adm-hint">Minimal 5 karakter bila diisi. Pengguna wajib menggantinya saat login pertama.</span></div>
         </div>
         <p v-if="formErr" class="banner bad" role="alert" style="margin-top: 14px"><span>{{ formErr }}</span></p>
         <div class="adm-modal-actions"><button type="button" class="btn" @click="form = null">Batal</button>

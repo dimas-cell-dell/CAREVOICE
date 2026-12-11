@@ -470,18 +470,26 @@ func (h *Handler) Queue(c *gin.Context) {
 
 // ListSessions godoc
 //
-//	@Summary	Riwayat sesi dokter ini
-//	@Tags		sessions
-//	@Produce	json
-//	@Security	BearerAuth
-//	@Param		q		query		string	false	"no. rawat atau nama pasien"
-//	@Param		status	query		string	false	"recording | processing | review | approved | submitted | failed | cancelled"
-//	@Param		limit	query		int		false	"bawaan 8, maks 50"
-//	@Param		offset	query		int		false	"bawaan 0"
-//	@Success	200		{object}	response.Envelope{data=SessionListResponse}
-//	@Router		/api/v1/sessions [get]
+//	@Summary		Riwayat sesi dokter ini
+//	@Tags			sessions
+//	@Produce		json
+//	@Security		BearerAuth
+//	@Description	Filter tanggal memakai waktu pembuatan sesi (created_at) di zona waktu rumah sakit (TIMEZONE).
+//	@Description	from inklusif sejak 00:00, to inklusif sampai akhir hari; rentang maksimal 366 hari.
+//	@Param			q		query		string	false	"no. rawat atau nama pasien"
+//	@Param			status	query		string	false	"recording | processing | review | approved | submitted | failed | cancelled"
+//	@Param			from	query		string	false	"tanggal awal YYYY-MM-DD (inklusif)"
+//	@Param			to		query		string	false	"tanggal akhir YYYY-MM-DD (inklusif)"
+//	@Param			limit	query		int		false	"bawaan 8, maks 1000 (ekspor CSV seluruh hasil terfilter)"
+//	@Param			offset	query		int		false	"bawaan 0"
+//	@Success		200		{object}	response.Envelope{data=SessionListResponse}
+//	@Failure		400		{object}	response.Envelope	"CONSULT_INVALID_DATE | CONSULT_INVALID_DATE_RANGE | CONSULT_DATE_RANGE_TOO_LONG | SESSION_STATUS_INVALID"
+//	@Router			/api/v1/sessions [get]
 func (h *Handler) ListSessions(c *gin.Context) {
-	out, err := h.svc.ListSessions(c.Request.Context(), principal(c), c.Query("q"), c.Query("status"), atoi(c.Query("limit")), atoi(c.Query("offset")))
+	out, err := h.svc.ListSessions(c.Request.Context(), principal(c), ListSessionsQuery{
+		Q: c.Query("q"), Status: c.Query("status"), From: c.Query("from"), To: c.Query("to"),
+		Limit: atoi(c.Query("limit")), Offset: atoi(c.Query("offset")),
+	})
 	if err != nil {
 		response.Error(c, err)
 		return

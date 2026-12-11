@@ -14,7 +14,7 @@ const props = defineProps({ session: Object, autostart: Boolean, mobile: Boolean
 const emit = defineEmits(["finished", "exit"]);
 const sid = () => props.session.id;
 const rec = useRecording(sid);
-const { status, error, elapsedMs, levels, sttState, modelState, bubbles, micLabel, noSpeech } = rec;
+const { status, error, elapsedMs, levels, sttState, modelState, bubbles, micLabel, noSpeech, inputQuality } = rec;
 
 const prefs = ref(loadMicPrefs()), mics = ref(null), micErr = ref("");
 const files = ref({ dokter: null, pasien: null, mixed: null }), upErr = ref(""), upBusy = ref(false);
@@ -138,6 +138,8 @@ const pick = (k, e) => { files.value[k] = e.target.files[0] || null; };
           <span class="mic caption">Mic: {{ micLabel }}</span>
         </div>
         <p v-if="noSpeech" class="banner err" role="status"><TriangleAlert :size="16" />Belum ada suara terdeteksi. Pastikan mikrofon benar dan tidak dibisukan, lalu bicara lebih dekat ke mikrofon. Rekaman tetap berjalan.</p>
+      <p v-else-if="inputQuality === 'clipping'" class="banner err" role="status"><TriangleAlert :size="16" />Suara terlalu keras sehingga terpotong. Jauhkan mikrofon sedikit atau kecilkan penguatannya. Rekaman tetap berjalan.</p>
+      <p v-else-if="inputQuality === 'pelan'" class="banner err" role="status"><TriangleAlert :size="16" />Suara terdengar pelan. Dekatkan mikrofon ke pembicara agar transkrip lebih akurat. Rekaman tetap berjalan.</p>
         <p v-if="error" class="banner bad err" role="alert">{{ error }}
           <button v-if="rec.canRetry.value" class="btn btn-sm" @click="rec.upload().then((ok) => ok && emit('finished'))">Kirim ulang</button></p>
 

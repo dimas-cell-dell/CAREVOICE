@@ -46,6 +46,9 @@ type fakeAI struct {
 	calls []string
 }
 
+// e2eSummary: ringkasan fiktif dari AI palsu; tidak boleh muncul di audit.
+const e2eSummary = "Pasien datang dengan keluhan demam 3 hari (ringkasan fiktif)."
+
 func (f *fakeAI) handler() http.Handler {
 	mux := http.NewServeMux()
 	wrap := func(name string, fn func(w http.ResponseWriter, r *http.Request)) http.HandlerFunc {
@@ -80,8 +83,10 @@ func (f *fakeAI) handler() http.Handler {
 		var req aiclient.AnalyzeRequest
 		require.NoError(f.t, json.NewDecoder(r.Body).Decode(&req))
 		require.Len(f.t, req.Segments, 4, "dua kanal x dua segmen, berurutan waktu")
+		require.Equal(f.t, "Masuk Rumah Sakit", req.AdmissionLabel, "jangkar periode bawaan RS dikirim ke AI")
 		conf := 0.9
 		js(w, aiclient.AnalyzeResult{Model: "fake-llm", PromptVersion: "v-test", Attempts: 1,
+			Summary: e2eSummary, SummaryStatus: "ok",
 			Items: []aiclient.Item{
 				{Field: "keluhan_utama", Status: "dilaporkan_pasien", Teks: "demam 3 hari", Evidence: "Saya demam tiga hari", SegmentIdxs: []int{0}, StartMs: 0, EndMs: 3000, Verdict: "diterima", Reasons: []string{}},
 				{Field: "diagnosis", Status: "dinyatakan_dokter", Teks: "hipertensi", Evidence: "Diagnosisnya hipertensi", SegmentIdxs: []int{1}, StartMs: 3000, EndMs: 6000, Verdict: "ditandai", Reasons: []string{"pembicara_tidak_diketahui_dokter_harus_konfirmasi"}},
@@ -90,7 +95,7 @@ func (f *fakeAI) handler() http.Handler {
 			Codes: []aiclient.CodeSuggestion{{ItemIndex: 1, System: "ICD10", SystemVersion: "2019", Candidates: []aiclient.Candidate{{Code: "I10", Display: "Essential (primary) hypertension", Sim: 0.9}},
 				SuggestedCode: "I10", SuggestedDisplay: "Essential (primary) hypertension", Confidence: &conf, State: "saran", Reason: "butir_ditandai"}},
 			SOAP: []aiclient.SOAPSentence{
-				{Section: "S", Idx: 0, Text: "Keluhan utama (dilaporkan pasien): demam 3 hari", EvidenceItemIndexes: []int{0}},
+				{Section: "S", Idx: 0, Text: "Keluhan utama (dilaporkan pasien): demam 3 hari", EvidenceItemIndexes: []int{0}, PeriodLabel: "3 Hari Sebelum Masuk Rumah Sakit"},
 				{Section: "O", Idx: 0, Text: "Tidak disebutkan"},
 				{Section: "A", Idx: 0, Text: "hipertensi", EvidenceItemIndexes: []int{1}, Flagged: true},
 				{Section: "P", Idx: 0, Text: "Tidak disebutkan"},
@@ -303,6 +308,19 @@ func TestEndToEnd(t *testing.T) {
 	apiKey := map[string]string{"X-API-Key": key.Key}
 	c.ok("PUT", "/api/v1/admin/integration/webhook", map[string]any{"url": hookSrv.URL + "/hook"}, adm, 200, nil)
 	c.ok("PUT", "/api/v1/admin/integration/origins", map[string]any{"origins": []string{"http://simrs.rs-uji.example"}}, adm, 200, nil)
+	code, e = c.do("PUT", "/api/v1/admin/settings/clinical", map[string]any{"period_anchor": "Masuk RS 2"}, adm)
+	assert.Equal(t, 400, code)
+	assert.Equal(t, "TENANT_INVALID_PERIOD_ANCHOR", e.Error.Code)
+	c.ok("PUT", "/api/v1/admin/settings/clinical", map[string]any{"period_anchor": "Masuk  Rumah Sakit"}, adm, 200, nil)
+	var clinical struct {
+		Clinical struct {
+			PeriodAnchor       string  `json:"period_anchor"`
+			PeriodAnchorCustom *string `json:"period_anchor_custom"`
+		} `json:"clinical"`
+	}
+	c.ok("GET", "/api/v1/admin/settings", nil, adm, 200, &clinical)
+	assert.Equal(t, "Masuk Rumah Sakit", clinical.Clinical.PeriodAnchor)
+	require.NotNil(t, clinical.Clinical.PeriodAnchorCustom)
 	code, e = c.do("PUT", "/api/v1/admin/integration/origins", map[string]any{"origins": []string{"simrs.rs-uji.example"}}, adm)
 	assert.Equal(t, 400, code)
 	assert.Equal(t, "ORIGIN_INVALID", e.Error.Code)
@@ -541,6 +559,8 @@ func TestEndToEnd(t *testing.T) {
 				Speaker string `json:"speaker"`
 				Text    string `json:"text"`
 			} `json:"segments"`
+			Summary       string `json:"summary"`
+			SummaryStatus string `json:"summary_status"`
 		} `json:"transcript"`
 		Items []struct {
 			ID      uuid.UUID `json:"id"`
@@ -565,11 +585,14 @@ func TestEndToEnd(t *testing.T) {
 				Text            string      `json:"text"`
 				Flagged         bool        `json:"flagged"`
 				EvidenceItemIDs []uuid.UUID `json:"evidence_item_ids"`
+				PeriodLabel     string      `json:"period_label"`
 			} `json:"sentences"`
 		} `json:"soap"`
 	}
 	c.ok("GET", "/api/v1/sessions/"+sid+"/review", nil, dr, 200, &full)
 	assert.Len(t, full.Transcript.Segments, 4)
+	assert.Equal(t, e2eSummary, full.Transcript.Summary)
+	assert.Equal(t, "ok", full.Transcript.SummaryStatus)
 	assert.Equal(t, "dokter", full.Transcript.Segments[0].Speaker)
 	require.Len(t, full.Items, 2)
 	assert.Equal(t, "ditandai", full.Items[1].Verdict)
@@ -581,6 +604,8 @@ func TestEndToEnd(t *testing.T) {
 	require.Len(t, full.SOAP.Sentences, 4)
 	assert.Equal(t, []uuid.UUID{full.Items[0].ID}, full.SOAP.Sentences[0].EvidenceItemIDs)
 	assert.True(t, full.SOAP.Sentences[2].Flagged)
+	assert.Equal(t, "3 Hari Sebelum Masuk Rumah Sakit", full.SOAP.Sentences[0].PeriodLabel, "periode S tersimpan dari AI")
+	assert.Empty(t, full.SOAP.Sentences[1].PeriodLabel)
 	for _, j := range full.Session.Jobs {
 		assert.Equal(t, "succeeded", j.Status, j.Kind)
 	}
@@ -607,20 +632,22 @@ func TestEndToEnd(t *testing.T) {
 	assert.Equal(t, "SOAP_DOCTOR_VERSION_REQUIRED", e.Error.Code)
 	var sentences []map[string]any
 	for _, s := range full.SOAP.Sentences {
-		sentences = append(sentences, map[string]any{"id": s.ID, "section": s.Section, "text": s.Text})
+		sentences = append(sentences, map[string]any{"id": s.ID, "section": s.Section, "text": s.Text, "period_label": s.PeriodLabel})
 	}
 	sentences = append(sentences, map[string]any{"section": "P", "text": "Amlodipine 5 mg sekali sehari"})
 	var saved struct {
 		ID        uuid.UUID `json:"id"`
 		Version   int       `json:"version"`
 		Sentences []struct {
-			Section string `json:"section"`
-			Origin  string `json:"origin"`
-			Text    string `json:"text"`
+			Section     string `json:"section"`
+			Origin      string `json:"origin"`
+			Text        string `json:"text"`
+			PeriodLabel string `json:"period_label"`
 		} `json:"sentences"`
 	}
 	c.ok("PUT", "/api/v1/sessions/"+sid+"/soap", map[string]any{"sentences": sentences}, dr, 200, &saved)
 	assert.Equal(t, 2, saved.Version)
+	assert.Equal(t, "3 Hari Sebelum Masuk Rumah Sakit", saved.Sentences[0].PeriodLabel, "suntingan dokter mempertahankan periode S")
 	origins := map[string]string{}
 	for _, s := range saved.Sentences {
 		origins[s.Section+":"+s.Text] = s.Origin
@@ -669,6 +696,15 @@ func TestEndToEnd(t *testing.T) {
 	c.ok("GET", "/api/v1/sessions?status=submitted", nil, dr, 200, &list)
 	require.Equal(t, 1, list.Total)
 	assert.Equal(t, "I10", list.Items[0].ICD10)
+	// Filter tanggal di SQL, zona RS (TIMEZONE bawaan Asia/Jakarta): sesi barusan dibuat "hari ini".
+	today := time.Now().In(cfg.Location).Format("2006-01-02")
+	tomorrow := time.Now().In(cfg.Location).AddDate(0, 0, 1).Format("2006-01-02")
+	c.ok("GET", "/api/v1/sessions?status=submitted&from="+today+"&to="+today, nil, dr, 200, &list)
+	assert.Equal(t, 1, list.Total, "sesi hari ini masuk rentang hari ini")
+	c.ok("GET", "/api/v1/sessions?from="+tomorrow, nil, dr, 200, &list)
+	assert.Equal(t, 0, list.Total, "tidak ada sesi mulai besok")
+	c.ok("GET", "/api/v1/sessions?from="+tomorrow+"&to="+today, nil, dr, 400, nil)
+	c.ok("GET", "/api/v1/sessions?from=11-12-2026", nil, dr, 400, nil)
 	var queue struct {
 		Supported bool `json:"supported"`
 		Items     []struct {
@@ -689,6 +725,10 @@ func TestEndToEnd(t *testing.T) {
 		Action string `json:"action"`
 	}
 	c.ok("GET", "/api/v1/sessions/"+sid+"/audit", nil, dr, 200, &sessAudit)
+	var rawAudit []map[string]any
+	c.ok("GET", "/api/v1/sessions/"+sid+"/audit", nil, dr, 200, &rawAudit)
+	auditJSON, _ := json.Marshal(rawAudit)
+	assert.NotContains(t, string(auditJSON), "ringkasan fiktif", "isi ringkasan tidak boleh masuk audit")
 	actions := map[string]bool{}
 	for _, a := range sessAudit {
 		actions[a.Action] = true

@@ -150,7 +150,7 @@ func TestCreateValidation(t *testing.T) {
 	assert.ErrorIs(t, err, ErrNIPInvalid)
 	_, err = svc.Create(ctx, by, cid, CreateRequest{DisplayName: "A", Email: "a@b.id", Role: "superadmin"})
 	assert.ErrorIs(t, err, ErrRoleInvalid, "superadmin bukan peran RS")
-	_, err = svc.Create(ctx, by, cid, CreateRequest{DisplayName: "A", Email: "a@b.id", Password: "pendek"})
+	_, err = svc.Create(ctx, by, cid, CreateRequest{DisplayName: "A", Email: "a@b.id", Password: "pndk"})
 	assert.ErrorIs(t, err, ErrPasswordTooShort)
 
 	out, err := svc.Create(ctx, by, cid, CreateRequest{DisplayName: "dr. A", Email: "Dr.A@RS.ID"})
@@ -243,7 +243,7 @@ func TestResetAndChangePassword(t *testing.T) {
 
 	err = svc.ChangePassword(ctx, self, doc.ID, ChangePasswordRequest{CurrentPassword: "salah", NewPassword: "baru-sekali-10"})
 	assert.ErrorIs(t, err, ErrWrongPassword)
-	err = svc.ChangePassword(ctx, self, doc.ID, ChangePasswordRequest{CurrentPassword: out.TemporaryPassword, NewPassword: "pendek"})
+	err = svc.ChangePassword(ctx, self, doc.ID, ChangePasswordRequest{CurrentPassword: out.TemporaryPassword, NewPassword: "pndk"})
 	assert.ErrorIs(t, err, ErrPasswordTooShort)
 	err = svc.ChangePassword(ctx, self, doc.ID, ChangePasswordRequest{CurrentPassword: out.TemporaryPassword, NewPassword: out.TemporaryPassword})
 	assert.ErrorIs(t, err, ErrPasswordUnchanged)

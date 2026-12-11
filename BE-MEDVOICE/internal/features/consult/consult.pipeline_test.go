@@ -90,3 +90,50 @@ func TestPipelineSTTFailureKeepAudio(t *testing.T) {
 	_, err := os.Stat(filepath.Join(dir, "_kept", sid.String(), "mixed.webm"))
 	assert.NoError(t, err, "audio disimpan di _kept")
 }
+
+func TestOrderSegmentsTwoChannels(t *testing.T) {
+	// Fiktif: pasien menyela sebelum pertanyaan dokter selesai, lalu dua segmen dengan waktu sama persis.
+	segs := []Segment{
+		{StartMs: 0, EndMs: 3000, Speaker: SpeakerDoctor, Text: "Ada alergi obat?"},
+		{StartMs: 6000, EndMs: 7000, Speaker: SpeakerDoctor, Text: "Baik."},
+		{StartMs: 2500, EndMs: 5000, Speaker: SpeakerPatient, Text: "Ada, dok, gatal-gatal."},
+		{StartMs: 6000, EndMs: 6500, Speaker: SpeakerPatient, Text: "Iya."},
+		{StartMs: 6000, EndMs: 7000, Speaker: SpeakerPatient, Text: "Sama persis."},
+	}
+	orderSegments(segs)
+	var got []string
+	for i, s := range segs {
+		assert.Equal(t, i, s.Idx)
+		got = append(got, s.Text)
+	}
+	assert.Equal(t, []string{"Ada alergi obat?", "Ada, dok, gatal-gatal.", "Iya.", "Baik.", "Sama persis."}, got)
+}
+
+func TestToAnalysisSummaryStaysInEnum(t *testing.T) {
+	cases := []struct{ text, status, wantText, wantStatus string }{
+		{"  Pasien datang karena pusing.  ", "ok", "Pasien datang karena pusing.", SummaryOK},
+		{"   ", "ok", "", SummaryEmpty},
+		{"teks tidak boleh tersimpan", "gagal", "", SummaryFailed},
+		{"", "kosong", "", SummaryEmpty},
+		{"", "", "", SummaryOff},
+		{"teks dari versi AI lain", "status_baru", "", SummaryOff},
+	}
+	for _, c := range cases {
+		a := toAnalysis(aiclient.AnalyzeResult{Summary: c.text, SummaryStatus: c.status}, uuid.New(), uuid.New(), uuid.New())
+		assert.Equal(t, c.wantText, a.Summary, c.status)
+		assert.Equal(t, c.wantStatus, a.SummaryStatus, c.status)
+	}
+}
+
+func TestToAnalysisSubjectivePeriods(t *testing.T) {
+	a := toAnalysis(aiclient.AnalyzeResult{SOAP: []aiclient.SOAPSentence{
+		{Section: "S", Idx: 0, Text: "Riwayat darah tinggi (+).", PeriodLabel: " 5 Tahun Sebelum Masuk Rumah Sakit ", PeriodOrder: 0},
+		{Section: "S", Idx: 1, Text: "Pusing (+).", PeriodLabel: "Hari Masuk Rumah Sakit", PeriodOrder: 120},
+		{Section: "O", Idx: 0, Text: "Tensi 150/90.", PeriodLabel: "bocor", PeriodOrder: 2},
+	}}, uuid.New(), uuid.New(), uuid.New())
+	require.Len(t, a.SOAP, 3)
+	assert.Equal(t, "5 Tahun Sebelum Masuk Rumah Sakit", a.SOAP[0].PeriodLabel)
+	assert.Equal(t, MaxPeriodOrder, a.SOAP[1].PeriodOrder, "urutan di luar batas dipangkas agar lolos CHECK")
+	assert.Equal(t, "", a.SOAP[2].PeriodLabel, "periode hanya untuk S")
+	assert.Equal(t, 0, a.SOAP[2].PeriodOrder)
+}

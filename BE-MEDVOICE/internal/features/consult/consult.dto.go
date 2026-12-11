@@ -33,6 +33,9 @@ type SentenceRequest struct {
 	ID      string `json:"id" binding:"omitempty,uuid"`
 	Section string `json:"section" binding:"required,oneof=S O A P" enums:"S,O,A,P"`
 	Text    string `json:"text" binding:"required,min=1,max=4000"`
+	// PeriodLabel/PeriodOrder: hanya untuk S agar suntingan dokter tidak menghilangkan pengelompokan periode; diabaikan untuk O, A, P.
+	PeriodLabel string `json:"period_label" binding:"max=80" example:"Hari Masuk Rumah Sakit"`
+	PeriodOrder int    `json:"period_order" binding:"min=0,max=50" example:"1"`
 }
 
 type SOAPRequest struct {
@@ -93,6 +96,10 @@ type SegmentResponse struct {
 type TranscriptResponse struct {
 	Segments []SegmentResponse `json:"segments"`
 	IsEmpty  bool              `json:"is_empty"`
+	// Summary: ringkasan AI bantu-baca yang belum diverifikasi; bukan bagian SOAP. Kosong bila status bukan ok.
+	Summary string `json:"summary" example:"Pasien datang karena pusing sejak 3 hari."`
+	// SummaryStatus: ok | kosong | gagal | nonaktif.
+	SummaryStatus string `json:"summary_status" enums:"ok,kosong,gagal,nonaktif" example:"ok"`
 }
 
 type ItemResponse struct {
@@ -142,6 +149,9 @@ type SentenceResponse struct {
 	Flagged         bool        `json:"flagged"`
 	Origin          string      `json:"origin" enums:"ai,dokter_edit,dokter_baru"`
 	AIText          *string     `json:"ai_text"`
+	// PeriodLabel/PeriodOrder: hanya seksi S. Judul periode dan urutannya (0 = terlama); kosong/0 untuk O, A, P dan data lama.
+	PeriodLabel string `json:"period_label" example:"3 Hari Sebelum Masuk Rumah Sakit"`
+	PeriodOrder int    `json:"period_order" example:"0"`
 }
 
 type SOAPResponse struct {
@@ -231,6 +241,8 @@ type SessionSummaryResponse struct {
 type SessionListResponse struct {
 	Total int                      `json:"total"`
 	Items []SessionSummaryResponse `json:"items"`
+	// Today: tanggal hari ini di zona waktu RS (YYYY-MM-DD); dipakai UI untuk pintasan filter tanggal.
+	Today string `json:"today" example:"2026-12-11"`
 }
 
 type SubmissionResponse struct {
@@ -277,7 +289,7 @@ func toSOAPResponse(n *SOAPNote) *SOAPResponse {
 			ev = []uuid.UUID{}
 		}
 		out.Sentences[i] = SentenceResponse{ID: s.ID, Section: s.Section, Idx: s.Idx, Text: s.Text, EvidenceItemIDs: ev, IsAISuspicion: s.IsAISuspicion,
-			Flagged: s.Flagged, Origin: s.Origin, AIText: s.AIText}
+			Flagged: s.Flagged, Origin: s.Origin, AIText: s.AIText, PeriodLabel: s.PeriodLabel, PeriodOrder: s.PeriodOrder}
 	}
 	return out
 }

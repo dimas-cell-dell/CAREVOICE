@@ -192,8 +192,9 @@ func (r *repository) Audit(ctx context.Context, e auditlog.Entry) error {
 
 func (r *repository) LatestTranscript(ctx context.Context, sessionID uuid.UUID) (*TranscriptInfo, error) {
 	var t TranscriptInfo
-	err := r.pool.QueryRow(ctx, `SELECT id, is_empty, purged_at FROM consult.transcript WHERE session_id = $1 ORDER BY created_at DESC LIMIT 1`, sessionID).
-		Scan(&t.ID, &t.IsEmpty, &t.PurgedAt)
+	err := r.pool.QueryRow(ctx, `SELECT id, is_empty, purged_at, COALESCE(summary, ''), summary_status FROM consult.transcript
+		WHERE session_id = $1 ORDER BY created_at DESC LIMIT 1`, sessionID).
+		Scan(&t.ID, &t.IsEmpty, &t.PurgedAt, &t.Summary, &t.SummaryStatus)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, nil
 	}
@@ -337,7 +338,7 @@ func (r *repository) loadSOAP(ctx context.Context, db database.DBTX, where strin
 	if err != nil {
 		return nil, err
 	}
-	rows, err := db.Query(ctx, `SELECT id, section, idx, text, evidence_item_ids::text[], is_ai_suspicion, flagged, origin, ai_text
+	rows, err := db.Query(ctx, `SELECT id, section, idx, text, evidence_item_ids::text[], is_ai_suspicion, flagged, origin, ai_text, period_label, period_order
 		FROM consult.soap_sentence WHERE soap_id = $1 ORDER BY array_position(ARRAY['S','O','A','P'], section::text), idx`, n.ID)
 	if err != nil {
 		return nil, err
@@ -345,7 +346,7 @@ func (r *repository) loadSOAP(ctx context.Context, db database.DBTX, where strin
 	n.Sentences, err = pgx.CollectRows(rows, func(row pgx.CollectableRow) (Sentence, error) {
 		var s Sentence
 		var ev []string
-		if err := row.Scan(&s.ID, &s.Section, &s.Idx, &s.Text, &ev, &s.IsAISuspicion, &s.Flagged, &s.Origin, &s.AIText); err != nil {
+		if err := row.Scan(&s.ID, &s.Section, &s.Idx, &s.Text, &ev, &s.IsAISuspicion, &s.Flagged, &s.Origin, &s.AIText, &s.PeriodLabel, &s.PeriodOrder); err != nil {
 			return Sentence{}, err
 		}
 		s.EvidenceItemIDs = parseUUIDs(ev)
@@ -366,9 +367,9 @@ func (r *repository) ApprovedSOAP(ctx context.Context, sessionID uuid.UUID) (*SO
 
 func insertSentences(ctx context.Context, tx pgx.Tx, soapID uuid.UUID, sentences []Sentence) error {
 	for _, s := range sentences {
-		if _, err := tx.Exec(ctx, `INSERT INTO consult.soap_sentence (soap_id, section, idx, text, evidence_item_ids, is_ai_suspicion, flagged, origin, ai_text)
-			VALUES ($1, $2, $3, $4, $5::uuid[], $6, $7, $8, $9)`,
-			soapID, s.Section, s.Idx, s.Text, uuidStrings(s.EvidenceItemIDs), s.IsAISuspicion, s.Flagged, s.Origin, s.AIText); err != nil {
+		if _, err := tx.Exec(ctx, `INSERT INTO consult.soap_sentence (soap_id, section, idx, text, evidence_item_ids, is_ai_suspicion, flagged, origin, ai_text, period_label, period_order)
+			VALUES ($1, $2, $3, $4, $5::uuid[], $6, $7, $8, $9, $10, $11)`,
+			soapID, s.Section, s.Idx, s.Text, uuidStrings(s.EvidenceItemIDs), s.IsAISuspicion, s.Flagged, s.Origin, s.AIText, s.PeriodLabel, s.PeriodOrder); err != nil {
 			return err
 		}
 	}
@@ -505,6 +506,15 @@ func (r *repository) SetJob(ctx context.Context, sessionID uuid.UUID, kind, stat
 	return wrap("set job", err)
 }
 
+func (r *repository) ClientPeriodAnchor(ctx context.Context, clientID uuid.UUID) (string, error) {
+	var a *string
+	err := r.pool.QueryRow(ctx, `SELECT soap_period_anchor FROM tenant.client WHERE id = $1`, clientID).Scan(&a)
+	if err != nil || a == nil || *a == "" {
+		return DefaultPeriodAnchor, wrap("jangkar periode RS", err)
+	}
+	return *a, nil
+}
+
 func (r *repository) ClientRetentionDays(ctx context.Context, clientID uuid.UUID) (*int, error) {
 	var d *int
 	err := r.pool.QueryRow(ctx, `SELECT retention_days FROM tenant.client WHERE id = $1`, clientID).Scan(&d)
@@ -555,6 +565,15 @@ func (r *repository) SaveAnalysis(ctx context.Context, a AnalysisResult, e audit
 		if err := tx.QueryRow(ctx, `INSERT INTO consult.extraction (client_id, session_id, transcript_id, llm_model, prompt_version, parse_attempts, manual_input, dropped_items, low_quality)
 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id`,
 			a.ClientID, a.SessionID, a.TranscriptID, a.Model, a.PromptVersion, max(a.ParseAttempts, 1), a.Manual, a.Dropped, a.LowQuality).Scan(&eid); err != nil {
+			return err
+		}
+		// Ringkasan milik transkrip (ikut retensi transkrip). Tidak masuk audit.
+		status := a.SummaryStatus
+		if status == "" {
+			status = SummaryOff
+		}
+		if _, err := tx.Exec(ctx, `UPDATE consult.transcript SET summary = $2, summary_status = $3 WHERE id = $1 AND purged_at IS NULL`,
+			a.TranscriptID, nullStr(a.Summary), status); err != nil {
 			return err
 		}
 		ids := make([]uuid.UUID, len(a.Items))
@@ -610,7 +629,8 @@ func (r *repository) SaveAnalysis(ctx context.Context, a AnalysisResult, e audit
 					ev = append(ev, ids[idx])
 				}
 			}
-			sentences[i] = Sentence{Section: s.Section, Idx: s.Idx, Text: s.Text, EvidenceItemIDs: ev, IsAISuspicion: s.IsAISuspicion, Flagged: s.Flagged, Origin: "ai", AIText: &text}
+			sentences[i] = Sentence{Section: s.Section, Idx: s.Idx, Text: s.Text, EvidenceItemIDs: ev, IsAISuspicion: s.IsAISuspicion, Flagged: s.Flagged, Origin: "ai", AIText: &text,
+				PeriodLabel: s.PeriodLabel, PeriodOrder: s.PeriodOrder}
 		}
 		if err := insertSentences(ctx, tx, soapID, sentences); err != nil {
 			return err
@@ -651,7 +671,7 @@ func (r *repository) PurgeExpired(ctx context.Context, clientID uuid.UUID) (int,
 			if _, err := tx.Exec(ctx, `DELETE FROM consult.transcript_segment WHERE transcript_id = $1`, t.id); err != nil {
 				return err
 			}
-			if _, err := tx.Exec(ctx, `UPDATE consult.transcript SET purged_at = now() WHERE id = $1`, t.id); err != nil {
+			if _, err := tx.Exec(ctx, `UPDATE consult.transcript SET purged_at = now(), summary = NULL WHERE id = $1`, t.id); err != nil {
 				return err
 			}
 			e := auditlog.System(t.cid).Entry("transcript.purged")
@@ -728,11 +748,15 @@ func (r *repository) WebhookResult(ctx context.Context, id uuid.UUID, state stri
 
 // ---- daftar ----
 
-func (r *repository) ListSessions(ctx context.Context, userID uuid.UUID, status string) ([]SessionSummary, error) {
+// ListSessions: rentang tanggal disaring di SQL (memakai session_user_created_idx), sehingga baris di luar rentang
+// tidak pernah sampai ke pencarian pasien SIMRS per baris.
+func (r *repository) ListSessions(ctx context.Context, userID uuid.UUID, f SessionFilter) ([]SessionSummary, error) {
 	rows, err := r.pool.Query(ctx, `SELECT s.id, s.no_rawat, s.status, s.created_at, s.started_at, s.finished_at,
 		COALESCE((SELECT string_agg(DISTINCT COALESCE(c.final_code, c.suggested_code), ', ') FROM consult.code_suggestion c
 		          WHERE c.session_id = s.id AND c.system = 'ICD10' AND COALESCE(c.final_code, c.suggested_code) IS NOT NULL), '')
-		FROM consult.session s WHERE s.user_id = $1 AND ($2 = '' OR s.status = $2) ORDER BY s.created_at DESC`, userID, status)
+		FROM consult.session s WHERE s.user_id = $1 AND ($2 = '' OR s.status = $2)
+		  AND ($3::timestamptz IS NULL OR s.created_at >= $3) AND ($4::timestamptz IS NULL OR s.created_at < $4)
+		ORDER BY s.created_at DESC`, userID, f.Status, f.From, f.To)
 	if err != nil {
 		return nil, wrap("list sesi", err)
 	}

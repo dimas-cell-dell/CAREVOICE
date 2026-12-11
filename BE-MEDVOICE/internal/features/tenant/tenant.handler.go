@@ -248,6 +248,31 @@ func (h *Handler) SetPrivacy(c *gin.Context) {
 	response.JSON(c, http.StatusOK, out)
 }
 
+// SetClinical godoc
+//
+//	@Summary		Atur format dokumentasi klinis
+//	@Description	period_anchor membentuk judul periode Subjektif ("Hari {anchor}", "3 Hari Sebelum {anchor}"); hanya huruf dan spasi, 3-60 karakter. reset_period_anchor=true kembali ke bawaan. Berlaku untuk analisis berikutnya.
+//	@Tags			admin
+//	@Accept			json
+//	@Produce		json
+//	@Security		BearerAuth
+//	@Param			body	body		ClinicalRequest	true	"Pengaturan"
+//	@Success		200		{object}	response.Envelope{data=map[string]bool}
+//	@Failure		400		{object}	response.Envelope	"TENANT_INVALID_PERIOD_ANCHOR"
+//	@Router			/api/v1/admin/settings/clinical [put]
+func (h *Handler) SetClinical(c *gin.Context) {
+	var req ClinicalRequest
+	if !bindJSON(c, &req) {
+		return
+	}
+	by, _ := actorOf(c)
+	if err := h.svc.SetClinical(c.Request.Context(), by, req); err != nil {
+		response.Error(c, err)
+		return
+	}
+	response.JSON(c, http.StatusOK, gin.H{"ok": true})
+}
+
 // SetSecurity godoc
 //
 //	@Summary		Atur masa sesi login

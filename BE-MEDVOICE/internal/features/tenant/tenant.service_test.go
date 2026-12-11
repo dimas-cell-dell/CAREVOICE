@@ -17,6 +17,7 @@ type fakeRepo struct {
 	Repository
 	hospital Hospital
 	origins  []string
+	anchor   *string
 	updated  struct {
 		active bool
 		rate   int
@@ -31,6 +32,12 @@ func (f *fakeRepo) SetOrigins(_ context.Context, _ uuid.UUID, origins []string) 
 func (f *fakeRepo) GetHospital(context.Context, uuid.UUID) (Hospital, error) { return f.hospital, nil }
 func (f *fakeRepo) UpdateHospital(_ context.Context, _ uuid.UUID, active bool, rate int, quota *int) error {
 	f.updated.active, f.updated.rate, f.updated.quota = active, rate, quota
+	return nil
+}
+
+func (f *fakeRepo) PeriodAnchor(context.Context, uuid.UUID) (*string, error) { return f.anchor, nil }
+func (f *fakeRepo) SetPeriodAnchor(_ context.Context, _ uuid.UUID, anchor *string) error {
+	f.anchor = anchor
 	return nil
 }
 
@@ -102,4 +109,30 @@ func TestHospitalNamePattern(t *testing.T) {
 	for _, bad := range []string{"RS-Besar", "rs", "-rs-a", "rs a", "rs_a"} {
 		assert.False(t, hospitalNameRe.MatchString(bad), bad)
 	}
+}
+
+func TestSetClinicalPeriodAnchor(t *testing.T) {
+	repo, audit := &fakeRepo{}, &fakeAudit{}
+	svc := NewService(Deps{Repo: repo, Audit: audit})
+	by := auditlog.Actor{Type: auditlog.ActorUser, ClientID: uuid.New()}
+	ctx := context.Background()
+
+	require.NoError(t, svc.SetClinical(ctx, by, ClinicalRequest{PeriodAnchor: ptr("  Datang ke   Poliklinik ")}))
+	require.NotNil(t, repo.anchor)
+	assert.Equal(t, "Datang ke Poliklinik", *repo.anchor, "spasi dirapikan")
+	require.Len(t, audit.entries, 1)
+	assert.Equal(t, "admin.clinical_set", audit.entries[0].Action)
+
+	for _, bad := range []string{"RS", "Masuk RS 2", "Masuk/Rawat", "1 Masuk"} {
+		err := svc.SetClinical(ctx, by, ClinicalRequest{PeriodAnchor: ptr(bad)})
+		assert.ErrorIs(t, err, ErrInvalidPeriodAnchor, bad)
+	}
+	assert.Equal(t, "Datang ke Poliklinik", *repo.anchor, "nilai tidak sah tidak menimpa")
+	assert.Len(t, audit.entries, 1)
+
+	// Tanpa field = tidak berubah; reset = kembali ke bawaan.
+	require.NoError(t, svc.SetClinical(ctx, by, ClinicalRequest{}))
+	assert.Equal(t, "Datang ke Poliklinik", *repo.anchor)
+	require.NoError(t, svc.SetClinical(ctx, by, ClinicalRequest{ResetPeriodAnchor: true, PeriodAnchor: ptr("Diabaikan")}))
+	assert.Nil(t, repo.anchor)
 }

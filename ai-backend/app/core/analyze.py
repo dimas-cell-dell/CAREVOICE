@@ -6,9 +6,8 @@ from dataclasses import dataclass
 from hashlib import sha256
 from itertools import pairwise
 from pathlib import Path
-from threading import Thread
 from time import monotonic
-from typing import Any, Protocol
+from typing import Any
 
 from pydantic import Field, ValidationError
 
@@ -21,9 +20,13 @@ from app.api.schemas import (
     Item,
     Section,
     SOAPSentence,
+    SummaryStatus,
 )
 from app.core.llm import LLMError
 from app.core.numbers import normalize_spoken
+from app.core.subjective import DEFAULT_ANCHOR, compose_subjective
+from app.core.summary import summarize
+from app.core.timing import AnalysisTimeout, Provider, generate_within
 from app.core.validate import (
     DRUGS,
     UNCERTAIN,
@@ -65,12 +68,6 @@ SECTION: dict[ClinicalField, Section] = {
 SECTIONS: tuple[Section, ...] = ("S", "O", "A", "P")
 # Jendela 20 segmen menurunkan recall validation 0,813 -> 0,771 (ADR 013); tetap 10.
 MAX_WINDOW_SEGMENTS = 10
-
-
-class Provider(Protocol):
-    def identify(self) -> str: ...
-    def generate(self, prompt: str, data: str, schema: dict[str, Any]) -> str: ...
-    def unload(self) -> None: ...
 
 
 class QuoteSelection(ClinicalStatement):
@@ -170,12 +167,17 @@ def extraction_schema(quotes: dict[str, Quote]) -> dict[str, Any]:
     return schema
 
 
-def compose_soap(items: list[Item]) -> list[SOAPSentence]:
+def compose_soap(items: list[Item], anchor: str = DEFAULT_ANCHOR) -> list[SOAPSentence]:
     rows: dict[Section, list[SOAPSentence]] = {section: [] for section in SECTIONS}
+    # S disusun per periode waktu (Revisi C); O, A, P tetap satu kalimat per butir.
+    rows["S"] = compose_subjective(items, anchor)
     for index, item in enumerate(items):
         if item.verdict == "ditolak" or set(item.reasons) & UNSUPPORTED_FACTS or not item.teks:
             continue
         section = SECTION[item.field]
+        if section == "S" or (item.field == "obat" and item.status == "dilaporkan_pasien"):
+            # Sudah masuk komposer S (obat laporan pasien = riwayat pengobatan).
+            continue
         if item.status == "direncanakan" and section == "O":
             section = "P"
         suspicion = item.field == "diagnosis" and (
@@ -209,7 +211,12 @@ def compose_soap(items: list[Item]) -> list[SOAPSentence]:
     ]
 
 
-def manual(model: str, attempts: int, version: str = PROMPT_VERSION) -> AnalyzeResult:
+def manual(
+    model: str,
+    attempts: int,
+    version: str = PROMPT_VERSION,
+    summary_status: SummaryStatus = "nonaktif",
+) -> AnalyzeResult:
     return AnalyzeResult(
         model=model,
         prompt_version=version,
@@ -222,6 +229,8 @@ def manual(model: str, attempts: int, version: str = PROMPT_VERSION) -> AnalyzeR
         codes=[],
         codes_error="",
         soap=[],
+        summary="",
+        summary_status=summary_status,
     )
 
 
@@ -290,35 +299,8 @@ def reanchor(
     return chosen if best is None else best[3]
 
 
-class AnalysisTimeout(Exception):
-    pass
-
-
 class WindowFailed(Exception):
     pass
-
-
-def generate_within(
-    provider: Provider, prompt: str, data: str, schema: dict[str, Any], seconds: float
-) -> str:
-    # Ollama yang menahan respons tidak boleh menggantung permintaan; utas dibiarkan selesai
-    # sendiri setelah batas waktu socket klien Ollama.
-    outcome: list[str | BaseException] = []
-
-    def run() -> None:
-        try:
-            outcome.append(provider.generate(prompt, data, schema))
-        except BaseException as error:
-            outcome.append(error)
-
-    worker = Thread(target=run, daemon=True)
-    worker.start()
-    worker.join(max(0.0, seconds))
-    if not outcome:
-        raise AnalysisTimeout
-    if isinstance(outcome[0], BaseException):
-        raise outcome[0]
-    return outcome[0]
 
 
 def analyze(
@@ -329,6 +311,7 @@ def analyze(
     budget_seconds: float = 780,
     prompt_name: str = "v1",
     parallel: int = 1,
+    with_summary: bool = False,
 ) -> AnalyzeResult:
     prompt, version = PROMPTS[prompt_name], PROMPT_VERSIONS[prompt_name]
     # Idempoten: transkrip yang sudah dinormalisasi oleh /transcribe tidak berubah.
@@ -336,7 +319,8 @@ def analyze(
         segments=[
             segment.model_copy(update={"text": normalize_spoken(segment.text)})
             for segment in request.segments
-        ]
+        ],
+        admission_label=request.admission_label,
     )
     segments = {segment.idx: segment for segment in request.segments}
     attempts = 0
@@ -393,8 +377,20 @@ def analyze(
         for found, used in outcomes:
             candidates.extend(found)
             attempts = max(attempts, used)
+        summary = ""
+        summary_status: SummaryStatus = "nonaktif"
+        if with_summary:
+            # Setelah ekstraksi dan sebelum model dilepas; kegagalan hanya mengosongkan ringkasan.
+            summary, summary_status = summarize(
+                request.segments, provider, lambda: budget_seconds - (monotonic() - started)
+            )
     except (WindowFailed, LLMError, AnalysisTimeout):
-        return manual(model, max([attempts, *tried]), version)
+        return manual(
+            model,
+            max([attempts, *tried]),
+            version,
+            "gagal" if with_summary else "nonaktif",
+        )
     finally:
         try:
             provider.unload()
@@ -424,5 +420,7 @@ def analyze(
         missed=omissions(items, request.segments),
         codes=[],
         codes_error="terminology_not_loaded",
-        soap=compose_soap(items),
+        soap=compose_soap(items, request.admission_label),
+        summary=summary,
+        summary_status=summary_status,
     )

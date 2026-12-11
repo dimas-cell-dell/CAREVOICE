@@ -74,3 +74,17 @@ def test_frontend_enums() -> None:
     kinds = re.search(r"^\s*kind\s+text\s+NOT NULL,\s*-- ([^\n]+)", table[1], re.M)
     assert kinds
     assert set(get_args(schemas.MissedKind)) == {value.strip() for value in kinds[1].split("|")}
+
+
+def test_summary_status_matches_migration_and_vue() -> None:
+    sql = (BACKEND / "migrations/000010_consult_summary.up.sql").read_text(encoding="utf-8")
+    check = re.search(r"transcript_summary_status_check\s+CHECK\s*\([^\n]+?\bIN\s*\(([^)]+)\)", sql)
+    assert check, "CHECK SQL transcript_summary_status_check tidak ditemukan"
+    statuses = set(get_args(schemas.SummaryStatus))
+    assert statuses == set(re.findall(r"'([^']+)'", check[1]))
+    domain = (BACKEND / "internal/features/consult/consult.domain.go").read_text(encoding="utf-8")
+    assert statuses == set(re.findall(r'^\s+Summary\w+\s+= "([^"]+)"', domain, re.M))
+    vue = (FRONTEND / "src/components/TranscriptSummary.vue").read_text(encoding="utf-8")
+    states = re.search(r"const STATE = \{(.*?)\};", vue, re.S)
+    assert states
+    assert statuses == set(re.findall(r"\b(\w+):", states[1]))

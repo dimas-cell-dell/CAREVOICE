@@ -27,10 +27,10 @@ Pasang FFmpeg pada `PATH`. Untuk GPU, pastikan proses Python dapat memuat cuBLAS
 
 ```powershell
 uv sync --locked --extra stt
-uv run --locked --extra stt python -m app.models --model large-v3-turbo
+uv run --locked --extra stt python -m app.models --model large-v3
 ```
 
-Unduhan hanya dilakukan oleh perintah `app.models` atau target `make models`. Set `AI_PROVIDER=local`, `STT_MODEL=large-v3-turbo`, dan `STT_MODEL_PATH` ke direktori snapshot yang dicetak. Jalankan dengan `uv run --locked --extra stt python -m app`. Mode lokal menyediakan transkrip nyata. Bawaan `ANALYSIS_PROVIDER=manual` membuka pengisian SOAP manual.
+Unduhan hanya dilakukan oleh perintah `app.models` atau target `make models`. Set `AI_PROVIDER=local`, `STT_MODEL=large-v3`, dan `STT_MODEL_PATH` ke direktori snapshot yang dicetak. Turbo boleh dipasang sebagai model pratinjau live lewat `STT_LIVE_MODEL` dan `STT_LIVE_MODEL_PATH` (lihat `.env.example`). Jalankan dengan `uv run --locked --extra stt python -m app`. Mode lokal menyediakan transkrip nyata. Bawaan `ANALYSIS_PROVIDER=manual` membuka pengisian SOAP manual.
 
 Untuk kontainer GPU, set `STT_MODEL_HOST_PATH` ke snapshot lokal yang sudah lengkap dan dapat dibaca UID 65532. Jalankan `docker compose -f compose.yaml -f compose.gpu.yaml up -d --build --wait` pada host dengan dukungan GPU NVIDIA pada Compose.
 

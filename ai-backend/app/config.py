@@ -14,13 +14,32 @@ class Settings(BaseSettings):
     api_host_port: int = Field(default=8000, ge=1, le=65535)
     ai_rate_per_minute: int = Field(default=240, ge=1)
     allow_remote_llm: bool = False
-    stt_model: Literal["large-v3-turbo", "large-v3"] = "large-v3-turbo"
+    # Model final dipakai transkrip unggahan (mode "") yang menjadi dasar SOAP. ADR 012/014.
+    stt_model: Literal["large-v3-turbo", "large-v3"] = "large-v3"
     stt_model_path: Path | None = None
+    # Model live opsional untuk mode "p", "1", dan "r" (hanya tampilan). Kosong = model final.
+    stt_live_model: Literal["large-v3-turbo", "large-v3"] | None = None
+    stt_live_model_path: Path | None = None
+    stt_live_final_beam: int = Field(default=1, ge=1, le=10)
     stt_model_cache: Path = Path(".local/models")
     stt_device: Literal["cuda", "cpu"] = "cuda"
     stt_compute_type: Literal["int8_float16", "int8"] = "int8_float16"
     stt_condition_previous: bool = True
     stt_split_sentences: bool = False
+    # v1 = daftar istilah lama untuk initial_prompt dan hotwords; v2 = kalimat alami + hotword
+    # berprioritas. v2 belum diukur pada GPU sehingga bukan bawaan.
+    stt_prompt: Literal["v1", "v2"] = "v1"
+    # Parameter dekoding transkrip final. Kosong = bawaan faster-whisper (perilaku lama).
+    stt_temperature: tuple[float, ...] | None = None
+    stt_compression_ratio_threshold: float | None = Field(default=None, gt=0)
+    stt_log_prob_threshold: float | None = None
+    stt_no_speech_threshold: float | None = Field(default=None, ge=0, le=1)
+    stt_repetition_penalty: float | None = Field(default=None, ge=1, le=2)
+    stt_no_repeat_ngram_size: int | None = Field(default=None, ge=0, le=10)
+    # Parameter VAD Silero untuk semua mode. Kosong = bawaan faster-whisper.
+    stt_vad_threshold: float | None = Field(default=None, gt=0, lt=1)
+    stt_vad_min_silence_ms: int | None = Field(default=None, ge=0, le=10000)
+    stt_vad_speech_pad_ms: int | None = Field(default=None, ge=0, le=2000)
     stt_ffmpeg: str = "ffmpeg"
     stt_scratch: Path | None = None
     analysis_provider: Literal["manual", "ollama"] = "manual"
@@ -29,6 +48,8 @@ class Settings(BaseSettings):
     analysis_budget_seconds: float = Field(default=780, ge=5, le=1000)
     extract_prompt: Literal["v1", "v2"] = "v1"
     analysis_parallel: int = Field(default=1, ge=1, le=4)
+    # Ringkasan transkrip (Revisi B) memakai LLM yang sama setelah ekstraksi.
+    analysis_summary: bool = True
     ollama_executable: str = "ollama"
     terminology_database: Path | None = None
     terminology_embedding_model: str = "bge-m3:latest"
@@ -75,6 +96,17 @@ class Settings(BaseSettings):
     def validate_local_stt(self) -> Self:
         if self.ai_provider == "local" and self.stt_model_path is None:
             raise ValueError("STT_MODEL_PATH wajib diisi untuk penyedia lokal")
+        if (self.stt_live_model is None) != (self.stt_live_model_path is None):
+            raise ValueError(
+                "STT_LIVE_MODEL dan STT_LIVE_MODEL_PATH diisi bersama atau dikosongkan"
+            )
+        for label, path in (
+            (self.stt_model, self.stt_model_path),
+            (self.stt_live_model, self.stt_live_model_path),
+        ):
+            # Cegah label large-v3 menempel pada bobot turbo (laporan dan audit jadi keliru).
+            if label == "large-v3" and path is not None and "turbo" in str(path).casefold():
+                raise ValueError("Label model large-v3 tidak cocok dengan direktori bobot turbo")
         if self.stt_device == "cpu" and self.stt_compute_type != "int8":
             raise ValueError("CPU memerlukan STT_COMPUTE_TYPE=int8")
         return self

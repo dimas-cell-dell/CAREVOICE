@@ -11,9 +11,9 @@ const cur = ref(""), next = ref(""), again = ref(""), show = ref(false), busy = 
 
 onMounted(async () => { try { auth.me = await api("/me"); } catch { /* data lama tetap tampil */ } });
 
-const tooShort = computed(() => next.value.length > 0 && next.value.length < 10);
+const tooShort = computed(() => next.value.length > 0 && next.value.length < 5);
 const mismatch = computed(() => again.value.length > 0 && next.value !== again.value);
-const canSave = computed(() => cur.value && next.value.length >= 10 && next.value === again.value && !busy.value);
+const canSave = computed(() => cur.value && next.value.length >= 5 && next.value === again.value && !busy.value);
 
 async function save() {
   err.value = ""; ok.value = false; busy.value = true;
@@ -48,13 +48,13 @@ async function save() {
     </section>
 
     <form class="card adm-card" @submit.prevent="save">
-      <div class="adm-head"><div><h2 class="h2">Ganti kata sandi</h2><p>Minimal 10 karakter. Setelah diganti, Anda keluar dari semua perangkat dan masuk lagi dengan kata sandi baru.</p></div></div>
+      <div class="adm-head"><div><h2 class="h2">Ganti kata sandi</h2><p>Minimal 5 karakter. Setelah diganti, Anda keluar dari semua perangkat dan masuk lagi dengan kata sandi baru.</p></div></div>
       <div class="adm-form">
         <div class="field adm-full"><label for="pw0">Kata sandi saat ini</label>
           <input id="pw0" v-model="cur" class="input" :type="show ? 'text' : 'password'" autocomplete="current-password" required /></div>
         <div class="field"><label for="pw1">Kata sandi baru</label>
           <input id="pw1" v-model="next" class="input" :type="show ? 'text' : 'password'" autocomplete="new-password" required />
-          <span v-if="tooShort" class="adm-hint" style="color: var(--danger)">Minimal 10 karakter.</span></div>
+          <span v-if="tooShort" class="adm-hint" style="color: var(--danger)">Minimal 5 karakter.</span></div>
         <div class="field"><label for="pw2">Ulangi kata sandi baru</label>
           <input id="pw2" v-model="again" class="input" :type="show ? 'text' : 'password'" autocomplete="new-password" required />
           <span v-if="mismatch" class="adm-hint" style="color: var(--danger)">Tidak sama dengan kata sandi baru.</span></div>

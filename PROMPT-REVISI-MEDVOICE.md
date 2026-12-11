@@ -1,6 +1,6 @@
-# PROMPT REVISI MEDVOICE — STT lebih tajam, ringkasan transkrip, Subjektif gaya referensi
+# PROMPT REVISI MEDVOICE — STT lebih tajam, ringkasan transkrip, Subjektif gaya referensi, filter tanggal riwayat sesi
 
-> Tempel seluruh isi file ini sebagai instruksi awal ke agen pengembang (Claude Code) dengan folder kerja `MEDVOICE/` yang berisi `FE-MEDVOICE`, `BE-MEDVOICE`, dan `ai-backend`.
+> Tempel seluruh isi file ini sebagai instruksi awal ke agen pengembang (Claude Code) dengan folder kerja `MEDVOICE/` (monorepo) yang berisi `FE-MEDVOICE`, `BE-MEDVOICE`, dan `ai-backend`.
 
 ---
 
@@ -8,11 +8,12 @@
 
 Kamu adalah insinyur senior lintas-stack (Vue 3, Go/Gin/pgx, Python/FastAPI) yang merevisi **MedVoice**, sistem dokumentasi klinis berbasis suara: dokter dan pasien bicara, sistem membuat transkrip, mengekstrak butir klinis berbukti, lalu menyusun draf SOAP yang ditinjau dokter sebelum dikirim ke SIMRS.
 
-Kerjakan tiga revisi sekaligus, **dalam urutan A → B → C**, dan jangan melompat:
+Kerjakan empat revisi, **dalam urutan A → B → C → D**, dan jangan melompat:
 
 - **A.** Perbaiki dan pertajam penangkapan *voice-to-text* (STT).
 - **B.** Tambahkan **ringkasan (summary)** pada tab Transkrip.
 - **C.** Ubah hasil **Subjektif (S)** pada SOAP supaya bentuknya sama dengan chat referensi (lihat §3).
+- **D.** Tambahkan **filter tanggal** pada halaman **Riwayat Sesi** (lihat §5A). Revisi ini kecil dan independen dari A–C; boleh dikerjakan lebih dulu bila ingin hasil cepat, asalkan tetap dalam satu perubahan yang menyentuh BE dan FE (aturan monorepo).
 
 Aturan kerja:
 
@@ -34,6 +35,8 @@ Aturan kerja:
 | `FE-MEDVOICE` (Vue 3 + Vite) | Rekam, antrean, tinjau hasil, setujui dan kirim | Tampilan hasil di `src/views/ResultPanel.vue`. Tangkap audio di `src/live/`. |
 
 Alur: **FE** merekam audio dua kanal (dokter dan pasien) → **BE** `consult.pipeline.go` memanggil `ai.Transcribe` per kanal, menggabungkan segmen menurut waktu mulai, lalu `ai.Analyze` → **ai-backend** `analyze.py` mengekstrak butir, memvalidasi, `compose_soap` → BE menyimpan lewat `SaveAnalysis` → FE menampilkan di `ResultPanel.vue` (tab Transkrip, Info Klinis, SOAP, Kode, Jejak Sesi).
+
+**Aturan monorepo** (dari `CLAUDE.md` di akar `MEDVOICE/`, mengikat): satu repo, tiga bagian; nama folder `FE-MEDVOICE/`, `BE-MEDVOICE/`, `ai-backend/` dipakai langsung oleh tes kontrak (`ai-backend/tests/test_contract.py`), e2e, dan skrip demo, **jangan diganti**. Menjalankan semuanya di Windows: `.\dev.ps1` (matikan `.\stop.ps1`); data runtime di `%LOCALAPPDATA%\medvoice-dev`. CI di `.github/workflows/{fe,be,ai}.yml` dengan filter path. **Perubahan kontrak BE ↔ ai-backend dikerjakan dalam satu perubahan yang menyentuh kedua sisi beserta komponen Vue terkait.** Jangan commit atau push tanpa diminta.
 
 ### 1.2 Kondisi STT saat ini (fakta dari `app/core/stt.py` dan `config.py`)
 
@@ -256,11 +259,55 @@ Ringkasan muncul untuk sesi baru dengan ringkasan yang setia pada transkrip (tid
 
 ---
 
+## 5A. REVISI D — Filter tanggal pada Riwayat Sesi
+
+### 5A.1 Kondisi saat ini (fakta dari kode)
+
+- **FE** `FE-MEDVOICE/src/views/HistoryView.vue`: bilah filter berisi kotak cari (`q`, debounce 300 ms) dan dropdown **Status**; tombol **Ekspor CSV**. `load()` memanggil `GET /sessions?limit=8&offset=…&q=…&status=…`. Halaman 8 baris (`PAGE = 8`), `watch([status, page], load)`, `q` juga dibaca dari `route.query.q`. Kolom tabel: WAKTU (`dateShort(created_at)`), PASIEN, KODE ICD-10, DURASI REKAM, STATUS. `format.js` punya `dateShort` (id-ID).
+- **BE** rute `authed.GET("/sessions", user, read, h.ListSessions)` di `consult.route.go`. Handler `consult.handler.go:483` meneruskan `q`, `status`, `limit`, `offset`. Service `ListSessions` (`consult.service.go:799`) memvalidasi `status` terhadap `SessionStatuses`, memanggil `Repo.ListSessions(ctx, userID, status)` yang mengambil **semua** sesi milik dokter itu (`ORDER BY s.created_at DESC`), lalu **memfilter `q` dan memotong halaman di memori Go** (nama pasien dicari lewat adapter SIMRS per baris). `Total` = jumlah setelah filter `q`.
+- Zona waktu rumah sakit: `TIMEZONE` (bawaan `Asia/Jakarta`) di `internal/pkg/config/config.go`; `DoctorStats` sudah memakai pola `(created_at AT TIME ZONE $2)::date` untuk "hari ini".
+- Respons: `SessionListResponse{Total, Items}`; item `SessionSummaryResponse` punya `CreatedAt`.
+
+### 5A.2 Perilaku yang diinginkan
+
+1. Tambahkan **filter rentang tanggal** pada bilah filter Riwayat Sesi: **Dari tanggal** dan **Sampai tanggal** (boleh salah satu saja), plus **pintasan cepat**: *Hari ini*, *7 hari terakhir*, *30 hari terakhir*, *Bulan ini*, dan tombol **Reset** (hapus filter tanggal). Pintasan yang aktif ditandai.
+2. Filter bekerja pada **tanggal pembuatan sesi (`created_at`)**, dihitung dalam **zona waktu rumah sakit** (`TIMEZONE`), bukan UTC dan bukan zona browser. Batas bawah inklusif pada 00:00 hari "dari"; batas atas inklusif sampai akhir hari "sampai" (pakai batas eksklusif 00:00 hari berikutnya agar tidak ada sesi pukul 23:59 yang hilang). Tanggal dikirim sebagai `YYYY-MM-DD`.
+3. Filter **dapat digabung** dengan `q` dan `status`. Mengubah filter tanggal mengembalikan `page` ke 1. Teks "Menampilkan X–Y dari Z sesi" dan `total` mencerminkan hasil terfilter.
+4. **Validasi:** "dari" tidak boleh setelah "sampai" (tampilkan pesan Indonesia yang jelas di FE dan kembalikan galat `400` berkode, mis. `CONSULT_INVALID_DATE_RANGE`, dari BE); format tanggal salah ditolak, jangan jatuh diam-diam ke "tanpa filter". Batasi rentang maksimal yang wajar bila perlu (mis. 366 hari) dan jelaskan alasannya.
+5. **Keadaan kosong** yang tepat: bila filter aktif dan tidak ada hasil, tampilkan "Tidak ada sesi pada rentang tanggal ini" dengan tombol "Reset filter", bukan "Belum ada sesi yang cocok." yang menyesatkan.
+6. **Persisten di URL**: simpan `from`, `to` (juga `status` bila murah) di `route.query` seperti `q` agar tautan, tombol back, dan muat ulang mempertahankan filter. Hormati `route.query` saat mount.
+7. **Ekspor CSV** saat ini hanya mengekspor halaman yang tampil (maks 8 baris). Bila filter tanggal aktif, pengguna akan mengira ekspor mencakup seluruh hasil. Putuskan (lihat §7): (a) ekspor seluruh hasil terfilter lewat permintaan berhalaman/ekspor khusus, atau (b) pertahankan perilaku lama tetapi beri label jelas "Ekspor halaman ini". *Usulan bawaan:* (a), dengan batas baris yang wajar.
+
+### 5A.3 Implementasi
+
+**BE-MEDVOICE (Go), fitur `consult`**
+- Handler `ListSessions`: baca query `from` dan `to` (`YYYY-MM-DD`), kirim ke service. Anotasi swag diperbarui, lalu `make swag`.
+- Service `ListSessions`: parse tanggal dengan zona waktu rumah sakit (cari bagaimana `Location` tersedia di service, mis. dipakai oleh `DoctorStats`/antrean; **jangan menambah `os.Getenv` di luar `internal/pkg/config`**). Validasi urutan dan format; kembalikan `apperror` dengan kode `FEATURE_REASON` dan pesan Indonesia. Tanda tangan `ListSessions` bertambah parameter (mis. struct filter `SessionFilter{Status, From, To *time.Time}` supaya tidak menambah argumen posisional lagi); perbarui antarmuka repository, fake repo di tes, dan semua pemanggil.
+- Repository `ListSessions`: dorong filter ke **SQL**, bukan memori: `AND ($3::timestamptz IS NULL OR s.created_at >= $3) AND ($4::timestamptz IS NULL OR s.created_at < $4)` dengan batas yang sudah dihitung di zona RS. Ini juga **mengurangi pencarian pasien SIMRS per baris** karena baris di luar rentang tak pernah sampai ke `PatientOf`. Pertahankan `ORDER BY s.created_at DESC`.
+- Pertimbangkan indeks `(user_id, created_at DESC)` pada `consult.session` bila belum ada (periksa `000003_create_consult.up.sql` dan migrasi sesudahnya). Bila perlu, tambah migrasi baru (`NNNNNN_…` berurutan; **jangan edit migrasi lama**). Bila indeks sudah ada atau tabel kecil, katakan tidak perlu dan alasannya.
+- Pagination: saat ini `q` dipotong di memori sehingga `total` benar hanya setelah semua baris dimuat. Jangan memperburuk; bila kamu memindahkan paginasi ke SQL untuk kasus tanpa `q`, pastikan hasil dan `total` identik dengan perilaku lama (tes pembanding).
+- Tes unit service (fake repo): rentang valid, hanya "dari", hanya "sampai", terbalik (galat), format salah (galat), gabungan dengan `status` dan `q`, **batas tengah malam** pada zona `Asia/Jakarta` (sesi 23:59 dan 00:00), dan dua zona berbeda. Tes integrasi (`-tags integration`) untuk kueri SQL bila PostgreSQL tersedia.
+
+**FE-MEDVOICE (Vue), `HistoryView.vue`**
+- Tambahkan dua `<input type="date">` (label terlihat, `aria-label`), atau komponen pemilih rentang kecil `src/components/DateRange.vue` bila dipakai ulang (mis. oleh `AdminVisits.vue`/`AuditLog.vue` yang kemungkinan butuh hal sama; **periksa dulu apakah sudah ada pola filter tanggal di sana dan pakai ulang**). Pintasan cepat sebagai deretan tombol kecil; tombol Reset.
+- Hitung pintasan dengan **tanggal lokal RS**, bukan `toISOString()` (itu UTC dan bisa meleset sehari di Asia/Jakarta). Tambahkan helper di `format.js` (mis. `ymd(date)` memakai komponen tanggal lokal) dan tes kecil bila ada pola tes FE.
+- Hubungkan ke `load()` lewat `URLSearchParams` (`from`, `to`); `watch([status, page, from, to], load)`; ubah tanggal → `page = 1`; sinkronkan dengan `route.query` (replace, bukan push, agar riwayat browser tidak penuh).
+- Kunci `min`/`max` pada input (dari ≤ sampai; sampai tidak melewati hari ini) agar input tak valid dicegah sebelum dikirim.
+- Tata letak: bilah `.bar` sudah `flex-wrap`; pastikan rapi di lebar sempit (tabel punya `min-width: 720px` dan `overflow-x`). Pakai token `tokens.css`, tinggi kontrol 40 px seperti `.srch`/`.sel`. Fokus keyboard dan kontras memenuhi aksesibilitas.
+- Perbarui `csv()` sesuai keputusan §7.7 dan teks keadaan kosong.
+- Tampilkan ringkasan filter aktif (mis. "12–18 Des 2026") di dekat jumlah hasil bila membantu.
+
+### 5A.4 Kriteria selesai D
+
+Memilih rentang tanggal mengubah daftar dan total dengan benar di zona RS (termasuk sesi dekat tengah malam), kombinasi dengan cari dan status berfungsi, tautan/muat-ulang mempertahankan filter, rentang terbalik/format salah ditolak dengan pesan jelas, ekspor CSV sesuai keputusan, tes BE (`go vet`, `go test -race`) dan build/tes FE hijau, swagger diperbarui, dan tidak ada isi pasien di log.
+
+---
+
 ## 6. Urutan eksekusi dan penyerahan
 
 1. Baca file yang disebut (§1.2, §1.3, §2.2, §4.2, §5.2). Tambahan yang belum diperiksa dan wajib dibaca: `app/core/validate.py`, `app/core/lexicon.py`, `app/core/numbers.py`, `app/core/llm.py`, `app/core/fake.py`, `app/lexicon/*.json`, `app/prompts/extract_v1.md`, `eval/run_stt.py`, `eval/run_eval30.py`, `eval/thresholds.yaml`, `docs/KEPUTUSAN.md`, `docs/VALIDASI.md`, `BE-MEDVOICE/internal/pkg/aiclient/aiclient.go`, `consult.service.go`, `consult.repository.go`, `consult.dto.go`, migrasi `000003`, `FE-MEDVOICE/src/live/devices.js`, `useRecording.js`, `detector.js`, `src/components/ClinicalItems.vue`, `src/fields.js`, `src/views/SubmittedPanel.vue`.
 2. Jalankan baseline (tes dan eval) dan simpan angkanya.
-3. Kerjakan **A**, ukur, catat. Lalu **B**. Lalu **C** (paling berisiko; butuh perubahan kontrak lintas tiga repo).
+3. Kerjakan **A**, ukur, catat. Lalu **B**. Lalu **C** (paling berisiko; butuh perubahan kontrak lintas tiga bagian). Lalu **D** (filter tanggal; kecil dan terisolasi di `consult` BE dan `HistoryView.vue`, boleh didahulukan). Tiap revisi menjadi perubahan terpisah yang bisa ditinjau sendiri; CI memakai filter path (`fe.yml`, `be.yml`, `ai.yml`), jadi pastikan perubahan lintas bagian lulus ketiganya.
 4. Kontrak lintas repo diubah **dalam satu urutan konsisten**: Python (`schemas.py`) → Go (`aiclient.go`, migrasi, DTO, `make swag`) → Vue. Jalankan tes tiap repo setelah tiap lapisan.
 5. Jalankan: `make lint typecheck test` (ai-backend), `gofmt -l cmd internal`, `go vet ./...`, `go test -race ./...` (BE), tes dan build FE. Tes integrasi bila PostgreSQL tersedia; bila tidak, katakan apa yang belum dijalankan.
 6. Perbarui `ai-backend/docs/PROGRESS.md` (hasil, angka sebelum/sesudah, batas verifikasi), `docs/KEPUTUSAN.md` (ADR baru untuk: model STT final, struktur S berperiode, ringkasan), `MODEL-CARD.md`, dan README bila perintah berubah. Dokumentasi berbahasa Indonesia.
@@ -275,6 +322,9 @@ Ringkasan muncul untuk sesi baru dengan ringkasan yang setia pada transkrip (tid
 3. **Ringkasan** boleh disunting dokter atau hanya-baca? *Usulan bawaan:* hanya-baca, bisa disalin.
 4. **SOAP ke SIMRS.** Format S yang dikirim: satu teks bersambung dengan judul periode, atau tetap daftar kalimat? Periksa kebutuhan SIMRS tujuan.
 5. **Referensi penuh.** Apakah kesepuluh kasus di chat referensi boleh dijadikan fixture uji (data fiktif)?
+6. **Filter tanggal pada kolom apa.** Usulan bawaan: `created_at` (kapan sesi dibuat, sama dengan kolom WAKTU di tabel). Alternatif: tanggal kunjungan dari SIMRS. Pilih satu dan samakan dengan label kolom.
+7. **Ekspor CSV saat filter aktif.** Ekspor seluruh hasil terfilter (usulan bawaan, dengan batas baris) atau tetap hanya halaman yang tampil dengan label "Ekspor halaman ini"?
+8. **Rentang maksimal** filter tanggal (usulan: 366 hari) dan apakah pintasan "Bulan ini" dan "30 hari terakhir" perlu keduanya.
 
 ---
 
@@ -285,4 +335,6 @@ Ringkasan muncul untuk sesi baru dengan ringkasan yang setia pada transkrip (tid
 - Jangan mencatat isi transkrip, ringkasan, SOAP, atau audio di log, audit, pesan galat, atau telemetri.
 - Jangan mengirim data ke layanan jarak jauh; LLM dan STT tetap lokal (`allow_remote_llm` tetap tidak diizinkan).
 - Jangan mengedit migrasi lama, jangan melonggarkan atau menghapus tes agar hijau, jangan commit atau push tanpa izin.
+- Jangan mengganti nama folder `FE-MEDVOICE/`, `BE-MEDVOICE/`, `ai-backend/`.
+- Filter tanggal: jangan menghitung batas hari dengan `toISOString()` atau zona browser; jangan menambah `os.Getenv` di luar `internal/pkg/config`; jangan mencatat nama/RM pasien atau parameter pencarian di log.
 - Bila ada konflik antara prompt ini dan `CLAUDE.md` tiap repo, `CLAUDE.md` yang menang.

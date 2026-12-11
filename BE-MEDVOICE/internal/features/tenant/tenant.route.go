@@ -23,6 +23,7 @@ func RegisterRoutes(authed *gin.RouterGroup, h *Handler) {
 	settings.GET("", h.Settings)
 	settings.PUT("/privacy", h.SetPrivacy)
 	settings.PUT("/security", h.SetSecurity)
+	settings.PUT("/clinical", h.SetClinical)
 	settings.POST("/purge", h.Purge)
 
 	platform := authed.Group("/platform", middleware.RequirePermission(middleware.PermHospitalManage))

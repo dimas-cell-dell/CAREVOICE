@@ -39,6 +39,9 @@ CodeReason = Literal[
 ]
 Section = Literal["S", "O", "A", "P"]
 ModelState = Literal["loaded", "unloaded", "loading", "error"]
+# ok: ringkasan lolos pagar bukti; kosong: percakapan terlalu pendek; gagal: LLM gagal atau
+# ringkasan memuat fakta di luar transkrip; nonaktif: tidak ada LLM atau fitur dimatikan.
+SummaryStatus = Literal["ok", "kosong", "gagal", "nonaktif"]
 
 
 class Contract(BaseModel):
@@ -71,6 +74,10 @@ class TranscribeResult(Contract):
 
 class AnalyzeRequest(Contract):
     segments: list[AnalyzeSegment] = Field(min_length=1, max_length=5000)
+    # Jangkar judul periode S per rumah sakit: "Hari {label}", "3 Hari Sebelum {label}".
+    admission_label: str = Field(
+        default="Masuk Rumah Sakit", min_length=3, max_length=60, pattern=r"^[A-Za-z][A-Za-z ]*$"
+    )
 
     @model_validator(mode="after")
     def validate_indexes(self) -> Self:
@@ -130,6 +137,9 @@ class SOAPSentence(Contract):
     evidence_item_indexes: list[int]
     is_ai_suspicion: bool = False
     flagged: bool = False
+    # Hanya seksi S: judul periode ("3 Hari Sebelum Masuk Rumah Sakit") dan urutannya (0 = terlama).
+    period_label: str = Field(default="", max_length=80)
+    period_order: int = Field(default=0, ge=0, le=50)
 
 
 class AnalyzeResult(Contract):
@@ -144,6 +154,9 @@ class AnalyzeResult(Contract):
     codes: list[CodeSuggestion]
     codes_error: str
     soap: list[SOAPSentence]
+    # Ringkasan bantu-baca; bukan bagian SOAP dan tidak dikirim ke SIMRS.
+    summary: str = Field(default="", max_length=3000)
+    summary_status: SummaryStatus = "nonaktif"
 
 
 class ModelStatus(Contract):

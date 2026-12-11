@@ -62,7 +62,7 @@ type Service interface {
 	AuthorizeLive(ctx context.Context, p middleware.Principal, id uuid.UUID) error
 	SearchCodes(ctx context.Context, system, q string, limit int) ([]aiclient.CodeRef, error)
 	Queue(ctx context.Context, p middleware.Principal) (QueueResponse, error)
-	ListSessions(ctx context.Context, p middleware.Principal, q, status string, limit, offset int) (SessionListResponse, error)
+	ListSessions(ctx context.Context, p middleware.Principal, in ListSessionsQuery) (SessionListResponse, error)
 	ListSubmissions(ctx context.Context, p middleware.Principal, status string, limit, offset int) (SubmissionListResponse, error)
 	RetrySubmission(ctx context.Context, p middleware.Principal, subID uuid.UUID) (RetryResponse, error)
 
@@ -284,7 +284,7 @@ func (s *service) Review(ctx context.Context, p middleware.Principal, id uuid.UU
 	if err != nil {
 		return ReviewResponse{}, err
 	}
-	out := ReviewResponse{Session: head, Transcript: TranscriptResponse{Segments: []SegmentResponse{}}, Items: []ItemResponse{}, Missed: []MissedResponse{},
+	out := ReviewResponse{Session: head, Transcript: TranscriptResponse{Segments: []SegmentResponse{}, SummaryStatus: SummaryOff}, Items: []ItemResponse{}, Missed: []MissedResponse{},
 		Codes: []CodeResponse{}, Notices: []string{}, JobErrors: map[string]string{}}
 	for _, j := range head.Jobs {
 		if j.ErrorCode != "" {
@@ -298,6 +298,7 @@ func (s *service) Review(ctx context.Context, p middleware.Principal, id uuid.UU
 	if tr != nil {
 		out.Transcript.IsEmpty = tr.IsEmpty
 		if tr.PurgedAt == nil {
+			out.Transcript.Summary, out.Transcript.SummaryStatus = summaryFrom(tr.Summary, tr.SummaryStatus)
 			segs, err := s.Repo.Segments(ctx, tr.ID)
 			if err != nil {
 				return ReviewResponse{}, err
@@ -409,6 +410,10 @@ func (s *service) SaveSOAP(ctx context.Context, p middleware.Principal, id uuid.
 		}
 		for n, sr := range rows {
 			sn := Sentence{Section: section, Idx: n, Text: sr.Text, Origin: "dokter_baru", EvidenceItemIDs: []uuid.UUID{}}
+			if section == "S" && sr.Text != EmptyText {
+				// Pengelompokan periode ikut disimpan agar suntingan dokter tidak meratakan S.
+				sn.PeriodLabel, sn.PeriodOrder = strings.TrimSpace(sr.PeriodLabel), min(max(sr.PeriodOrder, 0), MaxPeriodOrder)
+			}
 			oldID, _ := uuid.Parse(sr.ID)
 			if old, ok := prev[oldID]; ok && old.Section == section {
 				kept[oldID] = true
@@ -553,10 +558,9 @@ func (s *service) doSubmit(ctx context.Context, p middleware.Principal, sess Ses
 		return simrs.SubmitResult{}, uuid.Nil, err
 	}
 	payload := simrs.SOAPPayload{S: []string{}, O: []string{}, A: []string{}, P: []string{}, Codes: []simrs.Code{}}
+	payload.S = SubjectiveBlocks(note.Sentences)
 	for _, sn := range note.Sentences {
 		switch sn.Section {
-		case "S":
-			payload.S = append(payload.S, sn.Text)
 		case "O":
 			payload.O = append(payload.O, sn.Text)
 		case "A":
@@ -795,41 +799,119 @@ func (s *service) Queue(ctx context.Context, p middleware.Principal) (QueueRespo
 	return out, nil
 }
 
-// ListSessions: riwayat sesi milik dokter ini (terbaru dulu). q mencocokkan no. rawat atau nama pasien dari SIMRS.
-func (s *service) ListSessions(ctx context.Context, p middleware.Principal, q, status string, limit, offset int) (SessionListResponse, error) {
-	if status != "" && !slices.Contains(SessionStatuses, status) {
+// Batas riwayat sesi: halaman biasa memakai limit kecil; ekspor CSV meminta seluruh hasil terfilter sampai
+// SessionListMaxLimit baris dalam satu permintaan. MaxDateRangeDays membatasi rentang tanggal (satu tahun kabisat)
+// supaya satu permintaan tidak memindai seluruh riwayat bertahun-tahun.
+const (
+	SessionListDefaultLimit = 8
+	SessionListMaxLimit     = 1000
+	MaxDateRangeDays        = 366
+)
+
+// ListSessionsQuery: parameter GET /sessions. From/To berformat YYYY-MM-DD dan dihitung di zona waktu RS (TIMEZONE).
+type ListSessionsQuery struct {
+	Q, Status, From, To string
+	Limit, Offset       int
+}
+
+// sessionFilter mengubah tanggal dari/sampai menjadi batas waktu di zona RS: From = 00:00 hari "dari" (inklusif),
+// To = 00:00 hari setelah "sampai" (eksklusif) agar sesi pukul 23:59 tetap ikut.
+func sessionFilter(in ListSessionsQuery, loc *time.Location) (SessionFilter, error) {
+	f := SessionFilter{Status: in.Status}
+	parse := func(v string) (*time.Time, error) {
+		if v = strings.TrimSpace(v); v == "" {
+			return nil, nil
+		}
+		d, err := time.ParseInLocation("2006-01-02", v, loc)
+		if err != nil {
+			return nil, ErrInvalidDate
+		}
+		return &d, nil
+	}
+	from, err := parse(in.From)
+	if err != nil {
+		return f, err
+	}
+	to, err := parse(in.To)
+	if err != nil {
+		return f, err
+	}
+	if from != nil && to != nil {
+		if from.After(*to) {
+			return f, ErrInvalidDateRange
+		}
+		// Selisih dihitung per tanggal kalender (bukan jam), aman terhadap perubahan jam musim panas di zona lain.
+		days := 1
+		for d := *from; d.Before(*to); d = d.AddDate(0, 0, 1) {
+			if days++; days > MaxDateRangeDays {
+				return f, ErrDateRangeTooLong
+			}
+		}
+	}
+	f.From = from
+	if to != nil {
+		end := to.AddDate(0, 0, 1)
+		f.To = &end
+	}
+	return f, nil
+}
+
+// ListSessions: riwayat sesi milik dokter ini (terbaru dulu). q mencocokkan no. rawat atau nama pasien dari SIMRS;
+// status dan rentang tanggal disaring di SQL.
+func (s *service) ListSessions(ctx context.Context, p middleware.Principal, in ListSessionsQuery) (SessionListResponse, error) {
+	if in.Status != "" && !slices.Contains(SessionStatuses, in.Status) {
 		return SessionListResponse{}, ErrInvalidStatus
 	}
+	filter, err := sessionFilter(in, s.Settings.Location)
+	if err != nil {
+		return SessionListResponse{}, err
+	}
+	limit := in.Limit
 	if limit < 1 {
-		limit = 8
+		limit = SessionListDefaultLimit
 	}
-	if limit > 50 {
-		limit = 50
-	}
-	offset = max(offset, 0)
-	rows, err := s.Repo.ListSessions(ctx, p.UserID, status)
+	limit = min(limit, SessionListMaxLimit)
+	offset := max(in.Offset, 0)
+	rows, err := s.Repo.ListSessions(ctx, p.UserID, filter)
 	if err != nil {
 		return SessionListResponse{}, err
 	}
 	adapter, _ := s.Adapters.Get(p.Adapter)
-	needle := strings.ToLower(strings.TrimSpace(q))
-	all := make([]SessionSummaryResponse, 0, len(rows))
-	for _, r := range rows {
-		var pat *simrs.Patient
-		if adapter != nil {
-			pat = simrs.PatientOf(simrs.WithClient(ctx, p.ClientID), adapter, r.NoRawat)
+	needle := strings.ToLower(strings.TrimSpace(in.Q))
+	patientOf := func(noRawat string) *simrs.Patient {
+		if adapter == nil {
+			return nil
 		}
-		if needle != "" && !strings.Contains(strings.ToLower(r.NoRawat), needle) && (pat == nil || !strings.Contains(strings.ToLower(pat.Name+" "+pat.RM), needle)) {
-			continue
-		}
-		item := SessionSummaryResponse{ID: r.ID, NoRawat: r.NoRawat, Status: r.Status, CreatedAt: r.CreatedAt, ICD10: r.ICD10, Patient: pat}
+		return simrs.PatientOf(simrs.WithClient(ctx, p.ClientID), adapter, noRawat)
+	}
+	item := func(r SessionSummary, pat *simrs.Patient) SessionSummaryResponse {
+		it := SessionSummaryResponse{ID: r.ID, NoRawat: r.NoRawat, Status: r.Status, CreatedAt: r.CreatedAt, ICD10: r.ICD10, Patient: pat}
 		if r.FinishedAt != nil {
 			d := int(r.FinishedAt.Sub(r.StartedAt).Seconds() + 0.5)
-			item.DurationS = &d
+			it.DurationS = &d
 		}
-		all = append(all, item)
+		return it
 	}
-	out := SessionListResponse{Total: len(all), Items: []SessionSummaryResponse{}}
+	out := SessionListResponse{Items: []SessionSummaryResponse{}, Today: s.now().In(s.Settings.Location).Format("2006-01-02")}
+	if needle == "" {
+		// Tanpa pencarian: total = jumlah baris SQL, dan data pasien SIMRS hanya dicari untuk baris halaman ini.
+		out.Total = len(rows)
+		if offset < len(rows) {
+			for _, r := range rows[offset:min(offset+limit, len(rows))] {
+				out.Items = append(out.Items, item(r, patientOf(r.NoRawat)))
+			}
+		}
+		return out, nil
+	}
+	all := make([]SessionSummaryResponse, 0, len(rows))
+	for _, r := range rows {
+		pat := patientOf(r.NoRawat)
+		if !strings.Contains(strings.ToLower(r.NoRawat), needle) && (pat == nil || !strings.Contains(strings.ToLower(pat.Name+" "+pat.RM), needle)) {
+			continue
+		}
+		all = append(all, item(r, pat))
+	}
+	out.Total = len(all)
 	if offset < len(all) {
 		out.Items = all[offset:min(offset+limit, len(all))]
 	}

@@ -23,9 +23,11 @@ export function useRecording(sessionId) {
   const dual = ref(false);
   const noSpeech = ref(false);         // >8 dtk merekam tetapi belum ada suara terdeteksi (mikrofon bisu/terlalu jauh/salah perangkat)
   const canRetry = ref(false);         // unggahan gagal tetapi rekaman masih di memori
+  const inputQuality = ref("ok");     // ok | clipping | pelan (terburuk dari semua kanal; hanya peringatan)
 
   let sources = [], streams = [], recorders = [], parts = [], sock = null;
   let active = {};                       // ch -> {id,startMs} ucapan yang sedang berjalan
+  let quality = [];                      // ch -> keadaan kualitas input
   let spoke = false, tick = null, sweep = null, lvTimer = null, lastRms = 0, t0 = 0, acc = 0;
 
   const byKey = (ch, id) => bubbles.value.find((b) => b.ch === ch && b.id === id);
@@ -76,6 +78,10 @@ export function useRecording(sessionId) {
     for (let ch = 0; ch < streams.length; ch++) {
       sources.push(await openSource(streams[ch], {
         onLevel: (r) => { if (r > lastRms) lastRms = r; },
+        onQuality: (q) => {
+          quality[ch] = q;
+          inputQuality.value = quality.includes("clipping") ? "clipping" : quality.includes("pelan") ? "pelan" : "ok";
+        },
         onStart: ({ id, startMs }) => {
           spoke = true; noSpeech.value = false;
           active[ch] = { id, startMs };
@@ -148,7 +154,7 @@ export function useRecording(sessionId) {
 
   function release() {
     stopTimers();
-    sources.forEach((s) => s.close()); sources = [];
+    sources.forEach((s) => s.close()); sources = []; quality = []; inputQuality.value = "ok";
     if (sock) { sock.close(); sock = null; }
     streams.forEach((s) => s.getTracks().forEach((t) => t.stop())); streams = [];
   }
@@ -159,7 +165,7 @@ export function useRecording(sessionId) {
     if (status.value === "recording") acc += performance.now() - t0;
     elapsedMs.value = acc;
     status.value = "uploading"; error.value = "";
-    sources.forEach((s) => s.close()); sources = [];
+    sources.forEach((s) => s.close()); sources = []; quality = []; inputQuality.value = "ok";
     if (sock) { sock.close(); sock = null; }
     stopTimers();
     await Promise.all(recorders.map((r) => new Promise((res) => { if (r.state === "inactive") return res(); r.onstop = res; r.stop(); })));
@@ -187,7 +193,7 @@ export function useRecording(sessionId) {
 
   onBeforeUnmount(() => { release(); recorders.forEach((r) => r.state !== "inactive" && r.stop()); });
 
-  return { status, error, elapsedMs, levels, sttState, modelState, bubbles: ordered, micLabel, dual, noSpeech, start, pause, resume, stop, upload, canRetry };
+  return { status, error, elapsedMs, levels, sttState, modelState, bubbles: ordered, micLabel, dual, noSpeech, inputQuality, start, pause, resume, stop, upload, canRetry };
 }
 
 /** Unggah file audio yang sudah ada (alternatif merekam langsung). */

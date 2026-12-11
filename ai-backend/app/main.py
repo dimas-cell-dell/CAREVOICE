@@ -207,6 +207,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         budget_seconds=settings.analysis_budget_seconds,
                         prompt_name=settings.extract_prompt,
                         parallel=settings.analysis_parallel,
+                        with_summary=settings.analysis_summary,
                     ),
                     request,
                     llm,

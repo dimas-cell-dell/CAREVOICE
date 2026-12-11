@@ -228,6 +228,6 @@ Write-Output "  BE (Go)     http://127.0.0.1:$GoPort   (Swagger: /swagger/index.
 Write-Output "  ai-backend  http://127.0.0.1:$AiPort   (AI_PROVIDER=fake)"
 Write-Output "  PostgreSQL  127.0.0.1:$PostgresPort"
 Write-Output "  Log         $logs"
-Write-Output '  Login contoh (fiktif): username budi / Dokter-2026 (dokter). Akun lain: lihat BE-MEDVOICE/cmd/seed/main.go'
+Write-Output '  Login contoh (fiktif): username budi (dokter), rina (perawat), superadmin; kata sandi semua akun 12345. Akun lain: BE-MEDVOICE/cmd/seed/main.go'
 Write-Output '  Matikan:    .\stop.ps1'
 if (-not $NoBrowser) { Start-Process $url }

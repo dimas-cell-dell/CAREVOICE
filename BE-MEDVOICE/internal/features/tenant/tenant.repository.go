@@ -163,6 +163,17 @@ func (r *repository) SetPrivacy(ctx context.Context, clientID uuid.UUID, retenti
 	return wrap("set privasi", err)
 }
 
+func (r *repository) PeriodAnchor(ctx context.Context, clientID uuid.UUID) (*string, error) {
+	var a *string
+	err := r.pool.QueryRow(ctx, `SELECT soap_period_anchor FROM tenant.client WHERE id = $1`, clientID).Scan(&a)
+	return a, wrap("jangkar periode", err)
+}
+
+func (r *repository) SetPeriodAnchor(ctx context.Context, clientID uuid.UUID, anchor *string) error {
+	_, err := r.pool.Exec(ctx, `UPDATE tenant.client SET soap_period_anchor = $2 WHERE id = $1`, clientID, anchor)
+	return wrap("set jangkar periode", err)
+}
+
 func (r *repository) SetSecurity(ctx context.Context, clientID uuid.UUID, sessionMinutes *int) error {
 	_, err := r.pool.Exec(ctx, `UPDATE tenant.client SET session_minutes = $2 WHERE id = $1`, clientID, sessionMinutes)
 	return wrap("set keamanan", err)

@@ -25,10 +25,11 @@ import (
 )
 
 const (
-	passSuperadmin = "SuperAdmin-2026"
-	passAdmin      = "AdminRS-2026"
-	passDoctor     = "Dokter-2026"
-	passStaff      = "StafRS-2026"
+	// Semua akun contoh (fiktif) memakai kata sandi yang sama agar mudah dicoba di lingkungan dev.
+	passSuperadmin = "12345"
+	passAdmin      = "12345"
+	passDoctor     = "12345"
+	passStaff      = "12345"
 )
 
 // staff: akun dengan role buatan rumah sakit; role diisi kode role (name) dari sampleRoles.

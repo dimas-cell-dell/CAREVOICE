@@ -111,7 +111,22 @@ type TranscriptSettings struct {
 	DueForPurge int `json:"due_for_purge"`
 }
 
+// ClinicalSettings: format dokumentasi klinis RS. PeriodAnchor membentuk judul periode Subjektif
+// ("Hari {anchor}", "3 Hari Sebelum {anchor}").
+type ClinicalSettings struct {
+	PeriodAnchor        string  `json:"period_anchor" example:"Masuk Rumah Sakit"`
+	PeriodAnchorCustom  *string `json:"period_anchor_custom"`
+	PeriodAnchorDefault string  `json:"period_anchor_default" example:"Masuk Rumah Sakit"`
+}
+
+// ClinicalRequest: period_anchor tidak dikirim = tidak berubah; reset_period_anchor=true = kembali ke bawaan.
+type ClinicalRequest struct {
+	PeriodAnchor      *string `json:"period_anchor" binding:"omitempty,min=3,max=60" example:"Datang ke Poliklinik"`
+	ResetPeriodAnchor bool    `json:"reset_period_anchor"`
+}
+
 type SettingsResponse struct {
+	Clinical    ClinicalSettings   `json:"clinical"`
 	Privacy     PrivacySettings    `json:"privacy"`
 	Security    SecuritySettings   `json:"security"`
 	Limits      LimitSettings      `json:"limits"`

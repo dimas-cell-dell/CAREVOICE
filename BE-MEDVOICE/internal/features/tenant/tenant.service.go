@@ -243,7 +243,12 @@ func (s *service) Settings(ctx context.Context, clientID uuid.UUID) (SettingsRes
 	if err != nil {
 		return SettingsResponse{}, err
 	}
+	anchor, err := s.Repo.PeriodAnchor(ctx, clientID)
+	if err != nil {
+		return SettingsResponse{}, err
+	}
 	out := SettingsResponse{
+		Clinical:    ClinicalSettings{PeriodAnchor: DefaultPeriodAnchor, PeriodAnchorCustom: anchor, PeriodAnchorDefault: DefaultPeriodAnchor},
 		Privacy:     PrivacySettings{RetentionDays: s.Defaults.RetentionDays, RetentionCustom: c.RetentionDays, RetentionDefault: s.Defaults.RetentionDays, ConsentText: c.ConsentText, KeepAudio: s.Defaults.KeepAudio},
 		Security:    SecuritySettings{SessionMinutes: s.Defaults.SessionMinutes, SessionCustom: c.SessionMinutes, SessionDefault: s.Defaults.SessionMinutes},
 		Limits:      LimitSettings{RateLimitPerMin: c.RateLimit, MonthlyQuota: c.MonthlyQuota},
@@ -252,6 +257,9 @@ func (s *service) Settings(ctx context.Context, clientID uuid.UUID) (SettingsRes
 	}
 	if c.RetentionDays != nil {
 		out.Privacy.RetentionDays = *c.RetentionDays
+	}
+	if anchor != nil {
+		out.Clinical.PeriodAnchor = *anchor
 	}
 	if c.SessionMinutes != nil {
 		out.Security.SessionMinutes = *c.SessionMinutes
@@ -314,6 +322,30 @@ func (s *service) SetSecurity(ctx context.Context, by auditlog.Actor, req Securi
 	e := by.Entry("admin.security_set")
 	e.Entity, e.EntityID = "client", by.ClientID.String()
 	e.Before, e.After = map[string]any{"session_minutes": c.SessionMinutes}, map[string]any{"session_minutes": req.SessionMinutes}
+	return s.Audit.Record(ctx, nil, e)
+}
+
+func (s *service) SetClinical(ctx context.Context, by auditlog.Actor, req ClinicalRequest) error {
+	before, err := s.Repo.PeriodAnchor(ctx, by.ClientID)
+	if err != nil {
+		return err
+	}
+	after := before
+	if req.ResetPeriodAnchor {
+		after = nil
+	} else if req.PeriodAnchor != nil {
+		a := strings.Join(strings.Fields(*req.PeriodAnchor), " ")
+		if !periodAnchorRe.MatchString(a) {
+			return ErrInvalidPeriodAnchor
+		}
+		after = &a
+	}
+	if err := s.Repo.SetPeriodAnchor(ctx, by.ClientID, after); err != nil {
+		return err
+	}
+	e := by.Entry("admin.clinical_set")
+	e.Entity, e.EntityID = "client", by.ClientID.String()
+	e.Before, e.After = map[string]any{"period_anchor": before}, map[string]any{"period_anchor": after}
 	return s.Audit.Record(ctx, nil, e)
 }
 

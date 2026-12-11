@@ -64,6 +64,8 @@ type TranscribeResult struct {
 
 type AnalyzeRequest struct {
 	Segments []Segment `json:"segments"`
+	// AdmissionLabel: jangkar judul periode S per RS ("Masuk Rumah Sakit" -> "Hari Masuk Rumah Sakit").
+	AdmissionLabel string `json:"admission_label,omitempty"`
 }
 
 type Item struct {
@@ -114,6 +116,9 @@ type SOAPSentence struct {
 	EvidenceItemIndexes []int  `json:"evidence_item_indexes"`
 	IsAISuspicion       bool   `json:"is_ai_suspicion"`
 	Flagged             bool   `json:"flagged"`
+	// PeriodLabel/PeriodOrder hanya untuk seksi S: judul periode dan urutannya (0 = terlama).
+	PeriodLabel string `json:"period_label"`
+	PeriodOrder int    `json:"period_order"`
 }
 
 // AnalyzeResult adalah seluruh keluaran AI untuk satu transkrip. Manual = JSON LLM rusak total (dokter mengisi sendiri).
@@ -130,6 +135,10 @@ type AnalyzeResult struct {
 	// CodesError: pemetaan kode gagal (mis. terminology_not_loaded); SOAP tetap dibuat.
 	CodesError string         `json:"codes_error"`
 	SOAP       []SOAPSentence `json:"soap"`
+	// Summary: ringkasan bantu-baca (bukan SOAP, tidak dikirim ke SIMRS). SENSITIF: jangan di-log.
+	Summary string `json:"summary"`
+	// SummaryStatus: ok | kosong | gagal | nonaktif.
+	SummaryStatus string `json:"summary_status"`
 }
 
 type CodeRef struct {

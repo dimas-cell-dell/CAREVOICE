@@ -150,7 +150,7 @@ var (
 	ErrNIPInvalid        = apperror.Invalid("USER_NIP_INVALID", "format NIP tidak valid (3-40 karakter huruf/angka/._-)")
 	ErrIdentityRequired  = apperror.Invalid("USER_IDENTITY_REQUIRED", "isi email atau NIP untuk login")
 	ErrUsernameInvalid   = apperror.Invalid("USER_USERNAME_INVALID", "nama pengguna tidak valid (3-60 karakter huruf/angka/._-)")
-	ErrPasswordTooShort  = apperror.Invalid("USER_PASSWORD_TOO_SHORT", "kata sandi minimal 10 karakter")
+	ErrPasswordTooShort  = apperror.Invalid("USER_PASSWORD_TOO_SHORT", "kata sandi minimal 5 karakter")
 	ErrPasswordUnchanged = apperror.Invalid("USER_PASSWORD_UNCHANGED", "kata sandi baru harus berbeda")
 	ErrWrongPassword     = apperror.Invalid("USER_WRONG_PASSWORD", "kata sandi saat ini salah")
 	ErrEmailTaken        = apperror.Conflict("USER_EMAIL_TAKEN", "email sudah dipakai akun lain")

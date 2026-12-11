@@ -16,10 +16,20 @@ export async function listMics() {
   return devs.map((d, i) => ({ id: d.deviceId, label: d.label || "Mikrofon " + (i + 1) }));
 }
 
+// Pemrosesan audio browser dinyatakan eksplisit dengan nilai bawaan browser (perilaku tidak berubah).
+// Rekaman MediaRecorder dari aliran ini menjadi sumber transkrip final, jadi nilai di sini memengaruhi SOAP.
+// noiseSuppression/autoGainControl yang agresif bisa merusak konsonan; ubah hanya setelah diukur
+// (lihat ai-backend/docs/PROGRESS.md, Revisi A).
+export const MIC_PROCESSING = Object.freeze({ echoCancellation: true, noiseSuppression: true, autoGainControl: true });
+
+export function micConstraints(deviceId) {
+  return deviceId ? { ...MIC_PROCESSING, deviceId: { exact: deviceId } } : { ...MIC_PROCESSING };
+}
+
 export async function openMic(deviceId) {
   const get = (audio) => navigator.mediaDevices.getUserMedia({ audio });
-  if (!deviceId) return get(true);
-  try { return await get({ deviceId: { exact: deviceId } }); } catch { return get(true); }   // perangkat tersimpan sudah dicabut
+  if (!deviceId) return get(micConstraints());
+  try { return await get(micConstraints(deviceId)); } catch { return get(micConstraints()); }   // perangkat tersimpan sudah dicabut
 }
 
 export function recorderExt(mime = "") {

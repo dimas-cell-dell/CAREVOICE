@@ -23,7 +23,7 @@ const (
 	saltLen = 16
 	keyLen  = 32
 	// MinLen: panjang minimal kata sandi pengguna.
-	MinLen = 10
+	MinLen = 5
 )
 
 var ErrInvalidHash = errors.New("password: format hash tidak valid")

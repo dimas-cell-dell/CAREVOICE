@@ -1,0 +1,4 @@
+{
+ "_keterangan": "Salah dengar STT yang terdokumentasi di docs/PROGRESS.md. Kunci harus bukan kata Indonesia yang sah supaya koreksi tidak mengubah kata yang benar. Tiap entri wajib punya tes di tests/test_lexicon.py. Salah dengar yang butuh konteks angka (person -> persen) berada di app/core/numbers.py.",
+ "datal-datal": "gatal-gatal"
+}
